@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Nightstamp – Clubs und Events in Österreich, mit KI-Assistent, Altersprüfung, Datenschutz und Stripe-Zahlung",
-  "engines": { "node": ">=20.12" },
+  "engines": { "node": ">=22.9.0" },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --env-file-if-exists=.env --watch server.js",

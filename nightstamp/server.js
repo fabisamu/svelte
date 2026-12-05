@@ -30,7 +30,20 @@ const TZ = 'Europe/Vienna';
 
 const anthropic = env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN ? new Anthropic() : null;
 const stripe = env.STRIPE_SECRET_KEY ? new Stripe(env.STRIPE_SECRET_KEY) : null;
-const mailer = env.SMTP_URL ? nodemailer.createTransport(env.SMTP_URL) : null;
+// E-Mail-Versand: entweder SMTP_URL oder die Einzelwerte SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS.
+// Die Einzelwerte sind einfacher, weil Sonderzeichen im Passwort nicht codiert werden muessen.
+function makeMailer() {
+	if (env.SMTP_URL) return nodemailer.createTransport(env.SMTP_URL);
+	if (!env.SMTP_HOST) return null;
+	const port = Number(env.SMTP_PORT || 587);
+	return nodemailer.createTransport({
+		host: env.SMTP_HOST,
+		port,
+		secure: port === 465,
+		auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS || '' } : undefined
+	});
+}
+const mailer = makeMailer();
 const MAIL_FROM = env.MAIL_FROM || 'Nightstamp <no-reply@localhost>';
 
 const OPERATOR = {
@@ -747,6 +760,7 @@ function serveStatic(req, res, pathname) {
 
 /* ---------- Routen ---------- */
 const ROUTES = {
+	'GET /healthz': (req, res) => send(res, 200, 'ok'),
 	'GET /api/data': (req, res) => send(res, 200, dataPayload(currentUser(req))),
 	'POST /api/auth/start': authStart,
 	'POST /api/auth/confirm': authConfirm,
@@ -783,7 +797,13 @@ server.listen(PORT, () => {
 	console.log(`  Clubs: ${VENUES.size}, Events: ${EVENTS.size} (Stand ${EVENT_DATA.updated})`);
 	console.log(`  KI-Assistent:  ${anthropic ? 'an (' + AI_MODEL + ')' : 'AUS – ANTHROPIC_API_KEY fehlt'}`);
 	console.log(`  Zahlung:       ${stripe ? (env.STRIPE_WEBHOOK_SECRET ? 'an' : 'Checkout an, aber STRIPE_WEBHOOK_SECRET fehlt – Premium wird nicht freigeschaltet') : 'AUS – STRIPE_SECRET_KEY fehlt'}`);
-	console.log(`  E-Mail:        ${mailer ? 'an' : PROD ? 'AUS – SMTP_URL fehlt, Anmeldung nicht möglich' : 'aus – Anmeldelinks erscheinen hier im Log (nur Entwicklung)'}`);
+	console.log(`  E-Mail:        ${mailer ? 'an' : PROD ? 'AUS – SMTP_HOST oder SMTP_URL fehlt, Anmeldung nicht möglich' : 'aus – Anmeldelinks erscheinen hier im Log (nur Entwicklung)'}`);
 	if (!OPERATOR.name) console.log('  Hinweis: OPERATOR_* fehlt – Impressum und Datenschutz zeigen Platzhalter.');
+	if (mailer) {
+		mailer.verify().then(
+			() => console.log('  E-Mail-Server: Verbindung und Anmeldung in Ordnung'),
+			(err) => console.error('  E-Mail-Server: Verbindung fehlgeschlagen – ' + err.message)
+		);
+	}
 	housekeeping().catch((err) => console.error(err));
 });

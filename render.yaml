@@ -1,0 +1,76 @@
+# Render-Blueprint für Nightstamp (Ordner nightstamp/).
+# In Render: New → Blueprint → dieses Repository und diesen Branch wählen.
+# Werte mit "sync: false" fragt Render beim Anlegen ab; leer lassen ist erlaubt und später nachtragbar.
+services:
+  - type: web
+    name: nightstamp
+    runtime: node
+    region: frankfurt
+    # Ein bezahlter Plan ist nötig: nur damit gibt es dauerhaften Speicher und E-Mail-Versand (SMTP).
+    plan: starter
+    rootDir: nightstamp
+    branch: claude/website-ai-privacy-payments-miwodp
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: nightstamp-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_FILE
+        value: /var/data/db.json
+      - key: AI_MODEL
+        value: claude-opus-5-5
+      - key: AI_FREE_PER_DAY
+        value: "5"
+      - key: AI_PREMIUM_PER_DAY
+        value: "50"
+      - key: AI_GLOBAL_PER_DAY
+        value: "300"
+      - key: SMTP_PORT
+        value: "465"
+      # Bis die eigene Domain verbunden ist: die Adresse, die Render anzeigt (https://nightstamp-xxxx.onrender.com)
+      - key: BASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: OPERATOR_NAME
+        sync: false
+      - key: OPERATOR_STREET
+        sync: false
+      - key: OPERATOR_CITY
+        sync: false
+      - key: OPERATOR_EMAIL
+        sync: false
+      - key: OPERATOR_PHONE
+        sync: false
+      - key: OPERATOR_UID
+        sync: false
+      - key: OPERATOR_REGISTER
+        sync: false
+      - key: OPERATOR_AUTHORITY
+        sync: false
+      - key: OPERATOR_BUSINESS
+        value: Betrieb einer Online-Plattform für Veranstaltungsinformationen
+      - key: OPERATOR_HOSTING
+        value: Render Services, Inc., San Francisco, USA (Server in Frankfurt am Main, Deutschland)

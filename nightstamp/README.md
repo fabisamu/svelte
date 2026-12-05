@@ -22,7 +22,7 @@ eingerichtet sind, und Anmeldelinks erscheinen im Server-Log statt per E-Mail.
 | --- | --- | --- |
 | KI-Assistent | `ANTHROPIC_API_KEY` | platform.claude.com |
 | Zahlung | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | dashboard.stripe.com |
-| E-Mail | `SMTP_URL`, `MAIL_FROM` | dein E-Mail-Anbieter |
+| E-Mail | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | dein E-Mail-Anbieter |
 | Rechtstexte | `OPERATOR_*` | deine Betreiberdaten |
 | Adresse | `BASE_URL`, `NODE_ENV=production` | deine Domain (https) |
 
@@ -37,6 +37,21 @@ eingerichtet sind, und Anmeldelinks erscheinen im Server-Log statt per E-Mail.
    funktioniert.
 
 Preise stehen in `server.js` (`PLANS`), in Cent und inklusive Umsatzsteuer.
+
+## Online stellen mit Render
+
+Im Repository liegt `render.yaml`. Damit legt Render den Dienst mit allen Einstellungen an
+(Frankfurt, Ordner `nightstamp`, dauerhafter Speicher unter `/var/data`, Start-Befehle):
+
+1. Auf render.com mit GitHub anmelden.
+2. **New → Blueprint**, das Repository und den Branch `claude/website-ai-privacy-payments-miwodp` wählen.
+3. Render fragt die geheimen Werte ab (Schlüssel, E-Mail-Zugang, Betreiberdaten). Was du noch nicht hast,
+   lässt du leer und trägst es später unter **Environment** nach. Danach startet der Dienst neu.
+4. `BASE_URL` ist zuerst die Adresse, die Render anzeigt, nach dem Verbinden der Domain `https://nightstamp.at`.
+
+Ein bezahlter Plan (Starter) ist nötig: Nur damit gibt es den dauerhaften Speicher und E-Mail-Versand über SMTP.
+Prüfen, ob alles läuft: `https://deine-adresse/healthz` zeigt `ok`, und das Log zeigt beim Start, welche
+Teile (KI, Zahlung, E-Mail) eingeschaltet sind und ob die Anmeldung beim E-Mail-Server klappt.
 
 ## Clubs und Events pflegen
 
