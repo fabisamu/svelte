@@ -53,6 +53,19 @@ Ein bezahlter Plan (Starter) ist nötig: Nur damit gibt es den dauerhaften Speic
 Prüfen, ob alles läuft: `https://deine-adresse/healthz` zeigt `ok`, und das Log zeigt beim Start, welche
 Teile (KI, Zahlung, E-Mail) eingeschaltet sind und ob die Anmeldung beim E-Mail-Server klappt.
 
+## Platzhalterseite bis zum Start
+
+`coming-soon/` enthält eine schwarze „launching soon…“-Seite mit Discolichtern. Es ist eine einzige
+Datei ohne JavaScript, Cookies oder externe Dateien; die Schrift ist eingebettet. Bis zum Start liegt sie
+im Webspace beim Domain-Anbieter:
+
+1. `coming-soon/index.html` in den Hauptordner der Domain hochladen (Dateimanager oder FTP).
+   Liegt dort eine `index.php` oder eine andere Startseite, hat diese Vorrang und muss weg.
+2. Optional `coming-soon/og.jpg` daneben legen: Das ist das Vorschaubild, wenn jemand den Link teilt.
+
+Zum Start zeigt die Domain per DNS auf Render (A-Record und CNAME für `www`), dann verschwindet die
+Platzhalterseite von selbst. Die MX-Einträge für die E-Mail bleiben dabei unverändert.
+
 ## Clubs und Events pflegen
 
 Die Inhalte liegen in zwei Dateien:
