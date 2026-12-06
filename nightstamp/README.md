@@ -55,9 +55,10 @@ Teile (KI, Zahlung, E-Mail) eingeschaltet sind und ob die Anmeldung beim E-Mail-
 
 ## Platzhalterseite bis zum Start
 
-`coming-soon/` enthält eine schwarze „launching soon…“-Seite mit Discolichtern. Es ist eine einzige
-Datei ohne JavaScript, Cookies oder externe Dateien; die Schrift ist eingebettet. Bis zum Start liegt sie
-im Webspace beim Domain-Anbieter:
+`coming-soon/` enthält eine schwarze „launching soon…“-Seite mit Discolichtern und einer drehenden
+3D-Discokugel (Canvas, in voller Bildschirmauflösung). Es ist eine einzige Datei ohne Cookies, Tracking oder
+externe Dateien; Schrift und Code sind eingebettet. Ohne JavaScript erscheint eine einfache Kugel aus CSS.
+Bis zum Start liegt sie im Webspace beim Domain-Anbieter:
 
 1. `coming-soon/index.html` in den Hauptordner der Domain hochladen (Dateimanager oder FTP).
    Liegt dort eine `index.php` oder eine andere Startseite, hat diese Vorrang und muss weg.
