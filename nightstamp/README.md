@@ -64,8 +64,20 @@ Bis zum Start liegt sie im Webspace beim Domain-Anbieter:
    Liegt dort eine `index.php` oder eine andere Startseite, hat diese Vorrang und muss weg.
 2. Optional `coming-soon/og.jpg` daneben legen: Das ist das Vorschaubild, wenn jemand den Link teilt.
 
-Zum Start zeigt die Domain per DNS auf Render (A-Record und CNAME für `www`), dann verschwindet die
-Platzhalterseite von selbst. Die MX-Einträge für die E-Mail bleiben dabei unverändert.
+Zum Start zeigt die Domain per DNS auf Render (A-Record und CNAME für `www`, die genauen Werte zeigt Render
+beim Hinzufügen der Domain an), dann verschwindet die Platzhalterseite von selbst.
+
+Vorsicht mit der E-Mail: Bei cPanel-Hostern zeigt der MX-Eintrag oft auf `nightstamp.at` selbst und `mail` ist ein
+CNAME auf `nightstamp.at`. Würde man dann nur den A-Record der Domain ändern, kämen keine Mails mehr an.
+Deshalb **vor** der Umstellung:
+
+1. Die jetzige IP-Adresse aus dem A-Record von `nightstamp.at` notieren (das ist der Mailserver des Hosters).
+2. `mail.nightstamp.at` als eigenen A-Record auf genau diese IP setzen (einen CNAME `mail` vorher löschen).
+3. Den MX-Eintrag auf `mail.nightstamp.at` stellen, falls er auf `nightstamp.at` zeigt.
+4. Erst dann den A-Record von `nightstamp.at` und `www` auf Render ändern. SPF-, DKIM- und DMARC-Einträge (TXT) bleiben.
+
+Webmail und Mail-Programme danach über `mail.nightstamp.at` bzw. den Kundenbereich des Hosters öffnen,
+nicht mehr über `nightstamp.at/webmail`. Am sichersten lässt man die Umstellung vom Support des Hosters machen.
 
 ## Clubs und Events pflegen
 
