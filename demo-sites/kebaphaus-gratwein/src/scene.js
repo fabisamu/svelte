@@ -403,6 +403,28 @@ export function createStory(canvas, opts = {}) {
       })
     );
   }
+  // De Luxe: das Extra-Fleisch hängt vorne über beide Brotränder und liegt oben drauf (eigener Zufall, damit der Rest gleich bleibt)
+  {
+    const rx = TX.rng(321);
+    let n = 0;
+    for (const d of sliceDrops) {
+      if (!d.extra) continue;
+      const kind = n++ % 3;
+      const u = rx();
+      if (kind < 2) {
+        const along = 0.1 + u * 0.74;
+        const out = 0.005 + rx() * 0.03;
+        d.to.set(kind === 0 ? CX + along : CX - out, BREAD_TOP + 0.045 + rx() * 0.03, kind === 0 ? CZ + out : CZ - along);
+        d.q1.setFromEuler(new THREE.Euler(-Math.PI / 2 + 0.45 + rx() * 0.35, (kind === 0 ? 0 : -Math.PI / 2) + (rx() - 0.5) * 0.6, (rx() - 0.5) * 0.3, 'YXZ'));
+      } else {
+        const v = inWedge(0.12 + 0.5 * Math.sqrt(u), 0.15 + rx() * 1.25);
+        v.y = BREAD_TOP + pileH(v.x, v.z) + 0.14 + rx() * 0.04;
+        d.to.copy(v);
+        d.q1.setFromEuler(new THREE.Euler(-Math.PI / 2 + (rx() - 0.5) * 0.9, rx() * 6.28, (rx() - 0.5) * 0.9, 'YXZ'));
+      }
+      d.scaleV.multiplyScalar(1.12);
+    }
+  }
 
   // Salate: Blätter, Rotkraut, Tomaten, Gurken, Zwiebeln
   const leafTexA = TX.lettuceTex(21);
@@ -496,6 +518,17 @@ export function createStory(canvas, opts = {}) {
     to.y = BREAD_TOP + pileH(to.x, to.z) + 0.165 + r() * 0.03;
     return { to, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * 0.6, r() * 6.28, r() * 0.6)), s: 0.7 + r() * 0.6, d: r() * 0.3 };
   });
+  {
+    // ein Teil der Würfel liegt vorne an den Rändern, damit man den Käse sofort sieht
+    const rc = TX.rng(654);
+    for (let i = 0; i < 14; i++) {
+      const c = cheeseSpots[i];
+      const along = 0.12 + rc() * 0.7;
+      const inset = 0.05 + rc() * 0.06;
+      if (i % 2) c.to.set(CX + along, BREAD_TOP + 0.075 + rc() * 0.03, CZ - inset);
+      else c.to.set(CX + inset, BREAD_TOP + 0.075 + rc() * 0.03, CZ - along);
+    }
+  }
 
   // Saucen
   const sauceCurve = (amp, phase, lift) => {
@@ -525,56 +558,129 @@ export function createStory(canvas, opts = {}) {
   sandwich.add(lidPivot);
   const LID_Y = BREAD_TOP + 0.215;
 
-  // Dürüm (Variante K4): gerollter Fladen in Papier-Manschette
-  const durum = new THREE.Group();
+  // Dürüm (Variante K4): getoasteter, gerollter Fladen in Papier-Manschette, oben quillt die Füllung heraus
+  const durum = new THREE.Group(); // Lage und Neigung
+  const durumSpin = new THREE.Group(); // dreht sich langsam um die eigene Achse
+  durum.add(durumSpin);
   {
     const WR = 0.25;
-    const WL = 1.22;
-    const bodyGeo = new THREE.CylinderGeometry(WR, WR * 0.97, WL, 56, 10, true);
+    const WL = 1.2;
+    const H2 = WL / 2;
+    const nz = makeNoise(77);
+    const wrap = new THREE.Group();
+    wrap.scale.set(1, 1, 0.93); // leicht oval gedrückt
+    durumSpin.add(wrap);
+
+    // Fladen: die äußere Lage endet in einer Spiralkante, oben weitet er sich und franst aus
+    const bodyGeo = new THREE.CylinderGeometry(WR, WR * 0.94, WL, 96, 60, true);
     const bp = bodyGeo.attributes.position;
     for (let i = 0; i < bp.count; i++) {
       const x = bp.getX(i);
       const y = bp.getY(i);
       const z = bp.getZ(i);
       const a = Math.atan2(z, x);
-      const k = 1 + 0.035 * Math.sin(a * 3 + y * 4) + 0.02 * Math.sin(y * 9);
-      bp.setXYZ(i, x * k, y, z * k);
+      const top = range(H2 - 0.2, H2, y);
+      let ph = (a + y * 3.4) / (Math.PI * 2);
+      ph -= Math.floor(ph);
+      const layer = ph < 0.86 ? ph / 0.86 : (1 - ph) / 0.14;
+      const k = 1 + 0.024 * layer + 0.018 * Math.sin(a * 3 + y * 5) + 0.014 * nz(x * 7, y * 7, z * 7) + top * top * (0.13 + 0.05 * Math.sin(a * 5 + 1));
+      const dy = -top * top * (0.04 + 0.035 * Math.sin(a * 4 + 0.6) + 0.018 * Math.sin(a * 11));
+      bp.setXYZ(i, x * k, y + dy, z * k);
     }
-    bodyGeo.computeVertexNormals();
+    const bodyG = bodyGeo.toNonIndexed();
+    smoothNormals(bodyG);
     const lav = TX.lavashTex();
     lav.repeat.set(2, 2);
-    const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ map: lav, roughness: 0.82, side: THREE.DoubleSide }));
-    const end = new THREE.Mesh(new THREE.CircleGeometry(WR * 1.01, 48), new THREE.MeshStandardMaterial({ map: TX.durumEndTex(), roughness: 0.55 }));
-    end.rotation.x = -Math.PI / 2;
-    end.position.y = WL / 2 - 0.01;
-    const helix = [];
-    for (let i = 0; i <= 120; i++) {
-      const t = i / 120;
-      const a = t * Math.PI * 2 * 1.6;
-      helix.push(new THREE.Vector3(Math.cos(a) * (WR + 0.004), -WL / 2 + 0.05 + t * (WL - 0.1), Math.sin(a) * (WR + 0.004)));
+    const body = new THREE.Mesh(bodyG, new THREE.MeshStandardMaterial({ map: lav, roughness: 0.78, side: THREE.DoubleSide }));
+
+    // Füllung: Kuppel aus Fleisch und Salat, dazu Fleischstreifen, Blätter, Tomate, Zwiebel, Sauce
+    const DR = WR * 0.96;
+    const domeGeo = new THREE.SphereGeometry(DR, 48, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+    const dp = domeGeo.attributes.position;
+    const duv = domeGeo.attributes.uv;
+    for (let i = 0; i < dp.count; i++) {
+      const x = dp.getX(i);
+      const y = dp.getY(i);
+      const z = dp.getZ(i);
+      const n = 1 + 0.16 * nz(x * 16 + 3, y * 16, z * 16);
+      dp.setXYZ(i, x, y * 0.55 * n, z);
+      duv.setXY(i, 0.5 + (x / DR) * 0.38, 0.5 + (z / DR) * 0.38);
     }
-    const seam = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(helix), 220, 0.007, 6), new THREE.MeshStandardMaterial({ color: '#c99a5c', roughness: 0.8 }));
-    const paper = TX.paperTex();
-    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(WR + 0.018, WR + 0.03, WL * 0.56, 56, 1, true), new THREE.MeshStandardMaterial({ map: paper, roughness: 0.92, side: THREE.DoubleSide }));
+    domeGeo.computeVertexNormals();
+    const DOME_Y = H2 - 0.075;
+    const domeH = (x, z) => DOME_Y + 0.55 * Math.sqrt(Math.max(0, DR * DR - x * x - z * z));
+    const dome = new THREE.Mesh(domeGeo, new THREE.MeshStandardMaterial({ map: TX.durumEndTex(), roughness: 0.5 }));
+    dome.position.y = DOME_Y;
+    wrap.add(body, dome);
+
+    const o = new THREE.Object3D();
+    const NSH = 12;
+    const shav = new THREE.InstancedMesh(shavingGeometry(r), sliceMat, NSH);
+    for (let i = 0; i < NSH; i++) {
+      const a = (i / NSH) * Math.PI * 2 + r() * 0.4;
+      const rr = DR * (0.12 + 0.62 * Math.sqrt(r()));
+      const x = Math.cos(a) * rr;
+      const z = Math.sin(a) * rr;
+      o.position.set(x, domeH(x, z) + 0.012, z);
+      o.rotation.set((r() - 0.5) * 0.9, Math.PI / 2 - a + (r() - 0.5) * 1.2, (r() - 0.5) * 0.6, 'YXZ');
+      o.scale.setScalar(0.62 + r() * 0.25);
+      o.updateMatrix();
+      shav.setMatrixAt(i, o.matrix);
+    }
+    wrap.add(shav);
+    for (let i = 0; i < 6; i++) {
+      const leaf = new THREE.Mesh(leafGeos[i % 2], leafMats[i % 2]);
+      const a = (i / 6) * Math.PI * 2 + 0.5 + r() * 0.4;
+      leaf.position.set(Math.cos(a) * DR * 0.66, H2 + 0.025, Math.sin(a) * DR * 0.66);
+      leaf.rotation.set(-0.45 - r() * 0.25, Math.PI / 2 - a, (r() - 0.5) * 0.4, 'YXZ');
+      leaf.scale.setScalar(0.44 + r() * 0.1);
+      wrap.add(leaf);
+    }
+    const tomA = new THREE.Mesh(tomGeo, [tomatoSkin, tomatoMat, tomatoMat]);
+    tomA.position.set(0.06, domeH(0.06, 0.04) + 0.035, 0.04);
+    tomA.rotation.set(0.85, 0.3, 0.35);
+    tomA.scale.setScalar(0.72);
+    const tomB = new THREE.Mesh(tomGeo, [tomatoSkin, tomatoMat, tomatoMat]);
+    tomB.position.set(-0.09, domeH(-0.09, -0.05) + 0.03, -0.05);
+    tomB.rotation.set(-0.6, 0, -0.5);
+    tomB.scale.setScalar(0.62);
+    const onion = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.0065, 8, 32), onionMat);
+    onion.position.set(-0.03, domeH(-0.03, 0.08) + 0.03, 0.08);
+    onion.rotation.set(Math.PI / 2 + 0.5, 0, 0.3);
+    wrap.add(tomA, tomB, onion);
+    const drizzle = (amp, ph, lift, w) => {
+      const P = [];
+      for (let i = 0; i <= 34; i++) {
+        const s = i / 34;
+        const x = (s - 0.5) * DR * 1.55;
+        const z = Math.sin(s * Math.PI * 4 + ph) * DR * amp;
+        P.push(new THREE.Vector3(x, domeH(x, z) + lift, z));
+      }
+      return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 140, w, 8), w > 0.011 ? sauceW.material : sauceR.material);
+    };
+    wrap.add(drizzle(0.34, 0, 0.05, 0.0125), drizzle(0.28, 1.9, 0.058, 0.009));
+
+    // Papier-Manschette mit Logo, leicht zerknittert
+    const slGeo = new THREE.CylinderGeometry(WR * 1.075, WR * 1.04, WL * 0.56, 96, 8, true);
+    const sp = slGeo.attributes.position;
+    const SL_TOP = WL * 0.27;
+    for (let i = 0; i < sp.count; i++) {
+      const x = sp.getX(i);
+      const y = sp.getY(i);
+      const z = sp.getZ(i);
+      const a = Math.atan2(z, x);
+      const k = 1 + 0.011 * Math.sin(a * 17 + y * 6) + 0.006 * Math.sin(a * 29 - y * 9) + 0.007 * nz(x * 9, y * 9, z * 9);
+      const edge = y > SL_TOP ? 0.028 * Math.sin(a * 2 + 0.5) + 0.01 * Math.sin(a * 7) : 0;
+      sp.setXYZ(i, x * k, y + edge, z * k);
+    }
+    const slG = slGeo.toNonIndexed();
+    smoothNormals(slG);
+    const sleeve = new THREE.Mesh(slG, new THREE.MeshStandardMaterial({ map: TX.paperTex(), roughness: 0.9, side: THREE.DoubleSide }));
     sleeve.position.y = -WL * 0.24;
-    const cap = new THREE.Mesh(new THREE.CircleGeometry(WR + 0.03, 40), new THREE.MeshStandardMaterial({ color: '#efece5', roughness: 0.95 }));
+    const cap = new THREE.Mesh(new THREE.CircleGeometry(WR * 1.04, 48), new THREE.MeshStandardMaterial({ color: '#efece5', roughness: 0.95 }));
     cap.rotation.x = Math.PI / 2;
     cap.position.y = -WL * 0.52;
-    durum.add(body, end, seam, sleeve, cap);
-    // Salat und Tomate schauen oben heraus
-    for (let i = 0; i < 4; i++) {
-      const leaf = new THREE.Mesh(leafGeos[i % 2], leafMats[i % 2]);
-      const a = (i / 4) * Math.PI * 2 + 0.4;
-      leaf.position.set(Math.cos(a) * WR * 0.55, WL / 2 + 0.03, Math.sin(a) * WR * 0.55);
-      leaf.rotation.set(-0.3, -a + Math.PI / 2, 0.2);
-      leaf.scale.setScalar(0.55);
-      durum.add(leaf);
-    }
-    const tom = new THREE.Mesh(tomGeo, [tomatoSkin, tomatoMat, tomatoMat]);
-    tom.position.set(0.05, WL / 2 + 0.04, -0.04);
-    tom.rotation.set(0.5, 0, 0.3);
-    tom.scale.setScalar(0.8);
-    durum.add(tom);
+    wrap.add(sleeve, cap);
   }
   durum.position.set(0, 0.42, 0);
   durum.visible = false;
@@ -633,10 +739,12 @@ export function createStory(canvas, opts = {}) {
   function update(story, t, dt) {
     const p = Math.min(story, 1);
     // Varianten (Bestellkarte)
-    const step = capture ? 1 : 1 - Math.exp(-(dt || 0.016) * 7);
-    variant.k2 += ((variant.want === 'k2' ? 1 : 0) - variant.k2) * step;
-    variant.k3 += ((variant.want === 'k3' ? 1 : 0) - variant.k3) * step;
-    variant.k4 += ((variant.want === 'k4' ? 1 : 0) - variant.k4) * step;
+    if (!variant.fixed) {
+      const step = capture ? 1 : 1 - Math.exp(-(dt || 0.016) * 7);
+      variant.k2 += ((variant.want === 'k2' ? 1 : 0) - variant.k2) * step;
+      variant.k3 += ((variant.want === 'k3' ? 1 : 0) - variant.k3) * step;
+      variant.k4 += ((variant.want === 'k4' ? 1 : 0) - variant.k4) * step;
+    }
     const gate = sstep(0.8, 0.86, p);
     const k2 = variant.k2 * gate;
     const k3 = variant.k3 * gate;
@@ -646,8 +754,11 @@ export function createStory(canvas, opts = {}) {
     sandwich.scale.setScalar(Math.max(1e-4, sOut));
     sandwich.visible = sOut > 0.002;
     durum.visible = sIn > 0.002;
-    durum.scale.setScalar(Math.max(1e-4, sIn));
-    durum.rotation.set(1.05 - (1 - sIn) * 0.8, -Math.PI / 4 + Math.sin(t * 0.6) * 0.22 + (1 - sIn) * 2, -0.3, 'YXZ');
+    // Gruppen-Drehung des Kebaps (pres) ausgleichen
+    // Schräg aufsteigend, die offene Seite mit der Füllung zeigt zur Kamera
+    durum.scale.setScalar(Math.max(1e-4, sIn * (camera.aspect > 1 ? 1.1 : 0.85)));
+    durum.rotation.set(0.32 - (1 - sIn) * 0.8, -0.75 - Math.PI / 4 - Math.sin(t * 0.6) * 0.12 + Math.sin(t * 0.5) * 0.15 + (1 - sIn) * 2, -0.85, 'YXZ');
+    durumSpin.rotation.y = t * 0.45;
 
     // Spieß dreht sich
     spin.rotation.y = t * 0.32 + story * 1.4;
@@ -746,8 +857,9 @@ export function createStory(canvas, opts = {}) {
     const lu = range(0.72, 0.8, p);
     lidPivot.visible = lu > 0;
     if (lidPivot.visible) {
-      const open = 0.3;
-      lidPivot.position.set(hingeP.x + (1 - lu) * 0.3, LID_Y + (1 - lu * lu) * 1.7, hingeP.z - (1 - lu) * 0.2);
+      // mehr Füllung (Käse / De Luxe) hebt den Deckel etwas an
+      const open = 0.3 + k3 * 0.1 + k2 * 0.04;
+      lidPivot.position.set(hingeP.x + (1 - lu) * 0.3, LID_Y + k3 * 0.07 + k2 * 0.03 + (1 - lu * lu) * 1.7, hingeP.z - (1 - lu) * 0.2);
       lidPivot.quaternion.setFromAxisAngle(hingeAxis, -lerp(1.3, open, eOut(lu)));
       _q.setFromAxisAngle(UP, (1 - eOut(lu)) * 1.2);
       lidPivot.quaternion.premultiply(_q);
@@ -799,6 +911,11 @@ export function createStory(canvas, opts = {}) {
     },
     setVariant(v) {
       variant.want = v;
+    },
+    // nur für die Vorschau-Aufnahme: Überblendung der Varianten direkt vorgeben (Bild für Bild reproduzierbar)
+    setVariantMix(m) {
+      variant.fixed = !!m;
+      if (m) Object.assign(variant, { k2: m.k2 || 0, k3: m.k3 || 0, k4: m.k4 || 0 });
     },
     resize,
     renderer,

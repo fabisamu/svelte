@@ -412,7 +412,32 @@ export function lavashTex(seed = 31) {
     const rx = big ? 18 + r() * 30 : 4 + r() * 10;
     for (const [ox, oy] of [[0, 0], [-S, 0], [S, 0], [0, -S], [0, S]]) soft(g, x + ox, y + oy, rx, rx * (0.5 + r() * 0.5), big ? '176,112,52' : '120,66,24', big ? 0.28 : 0.55, r() * 3);
   }
-  for (let i = 0; i < 40; i++) soft(g, r() * S, r() * S, 20 + r() * 40, 10 + r() * 20, '255,244,220', 0.3, r() * 3);
+  for (let i = 0; i < 40; i++) {
+    const x = r() * S;
+    const y = r() * S;
+    const rx = 20 + r() * 40;
+    const ry = 10 + r() * 20;
+    const rot = r() * 3;
+    for (const [ox, oy] of [[0, 0], [-S, 0], [S, 0], [0, -S], [0, S]]) soft(g, x + ox, y + oy, rx, ry, '255,244,220', 0.3, rot);
+  }
+  // Grillstreifen vom Kontaktgrill: schräge Bänder auf zwei gepressten Seiten (in u und v kachelbar)
+  const img = g.getImageData(0, 0, S, S);
+  const d = img.data;
+  for (let y = 0; y < S; y++) {
+    const v = y / S;
+    for (let x = 0; x < S; x++) {
+      const u = x / S;
+      const band = Math.max(0, (Math.cos(2 * Math.PI * (4 * u + 3 * v)) - 0.5) / 0.5);
+      const side = Math.pow(Math.max(0, Math.cos(2 * Math.PI * u)), 0.6);
+      const vary = 0.65 + 0.35 * Math.sin(2 * Math.PI * (2 * u + v + 0.2)) * Math.cos(2 * Math.PI * (3 * v + 0.1));
+      const k = band * band * side * vary;
+      const i = (y * S + x) * 4;
+      d[i] *= 1 - 0.4 * k;
+      d[i + 1] *= 1 - 0.5 * k;
+      d[i + 2] *= 1 - 0.62 * k;
+    }
+  }
+  g.putImageData(img, 0, 0);
   grain(g, S, S, 12, r);
   return tex(c, { repeat: true });
 }
@@ -441,10 +466,24 @@ export function durumEndTex(seed = 41) {
     }
   };
   blob('#5a2610', 40, 6, 16);
-  blob('#a65a2b', 30, 5, 12);
-  blob('#93c552', 26, 5, 13);
-  blob('#d8331f', 14, 5, 10);
-  blob('#5e1d63', 30, 1.5, 4);
+  blob('#a65a2b', 34, 5, 12);
+  blob('#c07a3e', 16, 4, 9);
+  blob('#7fb648', 34, 6, 15);
+  blob('#b4dc72', 22, 4, 10);
+  blob('#d8331f', 16, 5, 10);
+  // Rotkraut- und Zwiebelstreifen
+  for (let i = 0; i < 70; i++) {
+    const x = r() * S;
+    const y = r() * S;
+    const a = r() * Math.PI;
+    const l = 6 + r() * 14;
+    g.strokeStyle = r() < 0.55 ? '#6a1f70' : '#efe2ef';
+    g.lineWidth = 1.5 + r() * 2;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.quadraticCurveTo(x + Math.cos(a + 0.6) * l * 0.6, y + Math.sin(a + 0.6) * l * 0.6, x + Math.cos(a) * l, y + Math.sin(a) * l);
+    g.stroke();
+  }
   blob('#f4efe4', 18, 3, 9);
   g.restore();
   g.strokeStyle = 'rgba(160,104,48,0.75)';

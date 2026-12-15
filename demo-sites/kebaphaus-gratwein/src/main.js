@@ -137,7 +137,7 @@ function showMenu(id, instant) {
       .map(([code, name, all, desc, price]) => `<div class="item">${code ? `<span class="code">${code}</span>` : '<span></span>'}<div class="iname">${name}${all ? `<sup>${all}</sup>` : ''}</div><div class="iprice">${price} €</div><div class="idesc">${desc}</div></div>`)
       .join('');
   };
-  if (instant) return fill();
+  if (instant || CAPTURE) return fill();
   items.classList.add('swap');
   setTimeout(() => {
     fill();
@@ -173,7 +173,7 @@ $('#order').addEventListener('click', (e) => {
 const canvas = $('#gl');
 try {
   const small = Math.min(innerWidth, innerHeight) < 700;
-  story = createStory(canvas, { capture: CAPTURE, lowPower: small && !CAPTURE, maxDpr: small ? 1.75 : 2 });
+  story = createStory(canvas, { capture: CAPTURE, lowPower: small && !CAPTURE, maxDpr: small && !CAPTURE ? 1.75 : 2 });
 } catch (err) {
   console.warn('WebGL nicht verfügbar', err);
   document.documentElement.classList.add('no-gl');
@@ -292,7 +292,9 @@ function update(t, dt, instant) {
 
   // Navigation hell auf der Speisekarte
   const mr = menuSec.getBoundingClientRect();
-  nav.classList.toggle('light', mr.top < 40 && mr.bottom > 40);
+  const callBox = call.getBoundingClientRect();
+  const wipeOver = sstep(0.8, 1.0, c) > 0.85 && callBox.bottom > 40;
+  nav.classList.toggle('light', (mr.top < 40 && mr.bottom > 40) || wipeOver);
   const cr = ctaSec.getBoundingClientRect();
   callbar.classList.toggle('show', sm.hoursE > 0.45 && cr.top > vh * 0.6);
 
@@ -301,6 +303,8 @@ function update(t, dt, instant) {
   const callRect = call.getBoundingClientRect();
   const glOn = callRect.bottom > 1;
   canvas.style.visibility = glOn ? 'visible' : 'hidden';
+  // Nach der 3D-Strecke bekommt die Navigation einen Verlauf, damit nichts darunter durchscheint
+  nav.classList.toggle('solid', !glOn || wipeOver);
   if (story && glOn) story.render(storyV, t, dt);
 }
 const eOutC = (x) => 1 - Math.pow(1 - x, 3);
@@ -348,6 +352,7 @@ if (CAPTURE) {
     update(t, 1 / 30, true);
   };
   window.__variant = (v) => story?.setVariant(v);
+  window.__mix = (m) => story?.setVariantMix(m);
   window.__ready = true;
 } else {
   requestAnimationFrame(frame);
