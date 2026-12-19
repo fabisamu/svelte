@@ -66,6 +66,8 @@
       '<li><b>Live-Meldungen</b>, wie voll es ist. Sie werden spätestens am Morgen nach dem Event gelöscht.</li>' +
       '<li><b>Erinnerungen</b> an Events (Premium). Dafür schicken wir dir am Eventtag eine E-Mail.</li>' +
       '<li><b>Premium-Status</b>: gewählter Pass, Laufzeit und die Kundennummer bei unserem Zahlungsdienst.</li></ul>' +
+      '<p><b>Trinkspiele</b>: Wir speichern nicht, ob, was oder wie oft du spielst. Namen, die du für die Stempelrunde eingibst, ' +
+      'bleiben nur im geöffneten Browserfenster und werden nicht an uns geschickt.</p>' +
 
       '<h2>5. Freunde finden</h2>' +
       '<p>Andere Mitglieder sehen von dir <b>nur deinen Namen und dein Geschlecht</b>. Deine E-Mail-Adresse, dein Alter und deine übrigen Daten sieht niemand.</p><ul>' +
@@ -171,8 +173,11 @@
       '<p>Freundschaftsanfragen sind für Leute gedacht, die du kennst oder mit denen du ausgehen möchtest. Massenhaft Anfragen schicken, belästigen oder bedrängen ist verboten. ' +
       'Du kannst jede Person jederzeit entfernen oder blockieren. Verstöße meldest du an ' + val(o.email, 'E-Mail-Adresse') + '; wir können Konten dann sperren oder löschen.</p>' +
       '<h2>4. Was Premium enthält</h2>' +
-      '<p>Alle Clubs jeder Stadt, Live-Andrang am Eventabend, Erinnerungen per E-Mail am Eventtag und mehr Fragen an den KI-Assistenten pro Tag. ' +
+      '<p>Alle Clubs jeder Stadt, Live-Andrang am Eventabend, Erinnerungen per E-Mail am Eventtag, mehr Fragen an den KI-Assistenten pro Tag ' +
+      'und zwei zusätzliche Trinkspiele („Wer würde eher …“ und „Stempelrunde“). ' +
       'Der Live-Andrang beruht auf Meldungen anderer Gäste; wenn niemand meldet, gibt es keine Anzeige.</p>' +
+      '<p>Die Trinkspiele gibt es nur für Konten ab 18, auch das kostenlose Spiel „Ich hab noch nie …“. Sie sind Unterhaltung, keine Aufforderung zum Trinken: ' +
+      'Niemand muss trinken, jeder Schluck darf alkoholfrei sein, und wer fährt, trinkt nichts. Für deinen eigenen Alkoholkonsum bist du selbst verantwortlich.</p>' +
       '<h2>5. Preise und Laufzeit</h2><ul>' +
       '<li>Wochenpass: ' + euro(p.week.cents) + ' (Studierende ' + euro(p.week.student) + '), einmalige Zahlung, endet nach 7 Tagen von selbst.</li>' +
       '<li>Monatsabo: ' + euro(p.month.cents) + ' pro Monat (Studierende ' + euro(p.month.student) + ').</li>' +
@@ -210,6 +215,7 @@
       '<li>Unter 18 bist du in der Namenssuche von „Freunde finden“ nicht zu finden. Freunde fügen dich nur über deinen Code oder Einladungslink hinzu.</li>' +
       '<li>Andere sehen von dir nur deinen Namen und dein Geschlecht, nie dein Alter oder deine E-Mail-Adresse.</li>' +
       '<li>Premium kaufen kannst du erst ab 18.</li>' +
+      '<li>Die Trinkspiele gibt es erst ab 18, auch das kostenlose. Wer jünger ist, sieht sie gar nicht.</li>' +
       '<li>Bei Events, die ab 18 sind, kannst du nur zusagen, wenn du volljährig bist.</li>' +
       '<li>Der KI-Assistent gibt keine Tipps zum Umgehen von Alterskontrollen.</li></ul>' +
       '<h2>Mindestalter bei Events</h2>' +

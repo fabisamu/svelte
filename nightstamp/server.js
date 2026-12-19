@@ -73,6 +73,7 @@ function readJson(file) {
 }
 const VENUE_DATA = readJson('venues.json');
 const EVENT_DATA = readJson('events.json');
+const GAMES = readJson('games.json').games;
 const VENUES = new Map(VENUE_DATA.venues.map((v) => [v.id, v]));
 const EVENTS = new Map(EVENT_DATA.events.filter((e) => VENUES.has(e.venue)).map((e) => [e.id, e]));
 
@@ -667,6 +668,29 @@ async function friendBlock(req, res) {
 	socialReply(res, u);
 }
 
+/* ---------- Trinkspiele ---------- */
+/**
+ * Karten eines Spiels. Alle Spiele sind ab 18. Das Gratis-Spiel bekommt jedes Konto ab 18,
+ * die Premium-Spiele ohne Premium nur ein paar Probekarten. Was und wie oft jemand spielt, speichern wir nicht.
+ */
+async function gameDeck(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	if (!u.adult) throw new HttpError(403, 'adults_only');
+	if (limited('games:' + u.id, 60, 3600000)) throw new HttpError(429, 'slow_down');
+	const id = String(b.game || '');
+	const g = Object.hasOwn(GAMES, id) ? GAMES[id] : null;
+	if (!g) throw new HttpError(404, 'no_game');
+	const full = !g.premium || isPremium(u);
+	send(res, 200, {
+		game: id,
+		premium: !!g.premium,
+		preview: !full,
+		total: g.cards.length,
+		cards: full ? g.cards : g.cards.slice(0, g.preview || 3)
+	});
+}
+
 /* ---------- Zusagen, Meldungen, Erinnerungen ---------- */
 function eventFromBody(b) {
 	const e = EVENTS.get(String(b.eventId || ''));
@@ -1048,6 +1072,7 @@ const ROUTES = {
 	'POST /api/friends/respond': friendRespond,
 	'POST /api/friends/remove': friendRemove,
 	'POST /api/friends/block': friendBlock,
+	'POST /api/games/deck': gameDeck,
 	'POST /api/chat': chat,
 	'POST /api/checkout': checkout,
 	'POST /api/billing': billingPortal,

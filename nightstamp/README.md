@@ -31,6 +31,24 @@ E-Mail, die Freunde sind deutlich markierte Beispielprofile, und nichts wird ges
 - Anfragen annehmen, ablehnen, zurückziehen; Freunde entfernen; blockieren (die andere Person merkt nichts und findet einen nicht mehr).
 - Grenzen gegen Spam: höchstens 40 Anfragen pro Tag, 200 offene Anfragen, 30 Suchen pro Minute.
 
+## Trinkspiele
+
+Unter „Spiele“ (nur für Konten ab 18 sichtbar):
+
+| Spiel | Karten | Zugang |
+| --- | --- | --- |
+| Ich hab noch nie … | 64 | gratis für alle Konten ab 18 |
+| Wer würde eher … | 50 | Premium; ohne Premium 3 Probekarten, dann Hinweis auf Premium |
+| Stempelrunde (mit Namen, Aufgaben, Duellen, Regeln) | 63 | Premium; ohne Premium 3 Probekarten |
+
+- Eine Runde hat bis zu 40 Karten, alle 12 Karten kommt eine Wasserpause.
+- Die Karten liegen in `data/games.json` und gehen nur über den Server raus (`POST /api/games/deck`). Premium-Karten
+  sind also nicht im öffentlichen JavaScript zu finden. Unter 18 antwortet der Server mit „ab 18“.
+- Regeln für neue Karten: höchstens drei Schlucke, kein Exen und keine Shots, nichts Gefährliches, nichts Sexuelles,
+  niemanden bloßstellen. `npm run check` prüft unter anderem, dass DE und EN vorhanden sind und keine Shots vorkommen.
+- „Fair spielen“ steht bei jedem Spiel: Jeder Schluck darf alkoholfrei sein, niemand muss trinken, wer fährt, trinkt nichts.
+- Spielernamen bleiben im Browser und werden nicht gespeichert. Am Ende einer Runde gibt es „Runde auf Nightstamp einladen“.
+
 ## Was du eintragen musst (`.env`)
 
 | Wofür | Variablen | Woher |
@@ -81,7 +99,7 @@ public/og.png      Vorschaubild beim Teilen (WhatsApp, Instagram, …), 1200×63
 public/icon-*.png  App-Icons (Startbildschirm), dazu manifest.webmanifest und robots.txt
 scripts/           check-data.js (Daten prüfen), build-preview.js (preview.html bauen)
 public/fonts/      Schriften, lokal ausgeliefert (kein Google-Abruf)
-data/              Clubs, Events und die Datenbank-Datei db.json (wird beim Betrieb angelegt)
+data/              Clubs, Events, Spielkarten (games.json) und die Datenbank-Datei db.json (wird beim Betrieb angelegt)
 ```
 
 ## Datenschutz und Alter in Kürze

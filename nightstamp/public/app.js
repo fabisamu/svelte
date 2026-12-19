@@ -11,6 +11,7 @@
     check: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     bell: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    cards: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="6.5" width="11" height="15" rx="2" transform="rotate(-10 8.5 14)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" transform="rotate(8 15.5 10.5)" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     users: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.7.7 2.9 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     share: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     plus: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -126,7 +127,8 @@
         ['Alle Clubs der Stadt', 'Kostenlos siehst du drei pro Stadt.'],
         ['Live sehen, wie voll es ist', 'Vor dem Losgehen, nicht erst vor der Tür.'],
         ['Kein Event vergessen', 'Erinnerung per E-Mail am Eventtag.'],
-        ['Mehr Fragen an die KI', 'Bis zu 50 Fragen pro Tag an den Ausgeh-Assistenten.']
+        ['Mehr Fragen an die KI', 'Bis zu 50 Fragen pro Tag an den Ausgeh-Assistenten.'],
+        ['Zwei Trinkspiele mehr', '„Wer würde eher …“ und die Stempelrunde für den Vorabend. Ab 18.']
       ],
       priceLabel: 'Preis', normal: 'Normalpreis', studentL: 'Studierende',
       studentOk: 'Dein Konto läuft auf eine Hochschul-Adresse. Der Studierendenpreis gilt.',
@@ -157,7 +159,8 @@
           ['Clubs', FREE_CLUBS + ' je Stadt', 'Alle'],
           ['Live: Wie voll ist es?', 'Nur melden', 1],
           ['Erinnerung am Eventtag', 0, 1],
-          ['KI-Assistent', f.aiFree + ' Fragen pro Tag', f.aiPremium + ' pro Tag']
+          ['KI-Assistent', f.aiFree + ' Fragen pro Tag', f.aiPremium + ' pro Tag'],
+          ['Trinkspiele (ab 18)', '1 Spiel', 'Alle 3']
         ];
       },
       friends: 'Freunde',
@@ -190,6 +193,45 @@
       inviteBad: 'Dieser Einladungslink gilt nicht mehr. Frag nach dem neuen.',
       fGoing: function (names, more) { return names.join(names.length === 2 && !more ? ' und ' : ', ') + (more ? ' und ' + more + ' weitere' : '') + (names.length + more === 1 ? ' geht hin' : ' gehen hin'); },
       fGoingHead: 'Von deinen Freunden gehen hin',
+      games: 'Spiele',
+      gamesTitle: 'Trinkspiele',
+      gamesLead: 'Drei Spiele für den Vorabend oder die Hausparty. Ein Handy reicht für die ganze Runde. Eines ist gratis, zwei gibt es mit Premium.',
+      gamesAdult: 'Die Trinkspiele gibt es erst ab 18. Bis dahin: Schau, was in deiner Stadt los ist, und setz deinen Stempel.',
+      gameList: {
+        nie: ['Ich hab noch nie …', 'Der Klassiker mit 64 Karten rund ums Fortgehen. Wer es schon gemacht hat, trinkt.'],
+        eher: ['Wer würde eher …', 'Auf drei zeigen alle auf eine Person. 50 Karten über eure Ausgeh-Macken.'],
+        runde: ['Stempelrunde', 'Aufgaben, Duelle, Regeln und Abstimmungen mit euren Namen. 63 Karten, jede Runde anders.']
+      },
+      gameFree: 'Gratis', gamePremium: 'Premium', gamePlay: 'Spielen', gameTry: '3 Karten testen',
+      gameRules: {
+        nie: 'Lest die Karte laut vor. Alle, die das schon einmal gemacht haben, trinken einen Schluck. Dann gebt das Handy weiter.',
+        eher: 'Lest die Karte laut vor. Auf drei zeigen alle gleichzeitig auf eine Person. Wer die meisten Stimmen hat, trinkt zwei Schlucke.',
+        runde: 'Gebt eure Namen ein und legt das Handy in die Mitte. Jede Karte sagt, wer dran ist und was passiert. Eine neue Regel gilt, bis die nächste kommt.'
+      },
+      gameTryNote: 'Ohne Premium spielt ihr die ersten 3 Karten zum Ausprobieren.',
+      fairTitle: 'Fair spielen',
+      fair: [
+        'Jeder Schluck darf Wasser, Limo oder etwas Alkoholfreies sein.',
+        'Niemand muss trinken. Kein Exen, keine Shots auf Kommando.',
+        'Wer fährt, trinkt nichts.',
+        'Achtet aufeinander und hört rechtzeitig auf.'
+      ],
+      gamePlayers: 'Wer spielt mit?', gamePlayer: function (n) { return 'Person ' + n; },
+      gameAddPlayer: 'Person hinzufügen', gameDelPlayer: function (n) { return 'Person ' + n + ' entfernen'; },
+      gamePlayersFine: 'Die Namen bleiben auf diesem Handy und werden nirgends gespeichert.',
+      gameNeedPlayers: 'Gebt mindestens zwei Namen ein.',
+      gameStart: 'Los geht’s', gameNext: 'Weiter', gameBack: 'Zurück', gameQuit: 'Spiel beenden', gameAgain: 'Neu mischen', gameAll: 'Alle Spiele',
+      gameTap: 'Tipp auf die Karte für die nächste.',
+      gameNie: 'Ich hab noch nie …', gameEher: 'Wer würde eher …',
+      gameTypes: { task: 'Aufgabe', duel: 'Duell', cat: 'Kategorie', vote: 'Abstimmung', truth: 'Wahrheit oder Schluck', rule: 'Neue Regel', all: 'Alle', water: 'Wasserpause' },
+      gameWater: 'Alle trinken einen Schluck Wasser. Kurz durchatmen, dann geht’s weiter.',
+      gameRuleOn: 'Gilt gerade:',
+      gameOverTitle: 'Runde vorbei',
+      gameOverText: 'Gut gespielt! Trinkt ein Glas Wasser, bevor ihr losgeht, und schaut, wer heute wo hingeht.',
+      gameOverInvite: 'Runde auf Nightstamp einladen',
+      gamePaywallTitle: 'Das waren die Probekarten',
+      gamePaywall: function (n) { return 'Mit Premium spielt ihr alle ' + n + ' Karten, dazu das zweite Premium-Spiel, alle Clubs, Live-Andrang und Erinnerungen.'; },
+      gamePaywallBtn: 'Premium ansehen',
       heroTitle: 'Wo gehst du heute hin – und wer kommt mit?',
       heroLead: 'Nightstamp zeigt dir echte Clubnächte und Konzerte in deiner Stadt. Setz deinen Stempel, wenn du hingehst, und sieh sofort, welche Freunde auch dort sind.',
       heroCta: 'Kostenlos Konto erstellen', heroLogin: 'Ich habe schon ein Konto',
@@ -208,7 +250,8 @@
         ['Echte Termine', 'Aus öffentlichen Veranstaltungskalendern, mit Quelle und Ticketlink direkt zum Veranstalter. Ohne Aufschlag.'],
         ['Freunde finden', 'Über Name, Code oder Einladungslink. Sichtbar sind nur Name und Geschlecht.'],
         ['Wie voll ist es?', 'Live-Meldungen von Leuten, die schon dort sind. Bevor du losgehst, nicht erst vor der Tür.'],
-        ['Ausgeh-Assistent', 'Frag die KI nach dem passenden Abend, auf Deutsch oder Englisch.']
+        ['Vorglühen', 'Drei Trinkspiele für den Abend davor, eines davon gratis. Ab 18, und jeder Schluck darf alkoholfrei sein.'],
+        ['Ausgeh-Assistent', 'Frag die KI nach dem passenden Abend, auf Deutsch oder Englisch.', 'ai']
       ],
       promiseTitle: 'Deine Daten bleiben deine',
       promise: 'Andere sehen von dir nur Name und Geschlecht. Deine E-Mail-Adresse und dein Alter sieht niemand. Keine Werbung, kein Tracking, kein Verkauf von Daten. Du kannst dein Konto jederzeit mit einem Tipp löschen.',
@@ -243,7 +286,7 @@
         link_invalid: 'Dieser Anmeldelink ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.',
         login_required: 'Bitte melde dich zuerst an.', adults_only: 'Das geht erst ab 18.', not_going: 'Melden kann, wer zugesagt hat.', not_tonight: 'Melden geht nur am Abend des Events.',
         premium_required: 'Das gibt es mit Premium.', pay_not_configured: 'Die Zahlung ist noch nicht eingerichtet.', not_student: 'Der Studierendenpreis gilt nur mit Hochschul-E-Mail-Adresse.',
-        already_premium: 'Du hast schon ein laufendes Abo.', no_event: 'Dieses Event gibt es nicht mehr.', cancel_failed: 'Dein Abo konnte nicht beendet werden. Versuch es später nochmal oder schreib uns.',
+        already_premium: 'Du hast schon ein laufendes Abo.', no_event: 'Dieses Event gibt es nicht mehr.', no_game: 'Dieses Spiel gibt es nicht.', cancel_failed: 'Dein Abo konnte nicht beendet werden. Versuch es später nochmal oder schreib uns.',
         ai_not_configured: 'Der KI-Assistent ist noch nicht eingerichtet.', ai_busy: 'Der Assistent ist gerade überlastet. Versuch es gleich nochmal.',
         ai_limit_free: 'Du hast dein Tageslimit erreicht. Mit Premium kannst du mehr fragen.', ai_limit_premium: 'Du hast dein Tageslimit erreicht. Morgen geht es weiter.',
         ai_refused: 'Dabei kann ich nicht helfen.', ai_error: 'Da ist etwas schiefgegangen. Versuch es nochmal.',
@@ -354,7 +397,8 @@
         ['Every club in town', 'Free shows three per city.'],
         ['See live how full it is', 'Before you leave, not at the door.'],
         ['Never forget an event', 'Email reminder on the day.'],
-        ['More questions for the AI', 'Up to 50 questions a day for the going-out assistant.']
+        ['More questions for the AI', 'Up to 50 questions a day for the going-out assistant.'],
+        ['Two more drinking games', '“Who’s most likely to …” and Stamp Round for pre-drinks. 18+.']
       ],
       priceLabel: 'Price', normal: 'Standard', studentL: 'Students',
       studentOk: 'Your account uses a university address. The student price applies.',
@@ -385,7 +429,8 @@
           ['Clubs', FREE_CLUBS + ' per city', 'All'],
           ['Live: how full is it?', 'Report only', 1],
           ['Reminder on the day', 0, 1],
-          ['AI assistant', f.aiFree + ' questions a day', f.aiPremium + ' a day']
+          ['AI assistant', f.aiFree + ' questions a day', f.aiPremium + ' a day'],
+          ['Drinking games (18+)', '1 game', 'All 3']
         ];
       },
       friends: 'Friends',
@@ -418,6 +463,45 @@
       inviteBad: 'This invite link no longer works. Ask for the new one.',
       fGoing: function (names, more) { return names.join(names.length === 2 && !more ? ' and ' : ', ') + (more ? ' and ' + more + ' more' : '') + (names.length + more === 1 ? ' is going' : ' are going'); },
       fGoingHead: 'Friends who are going',
+      games: 'Games',
+      gamesTitle: 'Drinking games',
+      gamesLead: 'Three games for pre-drinks or a house party. One phone is enough for the whole group. One is free, two come with Premium.',
+      gamesAdult: 'The drinking games are 18+. Until then: see what’s on in your city and set your stamp.',
+      gameList: {
+        nie: ['Never have I ever …', 'The classic, with 64 cards about going out. If you’ve done it, you drink.'],
+        eher: ['Who’s most likely to …', 'On three, everyone points at someone. 50 cards about your going-out quirks.'],
+        runde: ['Stamp Round', 'Tasks, duels, rules and votes with your names. 63 cards, different every round.']
+      },
+      gameFree: 'Free', gamePremium: 'Premium', gamePlay: 'Play', gameTry: 'Try 3 cards',
+      gameRules: {
+        nie: 'Read the card out loud. Everyone who has done it takes a sip. Then pass the phone on.',
+        eher: 'Read the card out loud. On three, everyone points at one person at the same time. Whoever gets the most votes takes two sips.',
+        runde: 'Enter your names and put the phone in the middle. Each card says whose turn it is and what happens. A new rule stays until the next one.'
+      },
+      gameTryNote: 'Without Premium you play the first 3 cards to try it out.',
+      fairTitle: 'Play fair',
+      fair: [
+        'Any sip can be water, soda or something alcohol-free.',
+        'Nobody has to drink. No chugging, no shots on command.',
+        'Whoever is driving doesn’t drink.',
+        'Look out for each other and stop in time.'
+      ],
+      gamePlayers: 'Who’s playing?', gamePlayer: function (n) { return 'Player ' + n; },
+      gameAddPlayer: 'Add player', gameDelPlayer: function (n) { return 'Remove player ' + n; },
+      gamePlayersFine: 'The names stay on this phone and aren’t saved anywhere.',
+      gameNeedPlayers: 'Enter at least two names.',
+      gameStart: 'Let’s go', gameNext: 'Next', gameBack: 'Back', gameQuit: 'End game', gameAgain: 'Shuffle again', gameAll: 'All games',
+      gameTap: 'Tap the card for the next one.',
+      gameNie: 'Never have I ever …', gameEher: 'Who’s most likely to …',
+      gameTypes: { task: 'Task', duel: 'Duel', cat: 'Category', vote: 'Vote', truth: 'Truth or sip', rule: 'New rule', all: 'Everyone', water: 'Water break' },
+      gameWater: 'Everyone has a sip of water. Take a breath, then carry on.',
+      gameRuleOn: 'Current rule:',
+      gameOverTitle: 'Round over',
+      gameOverText: 'Well played! Have a glass of water before you head out, and see who’s going where tonight.',
+      gameOverInvite: 'Invite the group to Nightstamp',
+      gamePaywallTitle: 'Those were the sample cards',
+      gamePaywall: function (n) { return 'With Premium you play all ' + n + ' cards, plus the second Premium game, every club, live crowd levels and reminders.'; },
+      gamePaywallBtn: 'See Premium',
       heroTitle: 'Where are you going tonight – and who’s coming?',
       heroLead: 'Nightstamp shows you real club nights and gigs in your city. Set your stamp when you’re going and see right away which friends will be there too.',
       heroCta: 'Create a free account', heroLogin: 'I already have an account',
@@ -436,7 +520,8 @@
         ['Real dates', 'From public event calendars, with source and a ticket link straight to the organiser. No fees.'],
         ['Find friends', 'By name, code or invite link. Only name and gender are visible.'],
         ['How full is it?', 'Live reports from people already there. Before you leave, not at the door.'],
-        ['Going-out assistant', 'Ask the AI for the right night out, in English or German.']
+        ['Pre-drinks', 'Three drinking games for the night before, one of them free. 18+, and every sip can be alcohol-free.'],
+        ['Going-out assistant', 'Ask the AI for the right night out, in English or German.', 'ai']
       ],
       promiseTitle: 'Your data stays yours',
       promise: 'Others only see your name and gender. Nobody sees your email address or age. No ads, no tracking, no selling of data. You can delete your account with one tap at any time.',
@@ -471,7 +556,7 @@
         link_invalid: 'This sign-in link has expired or was already used. Request a new one.',
         login_required: 'Please sign in first.', adults_only: 'That’s for ages 18 and over.', not_going: 'Only people who said they’re going can report.', not_tonight: 'Reports only work on the night of the event.',
         premium_required: 'That comes with Premium.', pay_not_configured: 'Payment isn’t set up yet.', not_student: 'The student price needs a university email address.',
-        already_premium: 'You already have a running subscription.', no_event: 'This event no longer exists.', cancel_failed: 'We couldn’t end your subscription. Try again later or write to us.',
+        already_premium: 'You already have a running subscription.', no_event: 'This event no longer exists.', no_game: 'This game doesn’t exist.', cancel_failed: 'We couldn’t end your subscription. Try again later or write to us.',
         ai_not_configured: 'The AI assistant isn’t set up yet.', ai_busy: 'The assistant is busy right now. Try again in a moment.',
         ai_limit_free: 'You’ve reached today’s limit. Premium lets you ask more.', ai_limit_premium: 'You’ve reached today’s limit. More tomorrow.',
         ai_refused: 'I can’t help with that.', ai_error: 'Something went wrong. Try again.',
@@ -503,6 +588,8 @@
     view: { type: 'list' }, just: null, scrollY: 0,
     dialog: null, returnFocus: null,
     fr: { q: '', results: null, busy: false, short: false },
+    game: null,
+    gamePlayers: ['', ''],
     pass: 'week', student: false, confirmDelete: false, buyErr: false,
     ai: { consent: lsGet('ns_ai_consent') === '1', msgs: [], busy: false, left: null, draft: '' },
     loadError: false
@@ -1045,7 +1132,7 @@
       return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';
     }).join('') + '</ol>';
 
-    h += '<h2 class="sub">' + esc(L.featsTitle) + '</h2><ul class="feats">' + L.feats.filter(function (x, i) { return i !== 3 || DATA.features.ai; }).map(function (x) {
+    h += '<h2 class="sub">' + esc(L.featsTitle) + '</h2><ul class="feats">' + L.feats.filter(function (x) { return x[2] !== 'ai' || DATA.features.ai; }).map(function (x) {
       return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';
     }).join('') + '</ul>';
 
@@ -1239,6 +1326,156 @@
     }
     m.textContent = '';
   }
+  /* ---------- Trinkspiele ---------- */
+  var GAME_IDS = ['nie', 'eher', 'runde'];
+  var GAME_PREMIUM = { nie: false, eher: true, runde: true };
+  var GAME_ROUND = 40, GAME_WATER = 12, GAME_MAX_PLAYERS = 12;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function gameFor(id) {
+    if (!state.game || state.game.id !== id) state.game = { id: id, phase: 'intro', deck: null, preview: false, total: 0, seq: [], i: 0, err: '', busy: false };
+    return state.game;
+  }
+  function gamePlayers() {
+    return state.gamePlayers.map(function (n) { return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 16); }).filter(Boolean);
+  }
+  /** Mischt eine Runde: höchstens 40 Karten, alle 12 Karten eine Wasserpause, in der Stempelrunde mit Namen. */
+  function dealGame(g) {
+    var players = gamePlayers(), n = players.length, turn = 0;
+    var cards = g.preview ? g.deck.slice() : shuffle(g.deck.slice()).slice(0, GAME_ROUND);
+    g.seq = [];
+    cards.forEach(function (c, k) {
+      if (!g.preview && k && k % GAME_WATER === 0) g.seq.push({ type: 'water' });
+      var x = { type: c.type || g.id, de: c.de, en: c.en };
+      if (g.id === 'runde' && n) {
+        var pi = turn++ % n, qi = (pi + 1 + Math.floor(Math.random() * (n - 1))) % n;
+        x.p = players[pi]; x.q = players[qi];
+      }
+      g.seq.push(x);
+    });
+    g.i = 0;
+    g.phase = 'play';
+  }
+  function gameText(x) {
+    return String(x[state.lang] || x.de).replace(/\{p\}/g, x.p || '').replace(/\{q\}/g, x.q || '');
+  }
+  function fairPanel() {
+    var L = t();
+    return '<section class="panel fair"><h2>' + esc(L.fairTitle) + '</h2><ul>' + L.fair.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<p class="fine">' + link('youth', legalName('youth')) + '</p></section>';
+  }
+  function gameBadge(id) {
+    var L = t();
+    return GAME_PREMIUM[id] ? '<span class="gbadge prem">' + ICON.star + esc(L.gamePremium) + '</span>' : '<span class="gbadge">' + esc(L.gameFree) + '</span>';
+  }
+  function viewGames() {
+    var L = t();
+    var h = '<h1 class="title" id="view-title" tabindex="-1">' + esc(L.gamesTitle) + '</h1>';
+    if (!me().adult) return h + '<p class="note">' + esc(L.gamesAdult) + '</p>';
+    h += '<p class="lede">' + esc(L.gamesLead) + '</p><ul class="glist">';
+    GAME_IDS.forEach(function (id) {
+      var info = L.gameList[id], locked = GAME_PREMIUM[id] && !isPremium();
+      h += '<li class="gitem g-' + id + '"><div class="ghead"><h2>' + esc(info[0]) + '</h2>' + gameBadge(id) + '</div><p>' + esc(info[1]) + '</p>' +
+        '<button type="button" class="' + (locked ? 'ghost' : 'primary hot') + '" id="play-' + id + '" data-action="game-open" data-id="' + id + '">' + esc(locked ? L.gameTry : L.gamePlay) + '</button></li>';
+    });
+    return h + '</ul>' + fairPanel();
+  }
+  function gameCard(g) {
+    var L = t(), x = g.seq[g.i], label, text;
+    if (x.type === 'water') { label = L.gameTypes.water; text = L.gameWater; }
+    else if (g.id === 'nie') { label = L.gameNie; text = '… ' + gameText(x) + '.'; }
+    else if (g.id === 'eher') { label = L.gameEher; text = '… ' + gameText(x) + '?'; }
+    else { label = L.gameTypes[x.type] || ''; text = gameText(x); }
+    var h = '<button type="button" class="gcard t-' + esc(x.type) + '" id="game-card" data-action="game-next" aria-describedby="game-tap">' +
+      '<span class="gtype">' + esc(label) + '</span><span class="gtext" aria-live="polite">' + esc(text) + '</span></button>';
+    if (g.id === 'runde' && x.type !== 'rule') {
+      for (var k = g.i - 1; k >= 0; k--) {
+        if (g.seq[k].type === 'rule') { h += '<p class="grule"><b>' + esc(L.gameRuleOn) + '</b> ' + esc(gameText(g.seq[k])) + '</p>'; break; }
+      }
+    }
+    return h;
+  }
+  function viewGame(id) {
+    var L = t(), g = gameFor(id), info = L.gameList[id];
+    var h = '<button type="button" class="back" id="back" data-action="games">' + esc(L.gameAll) + '</button>';
+    h += '<div class="ghead"><h1 class="title" id="view-title" tabindex="-1">' + esc(info[0]) + '</h1>' + gameBadge(id) + '</div>';
+    if (!me().adult) return h + '<p class="note">' + esc(L.gamesAdult) + '</p>';
+
+    if (g.phase === 'play') {
+      var n = g.seq.length;
+      h += '<div class="gprog" aria-hidden="true"><i style="width:' + Math.round((g.i + 1) / n * 100) + '%"></i></div>';
+      h += '<p class="fine gcount">' + (g.i + 1) + ' / ' + n + '</p>';
+      h += gameCard(g);
+      h += '<p class="fine" id="game-tap">' + esc(L.gameTap) + '</p>';
+      h += '<div class="acts gnav"><button type="button" class="ghost" id="game-back" data-action="game-back"' + (g.i ? '' : ' disabled') + '>' + esc(L.gameBack) + '</button>' +
+        '<button type="button" class="primary hot" id="game-next" data-action="game-next">' + esc(L.gameNext) + '</button></div>';
+      h += '<button type="button" class="linkbtn" id="game-quit" data-action="game-quit">' + esc(L.gameQuit) + '</button>';
+      return h;
+    }
+    if (g.phase === 'end') {
+      h += '<div class="panel gover"><h2>' + esc(L.gameOverTitle) + '</h2><p>' + esc(L.gameOverText) + '</p>' +
+        '<div class="acts"><button type="button" class="primary hot" id="game-again" data-action="game-again">' + esc(L.gameAgain) + '</button>' +
+        '<button type="button" class="ghost" id="game-invite" data-action="fr-invite">' + ICON.share + esc(L.gameOverInvite) + '</button></div></div>';
+      return h + '<button type="button" class="linkbtn" id="game-all" data-action="games">' + esc(L.gameAll) + '</button>';
+    }
+    if (g.phase === 'paywall') {
+      h += '<div class="panel gover"><h2>' + esc(L.gamePaywallTitle) + '</h2><p>' + esc(L.gamePaywall(g.total)) + '</p>' +
+        '<div class="acts"><button type="button" class="primary hot" id="game-prem" data-action="premium">' + ICON.star + esc(L.gamePaywallBtn) + '</button>' +
+        '<button type="button" class="ghost" id="game-all" data-action="games">' + esc(L.gameAll) + '</button></div></div>';
+      return h;
+    }
+
+    // Vor dem Spiel: Regeln, bei der Stempelrunde die Namen.
+    h += '<p class="lede">' + esc(L.gameRules[id]) + '</p>';
+    if (GAME_PREMIUM[id] && !isPremium()) h += '<p class="note">' + esc(L.gameTryNote) + '</p>';
+    h += '<form id="gameForm" novalidate>';
+    if (id === 'runde') {
+      h += '<fieldset class="field gplayers"><legend>' + esc(L.gamePlayers) + '</legend>';
+      state.gamePlayers.forEach(function (name, i) {
+        h += '<div class="gp"><input class="input" id="game-p-' + i + '" data-i="' + i + '" type="text" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="' + esc(name) + '" aria-label="' + esc(L.gamePlayer(i + 1)) + '" placeholder="' + esc(L.gamePlayer(i + 1)) + '">' +
+          (state.gamePlayers.length > 2 ? '<button type="button" class="ghost gdel" id="game-del-' + i + '" data-action="game-delp" data-i="' + i + '" aria-label="' + esc(L.gameDelPlayer(i + 1)) + '">×</button>' : '') + '</div>';
+      });
+      if (state.gamePlayers.length < GAME_MAX_PLAYERS) h += '<button type="button" class="linkbtn" id="game-addp" data-action="game-addp">' + ICON.plus + esc(L.gameAddPlayer) + '</button>';
+      h += '<p class="fine">' + esc(L.gamePlayersFine) + '</p></fieldset>';
+    }
+    h += '<p class="err" id="game-err" role="alert">' + esc(g.err) + '</p>';
+    h += '<button type="submit" class="primary hot wide" id="game-start"' + (g.busy ? ' disabled' : '') + '>' + esc(L.gameStart) + '</button></form>';
+    return h + fairPanel();
+  }
+  function startGame() {
+    var g = state.game, L = t();
+    if (!g || g.busy) return;
+    g.err = '';
+    if (g.id === 'runde' && gamePlayers().length < 2) { g.err = L.gameNeedPlayers; render(); focusId('game-p-0'); return; }
+    var ready = g.deck ? Promise.resolve() : api('/api/games/deck', { game: g.id }).then(function (r) {
+      g.deck = r.cards; g.preview = !!r.preview; g.total = r.total;
+    });
+    g.busy = true;
+    render();
+    ready.then(function () {
+      g.busy = false;
+      dealGame(g);
+      render();
+      window.scrollTo(0, 0);
+      focusId('game-card');
+    }, function (err) {
+      g.busy = false;
+      g.err = errText(err);
+      render();
+    });
+  }
+  function stepGame(d) {
+    var g = state.game;
+    if (!g || g.phase !== 'play') return;
+    if (d < 0) { if (g.i > 0) g.i--; }
+    else if (g.i < g.seq.length - 1) g.i++;
+    else g.phase = g.preview ? 'paywall' : 'end';
+    render();
+    if (g.phase !== 'play') { window.scrollTo(0, 0); focusId(g.phase === 'end' ? 'game-again' : 'game-prem'); }
+  }
+
   function renderChrome() {
     var L = t(), vt = state.view.type;
     document.documentElement.lang = state.lang;
@@ -1257,16 +1494,19 @@
     hl.hidden = inside || !DATA;
     hl.textContent = L.signin;
     var nd = document.getElementById('nav-discover'), nf = document.getElementById('nav-friends'), np = document.getElementById('nav-premium'), na = document.getElementById('nav-account');
+    var ng = document.getElementById('nav-games');
+    ng.hidden = !(inside && me().adult);
+    ng.innerHTML = ICON.cards + '<span>' + esc(L.games) + '</span>';
     var reqs = inside ? social().incoming.length : 0;
     nd.innerHTML = ICON.search + '<span>' + esc(L.discover) + '</span>';
     nf.innerHTML = ICON.users + '<span>' + esc(L.friends) + '</span>' + (reqs ? '<b class="badge">' + reqs + '<span class="sr"> ' + esc(L.frRequests) + '</span></b>' : '');
     np.innerHTML = ICON.star + '<span>' + esc(L.premium) + '</span>';
     na.innerHTML = ICON.person + '<span>' + esc(L.account) + '</span>';
-    [[nd, vt === 'list' || vt === 'event' || vt === 'club'], [nf, vt === 'friends'], [np, vt === 'premium'], [na, vt === 'account']].forEach(function (p) {
+    [[nd, vt === 'list' || vt === 'event' || vt === 'club'], [nf, vt === 'friends'], [np, vt === 'premium'], [ng, vt === 'games' || vt === 'game'], [na, vt === 'account']].forEach(function (p) {
       if (p[1]) p[0].setAttribute('aria-current', 'page'); else p[0].removeAttribute('aria-current');
     });
     fab.innerHTML = ICON.spark + '<span>' + esc(L.aiBtn) + '</span>';
-    fab.hidden = !DATA || !inside;
+    fab.hidden = !DATA || !inside || vt === 'game';
   }
   function render() {
     var v = state.view, keep = document.activeElement && document.activeElement.id;
@@ -1288,6 +1528,8 @@
     else if (v.type === 'premium') app.innerHTML = viewPremium();
     else if (v.type === 'account') app.innerHTML = viewAccount();
     else if (v.type === 'friends') app.innerHTML = viewFriends();
+    else if (v.type === 'games') app.innerHTML = viewGames();
+    else if (v.type === 'game' && Object.prototype.hasOwnProperty.call(GAME_PREMIUM, v.id)) app.innerHTML = viewGame(v.id);
     else if (v.type === 'legal') app.innerHTML = viewLegal(v.page);
     else { state.view = { type: 'list' }; app.innerHTML = viewList(); fitPicks(); }
     state.just = null;
@@ -1559,6 +1801,14 @@
     else if (a === 'discover') { goList(false); }
     else if (a === 'account') { if (!needLogin()) open({ type: 'account' }); }
     else if (a === 'friends') { if (!needLogin()) open({ type: 'friends' }); }
+    else if (a === 'games') { if (!needLogin()) { state.game = null; open({ type: 'games' }); } }
+    else if (a === 'game-open') { state.game = null; open({ type: 'game', id: id }); }
+    else if (a === 'game-next') { stepGame(1); }
+    else if (a === 'game-back') { stepGame(-1); }
+    else if (a === 'game-quit') { state.game = null; open({ type: 'games' }); }
+    else if (a === 'game-again') { if (state.game) { dealGame(state.game); render(); window.scrollTo(0, 0); focusId('game-card'); } }
+    else if (a === 'game-addp') { if (state.gamePlayers.length < GAME_MAX_PLAYERS) { state.gamePlayers.push(''); render(); focusId('game-p-' + (state.gamePlayers.length - 1)); } }
+    else if (a === 'game-delp') { state.gamePlayers.splice(+el.getAttribute('data-i'), 1); render(); focusId('game-addp') || focusId('game-p-0'); }
     else if (a === 'profile') { openProfile(false); }
     else if (a === 'back') { goList(true); }
     else if (a === 'close') { closeDialog(); }
@@ -1587,12 +1837,12 @@
     }
     else if (a.indexOf('fr-') === 0) { el.disabled = true; runFriend(a, id); }
     else if (a === 'logout') {
-      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; goList(false); toast(L.loggedOut); }, fail);
+      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; state.game = null; state.gamePlayers = ['', '']; goList(false); toast(L.loggedOut); }, fail);
     }
     else if (a === 'delete') { state.confirmDelete = true; render(); focusId('del-yes'); }
     else if (a === 'delete-no') { state.confirmDelete = false; render(); focusId('del'); }
     else if (a === 'delete-yes') {
-      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; goList(false); toast(L.deleted); }, fail);
+      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; state.game = null; state.gamePlayers = ['', '']; goList(false); toast(L.deleted); }, fail);
     }
     else if (a === 'copy') {
       var e = eventById(id);
@@ -1625,6 +1875,7 @@
       askAi(document.getElementById('chat-input').value);
       return;
     }
+    if (f.id === 'gameForm') { evt.preventDefault(); startGame(); return; }
     if (f.id === 'friendForm') {
       evt.preventDefault();
       searchFriends(val('fr-q'));
@@ -1707,9 +1958,16 @@
   document.addEventListener('input', function (evt) {
     if (evt.target.id === 'chat-input') state.ai.draft = evt.target.value;
     else if (evt.target.id === 'fr-q') state.fr.q = evt.target.value;
+    else if (evt.target.id.indexOf('game-p-') === 0) state.gamePlayers[+evt.target.getAttribute('data-i')] = evt.target.value;
   });
   document.addEventListener('keydown', function (evt) {
     if (evt.key === 'Escape' && state.dialog && !state.dialog.locked) { evt.preventDefault(); closeDialog(); }
+    // Im Spiel blättern die Pfeiltasten die Karten.
+    else if (!state.dialog && state.view.type === 'game' && state.game && state.game.phase === 'play' && (evt.key === 'ArrowRight' || evt.key === 'ArrowLeft') &&
+      !/^(INPUT|TEXTAREA|SELECT)$/.test((evt.target && evt.target.tagName) || '')) {
+      evt.preventDefault();
+      stepGame(evt.key === 'ArrowRight' ? 1 : -1);
+    }
   });
 
   window.addEventListener('resize', fitPicks);

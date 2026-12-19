@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nightstamp</title>
-<meta name="claude:search" content="Nightstamp ist eine Ausgeh-App für Graz, Wien, Linz, Salzburg und Innsbruck: echte Clubnächte und Konzerte mit Quelle, Zusagen per Stempel und „Freunde finden“, bei dem andere nur Name und Geschlecht sehen. Dunkles Nachtblau mit pinkem Stempel, gebaut fürs Handy. Diese Vorschau läuft ohne Server mit Beispielprofilen.">
+<meta name="claude:search" content="Nightstamp ist eine Ausgeh-App für Graz, Wien, Linz, Salzburg und Innsbruck: echte Clubnächte und Konzerte mit Quelle, Zusagen per Stempel, „Freunde finden“, bei dem andere nur Name und Geschlecht sehen, und drei Trinkspiele ab 18. Dunkles Nachtblau mit pinkem Stempel, gebaut fürs Handy. Diese Vorschau läuft ohne Server mit Beispielprofilen.">
 <meta name="theme-color" content="#0E1030">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwRTEwMzAiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOCAzMiAzMikiPjxyZWN0IHg9IjEwIiB5PSIxOCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjI4IiByeD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkY2QkE2IiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMjIgMzlWMjVsMTIgMTRWMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGNkJBNiIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iMzIiIHI9IjMuNSIgZmlsbD0iI0ZGNkJBNiIvPjwvZz48L3N2Zz4K" type="image/svg+xml">
@@ -211,11 +211,16 @@ a{color:inherit}
 /* Bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.55rem 1.25rem calc(.55rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
 @supports (backdrop-filter:blur(8px)){.bar{background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
-.barin{display:grid;grid-template-columns:1fr 1fr auto 1fr;align-items:center;gap:.25rem;max-width:44rem;margin:0 auto}
+.barin{display:flex;align-items:center;justify-content:space-between;gap:.25rem;max-width:44rem;margin:0 auto}
+.barin .navbtn{flex:1 1 0}
 .navbtn{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:3.9rem;border:0;background:none;padding:.3rem .4rem;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer}
 .navbtn[aria-current="page"]{color:var(--ink)}
 .navprem{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:999px;background:var(--ink);padding:.75rem 1.3rem;font-size:1rem;font-weight:700;color:var(--paper);cursor:pointer}
 @media (max-width:24rem){.navbtn{min-width:0;padding:.3rem .2rem;font-size:.72rem}.navprem{padding:.65rem .9rem;font-size:.9rem}}
+/* Fünf Punkte in der Leiste (mit „Spiele“): enger setzen, damit alles auf kleine Handys passt. */
+@media (max-width:30rem){.barin:has(#nav-games:not([hidden])) .navbtn{min-width:0;padding:.3rem .1rem;font-size:.7rem}
+  .barin:has(#nav-games:not([hidden])) .navprem{padding:.65rem .8rem;font-size:.88rem;gap:.35rem}
+  .bar:has(#nav-games:not([hidden])){padding-left:.6rem;padding-right:.6rem}}
 .bar[hidden]{display:none}
 .navprem[aria-current="page"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
 
@@ -402,12 +407,52 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
 .finalcta .herolead{margin:0 0 1rem;font-family:var(--display);font-stretch:85%;font-size:1.5rem}
 @media (prefers-reduced-motion: reduce){.herostamp{animation:none}}
 
+/* ---------- Trinkspiele ---------- */
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.ghead .title{margin-right:.2rem}
+.gbadge{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;font-size:.78rem;font-weight:700;color:var(--ink)}
+.gbadge.prem{border-color:transparent;background:var(--ink);color:var(--paper)}
+.gbadge svg{width:13px;height:13px}
+.glist{display:grid;gap:.9rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.gitem{position:relative;overflow:hidden;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--surface)}
+.gitem::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--gc,var(--stamp))}
+.g-nie{--gc:var(--stamp)}.g-eher{--gc:var(--g-rave)}.g-runde{--gc:var(--g-house)}
+.gitem h2{margin:0;font-family:var(--display);font-weight:800;font-stretch:85%;font-size:1.45rem;line-height:1.15}
+.gitem p{margin:.45rem 0 .9rem;color:var(--muted)}
+.fair ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.fair li{margin:.25rem 0}
+.gprog{height:6px;margin:1rem 0 .3rem;border-radius:999px;background:var(--line);overflow:hidden}
+.gprog i{display:block;height:100%;border-radius:inherit;background:var(--stamp);transition:width .25s ease}
+.gcount{margin:0 0 .6rem;text-align:right}
+.gcard{display:flex;flex-direction:column;justify-content:center;gap:1rem;width:100%;min-height:min(40vh,19rem);padding:1.4rem 1.3rem;border:2px solid var(--gc,var(--stamp));border-radius:1.4rem;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--gc,var(--stamp)) 22%,transparent),transparent 60%),var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.gcard:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gcard .gtype{align-self:flex-start;border:2px solid var(--gc,var(--stamp));border-radius:.5rem;padding:.2rem .6rem;font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gc,var(--stamp));transform:rotate(-3deg)}
+.gcard .gtext{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:clamp(1.55rem,6.4vw,2.2rem);line-height:1.15;text-wrap:pretty}
+.t-duel{--gc:var(--g-hiphop)}.t-cat{--gc:var(--g-dnb)}.t-vote{--gc:var(--g-rave)}.t-truth{--gc:var(--g-latin)}.t-rule{--gc:var(--g-festival)}.t-all{--gc:var(--g-house)}.t-task{--gc:var(--stamp)}
+.t-water{--gc:var(--g-techno)}
+.grule{margin:.8rem 0 0;padding:.6rem .8rem;border-left:4px solid var(--g-festival);border-radius:.3rem;background:var(--surface);font-size:.92rem}
+.grule b{color:var(--g-festival)}
+#game-tap{margin:.6rem 0 0}
+.gnav{display:grid;grid-template-columns:1fr 2fr;gap:.6rem}
+.gnav button{justify-content:center}
+.gnav button:disabled{opacity:.4;cursor:default}
+#game-quit,#game-all{margin-top:.8rem}
+.gover h2{font-size:1.6rem}
+.gplayers{display:grid;gap:.5rem}
+.gp{display:flex;gap:.4rem}
+.gp input{flex:1;min-width:0;font-size:16px}
+.gdel{flex:none;width:2.9rem;padding:0;justify-content:center;font-size:1.2rem}
+#game-start{margin-top:.4rem}
+@media (prefers-reduced-motion:reduce){.gprog i{transition:none}}
+
 .pvbanner{margin:0;padding:.55rem max(1rem,env(safe-area-inset-left));background:var(--stamp);color:#0E1030;font-size:.85rem;line-height:1.4;text-align:center}
 .pvbanner b{font-weight:700}
+.pvbanner button{margin-left:.3rem;border:0;border-radius:999px;background:#0E1030;color:#EDECFB;padding:.25rem .7rem;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
-<p class="pvbanner"><b>Vorschau ohne Server.</b> Registrieren geht ohne E-Mail. Lena, Jonas, Mira, Kim und Alex sind Beispielprofile, und nach dem Neuladen ist alles weg.</p>
+<p class="pvbanner"><b>Vorschau ohne Server.</b> Registrieren geht ohne E-Mail. Lena, Jonas, Mira, Kim und Alex sind Beispielprofile, und nach dem Neuladen ist alles weg. <button type="button" id="pv-prem">Premium testen</button></p>
 <div class="wrap" id="page">
   <header class="top">
     <button type="button" class="brand" id="brand" data-action="discover">Nightstamp</button>
@@ -429,6 +474,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     <button type="button" class="navbtn" id="nav-discover" data-action="discover"></button>
     <button type="button" class="navbtn" id="nav-friends" data-action="friends"></button>
     <button type="button" class="navprem" id="nav-premium" data-action="premium"></button>
+    <button type="button" class="navbtn" id="nav-games" data-action="games" hidden></button>
     <button type="button" class="navbtn" id="nav-account" data-action="account"></button>
   </div>
 </nav>
@@ -476,7 +522,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
 		var u = account;
 		return {
 			email: u.email, name: u.name, gender: u.gender, needsProfile: false, code: u.code, findable: u.findable, shareGoing: u.shareGoing,
-			adult: u.adult, studentEligible: false, premium: null, billing: false, going: Object.keys(u.going), reminders: [], reports: u.reports
+			adult: u.adult, studentEligible: false, premium: u.premium ? { plan: 'month', until: Date.now() + 30 * 86400000, renews: true } : null, billing: false, going: Object.keys(u.going), reminders: [], reports: u.reports
 		};
 	}
 	function list(map) { return Object.keys(map).map(function (id) { return P[id]; }).filter(Boolean); }
@@ -577,6 +623,13 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
 		'/api/checkout': function () { return err(503, 'pay_not_configured'); },
 		'/api/billing': function () { return err(503, 'pay_not_configured'); },
 		'/api/chat': function () { return err(503, 'ai_not_configured'); },
+		'/api/games/deck': function (b) {
+			if (!account.adult) return err(403, 'adults_only');
+			var g = Object.prototype.hasOwnProperty.call(DATA.games, b.game) ? DATA.games[b.game] : null;
+			if (!g) return err(404, 'no_game');
+			var full = !g.premium || account.premium;
+			return res(200, { game: b.game, premium: g.premium, preview: !full, total: g.cards.length, cards: full ? g.cards : g.cards.slice(0, g.preview || 3) });
+		},
 		'/api/profile': function (b) {
 			if ('name' in b) { var n = cleanName(b.name); if (!n) return err(400, 'bad_name'); account.name = n; }
 			if ('gender' in b) { if (['m', 'w', 'd'].indexOf(b.gender) === -1) return err(400, 'bad_gender'); account.gender = b.gender; }
@@ -638,6 +691,27 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
 		return new Promise(function (ok) { setTimeout(function () { ok(r(b)); }, 120); });
 	};
 
+	// Premium zum Ausprobieren ein- und ausschalten (nur in der Vorschau; echte Zahlung gibt es hier nicht).
+	function say(msg) {
+		var t = document.getElementById('toast');
+		if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 3600); }
+	}
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('#pv-prem');
+		if (!b) return;
+		if (!(session && account)) { say('Registrier dich zuerst, dann kannst du Premium hier testen.'); return; }
+		account.premium = !account.premium;
+		b.textContent = account.premium ? 'Premium-Test beenden' : 'Premium testen';
+		say(account.premium ? 'Vorschau: Premium ist zum Testen an. Es wird nichts bezahlt.' : 'Vorschau: Premium ist wieder aus.');
+		var r = document.createElement('button');
+		r.type = 'button'; r.hidden = true; r.setAttribute('data-action', 'retry');
+		document.body.appendChild(r); r.click(); r.remove();
+	});
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('[data-action="logout"],[data-action="delete-yes"]');
+		if (b && account) { account.premium = false; var p = document.getElementById('pv-prem'); if (p) p.textContent = 'Premium testen'; }
+	}, true);
+
 	// Herunterladen ist in der Vorschau gesperrt: den Export als Hinweis erklären statt ins Leere zu klicken.
 	document.addEventListener('click', function (e) {
 		var a = e.target.closest && e.target.closest('#export');
@@ -646,7 +720,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
 		var t = document.getElementById('toast');
 		if (t) { t.textContent = 'Vorschau: Auf der echten Seite lädt das eine Datei mit allen deinen Daten herunter.'; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 3600); }
 	}, true);
-})({"updated":"2026-12-15","cities":[{"id":"graz","de":"Graz","en":"Graz"},{"id":"wien","de":"Wien","en":"Vienna"},{"id":"linz","de":"Linz","en":"Linz"},{"id":"salzburg","de":"Salzburg","en":"Salzburg"},{"id":"innsbruck","de":"Innsbruck","en":"Innsbruck"}],"venues":[{"id":"postgarage","city":"graz","name":"Postgarage","street":"Dreihackengasse 42","zip":"8020","genres":["techno","house","party"],"url":"https://www.postgarage.at/"},{"id":"ppc","city":"graz","name":"ppc – Project Pop Culture","street":"Neubaugasse 6","zip":"8020","genres":["pop","rock","party"],"url":"https://www.popculture.at/"},{"id":"orpheum","city":"graz","name":"Orpheum","street":"Orpheumgasse 8","zip":"8020","genres":["pop","rock"],"url":"https://spielstaetten.buehnen-graz.com/"},{"id":"domimberg","city":"graz","name":"Dom im Berg","street":"Schloßbergplatz 1","zip":"8010","genres":["pop","techno","party"],"url":"https://spielstaetten.buehnen-graz.com/"},{"id":"kottulinsky","city":"graz","name":"Kottulinsky","street":"Beethovenstraße 9","zip":"8010","genres":["house","hiphop","party"],"url":"https://www.kottulinsky.at/"},{"id":"explosiv","city":"graz","name":"Explosiv","street":"Bahnhofgürtel 55a","zip":"8020","genres":["rock"],"url":"https://www.explosiv.at/"},{"id":"grelleforelle","city":"wien","name":"Grelle Forelle","street":"Spittelauer Lände 12","zip":"1090","genres":["techno","house","dnb"],"url":"https://www.grelleforelle.com/"},{"id":"daswerk","city":"wien","name":"Das Werk","street":"Spittelauer Lände 12","zip":"1090","genres":["techno","rave"],"url":"https://www.daswerk.org/"},{"id":"flex","city":"wien","name":"Flex","street":"Augartenbrücke 1","zip":"1010","genres":["techno","dnb","rock"],"url":"https://flex.at/"},{"id":"u4","city":"wien","name":"U4","street":"Schönbrunner Straße 222","zip":"1120","genres":["party","pop","student"],"url":"https://www.u4.at/"},{"id":"volksgarten","city":"wien","name":"Volksgarten","street":"Burgring 1","zip":"1010","genres":["house","hiphop","party"],"url":"https://volksgarten.at/"},{"id":"sass","city":"wien","name":"SASS Music Club","street":"Karlsplatz 1","zip":"1010","genres":["house","techno"],"url":"https://sassvienna.com/"},{"id":"fluc","city":"wien","name":"Fluc","street":"Praterstern 5","zip":"1020","genres":["techno","pop","rock"],"url":"https://www.fluc.at/"},{"id":"chelsea","city":"wien","name":"Chelsea","street":"Lerchenfelder Gürtel, U-Bahnbögen 29–30","zip":"1080","genres":["rock","pop"],"url":"https://www.chelsea.co.at/"},{"id":"stwst","city":"linz","name":"Stadtwerkstatt","street":"Kirchengasse 4","zip":"4040","genres":["pop","rock","techno"],"url":"https://stwst.at/"},{"id":"posthof","city":"linz","name":"Posthof","street":"Posthofstraße 43","zip":"4020","genres":["pop","rock","hiphop"],"url":"https://www.posthof.at/"},{"id":"kapu","city":"linz","name":"KAPU","street":"Kapuzinerstraße 36","zip":"4020","genres":["rock","hiphop","techno"],"url":"https://www.kapu.or.at/"},{"id":"rockhouse","city":"salzburg","name":"Rockhouse Salzburg","street":"Schallmooser Hauptstraße 46","zip":"5020","genres":["rock","pop","hiphop"],"url":"https://www.rockhouse.at/"},{"id":"argekultur","city":"salzburg","name":"ARGEkultur","street":"Ulrike-Gschwandtner-Straße 5","zip":"5020","genres":["pop","hiphop","party"],"url":"https://www.argekultur.at/"},{"id":"citybeats","city":"salzburg","name":"City Beats","street":"Griesgasse 23","zip":"5020","genres":["house","hiphop","party"],"url":"https://www.citybeats.at/"},{"id":"treibhaus","city":"innsbruck","name":"Treibhaus","street":"Angerzellgasse 8","zip":"6020","genres":["pop","hiphop","festival"],"url":"https://www.treibhaus.at/"},{"id":"pmk","city":"innsbruck","name":"p.m.k","street":"Viaduktbogen 18–20","zip":"6020","genres":["rock","techno","festival"],"url":"https://www.pmk.or.at/"},{"id":"musichall","city":"innsbruck","name":"Music Hall Innsbruck","street":"Grabenweg 74","zip":"6020","genres":["rock","hiphop","party"],"url":"https://www.music-hall.at/"},{"id":"baeckerei","city":"innsbruck","name":"Die Bäckerei – Kulturbackstube","street":"Dreiheiligenstraße 21a","zip":"6020","genres":["pop","party"],"url":"https://www.diebaeckerei.at/"}],"events":[{"id":"wien-grelleforelle-2026-12-16","venue":"grelleforelle","date":"2026-12-16","time":"20:00","title":"Uche Yara","genre":"pop","price":null,"age":null,"url":"https://www.regioactive.de/location/wien/grelle-forelle-ZkC8SC3b7v","source":"regioactive.de"},{"id":"wien-daswerk-2026-12-16","venue":"daswerk","date":"2026-12-16","time":"23:00","title":"Rave am Mittwoch","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"linz-stwst-2026-12-17","venue":"stwst","date":"2026-12-17","time":"20:00","title":"Mambo Kurt","genre":"party","price":null,"age":null,"url":"https://www.oberoesterreich.at/oesterreich-veranstaltung/detail/430292832/mambo-kurt.html","source":"oberoesterreich.at"},{"id":"innsbruck-musichall-2026-12-18","venue":"musichall","date":"2026-12-18","time":"19:00","title":"X-Mas Rock Tribute Fest","genre":"rock","price":null,"age":null,"url":"https://allevents.in/innsbruck/december","source":"allevents.in"},{"id":"linz-posthof-2026-12-18","venue":"posthof","date":"2026-12-18","time":"20:00","title":"Turbobier – „Das Leben is ein Oaschloch“-Tour","genre":"rock","price":null,"age":null,"url":"https://www.donauregion.at/en/oesterreich-veranstaltung/detail/430286700/turbobier.html","source":"donauregion.at"},{"id":"salzburg-argekultur-2026-12-18","venue":"argekultur","date":"2026-12-18","time":"20:00","title":"Shantel & Bucovina Club Soundsystem","genre":"party","price":null,"age":null,"url":"https://www.mvp.de/oesterreich/veranstaltungen/shantel-bucovina-club-soundsystem-argekultur-salzburg/","source":"mvp.de"},{"id":"graz-postgarage-2026-12-18","venue":"postgarage","date":"2026-12-18","time":"23:00","title":"EMC","genre":"party","price":null,"age":null,"url":"https://grazgraz.at/event/4463-emc-postgarage-2026-12-18-2300","source":"grazgraz.at"},{"id":"wien-sass-2026-12-18","venue":"sass","date":"2026-12-18","time":"23:00","title":"Joyce Muniz im Wohnzimmer","genre":"house","price":null,"age":null,"url":"https://www.technoairlines.com/event/joyce-muniz-im-wohnzimmer-sass-music-club-2026-12-18","source":"technoairlines.com"},{"id":"wien-daswerk-2026-12-18","venue":"daswerk","date":"2026-12-18","time":"23:00","title":"HERZFREQUENZ Weekender – Day 1","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"wien-daswerk-2026-12-19","venue":"daswerk","date":"2026-12-19","time":"23:00","title":"HERZFREQUENZ Weekender – Day 2","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"graz-postgarage-2026-12-19","venue":"postgarage","date":"2026-12-19","time":null,"title":"Adventschranz by Oblivion","genre":"techno","price":null,"age":null,"url":"https://spot-event.eu/event/66493/adventschranz-by-oblivion","source":"spot-event.eu"},{"id":"wien-daswerk-2026-12-26","venue":"daswerk","date":"2026-12-26","time":"23:00","title":"SYNERGY – Rave for a good cause (für die Wiener Frauenhäuser)","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"wien-daswerk-2026-12-30","venue":"daswerk","date":"2026-12-30","time":"23:00","title":"Rave am Mittwoch","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"innsbruck-musichall-2027-01-11","venue":"musichall","date":"2027-01-11","time":"19:30","title":"LaFee – 20 Jahre Virus Tour","genre":"rock","price":null,"age":null,"url":"https://www.regioactive.de/konzert/lafee-20-jahre-virus-tour-innsbruck-music-hall-2027-01-11-tickets-JfYHMqk2X1","source":"regioactive.de"},{"id":"graz-orpheum-2027-01-20","venue":"orpheum","date":"2027-01-20","time":"20:00","title":"Hannes Ringlstetter","genre":"pop","price":45,"age":null,"url":"https://songkick.com/concerts/42889516-hannes-ringlstetter-at-orpheum","source":"Songkick"},{"id":"linz-posthof-2027-01-28","venue":"posthof","date":"2027-01-28","time":"19:30","title":"Lennart Schilgen","genre":"pop","price":null,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/lennart-schilgen-posthof-grosser-saal-linz/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-02-03","venue":"rockhouse","date":"2027-02-03","time":null,"title":"Kytes – Indie Rave Tour 2027","genre":"pop","price":37.5,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/kytes-indie-rave-tour-2027-salzburg-rockhouse-salzburg/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-02-22","venue":"rockhouse","date":"2027-02-22","time":null,"title":"Davy Knowles","genre":"rock","price":null,"age":null,"url":"https://www.regioactive.de/konzert/davy-knowles-salzburg-rockhouse-2027-02-22-tickets-HL1VnKHRt7","source":"regioactive.de"},{"id":"salzburg-rockhouse-2027-02-24","venue":"rockhouse","date":"2027-02-24","time":null,"title":"Thundermother – Mothers of Thunder Tour 2027","genre":"rock","price":46.3,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/thundermother-mothers-of-thunder-tour-2027-salzburg/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-02-27","venue":"rockhouse","date":"2027-02-27","time":null,"title":"Fischer-Z","genre":"rock","price":46,"age":null,"url":"https://songkick.com/concerts/43145036-fischerz-at-rockhouse-salzburg","source":"Songkick"},{"id":"graz-ppc-2027-03-03","venue":"ppc","date":"2027-03-03","time":null,"title":"Kakkmaddafakka","genre":"pop","price":null,"age":null,"url":"https://www.regioactive.de/konzert/kakkmaddafakka-graz-p-c-2027-03-03-H4CJ92dzwd","source":"regioactive.de"},{"id":"innsbruck-musichall-2027-03-04","venue":"musichall","date":"2027-03-04","time":null,"title":"Dicht & Ergreifend – Zweiländerdreieck Tour","genre":"hiphop","price":null,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/dicht-ergreifend-zweilaenderdreieck-tour-2026-2027-music-hall-innsbruck/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-03-05","venue":"rockhouse","date":"2027-03-05","time":null,"title":"dicht & ergreifend","genre":"hiphop","price":47,"age":null,"url":"https://songkick.com/concerts/42858361-dicht-and-ergreifend-at-salzburg-rockhouse","source":"Songkick"},{"id":"innsbruck-musichall-2027-03-12","venue":"musichall","date":"2027-03-12","time":null,"title":"Thorsteinn Einarsson – Solstice Tour 2027","genre":"pop","price":null,"age":null,"url":"https://www.regioactive.de/sonstige/thorsteinn-einarsson-solstice-tour-2027-innsbruck-music-hall-2027-03-12-YjMZ5KL5Pr","source":"regioactive.de"},{"id":"wien-grelleforelle-2027-03-18","venue":"grelleforelle","date":"2027-03-18","time":null,"title":"Lance Butters","genre":"hiphop","price":null,"age":null,"url":"https://songkick.com/concerts/43151172-lance-butters-at-grelle-forelle","source":"Songkick"},{"id":"graz-explosiv-2027-04-03","venue":"explosiv","date":"2027-04-03","time":null,"title":"Acht Eimer Hühnerherzen","genre":"rock","price":null,"age":null,"url":"https://www.songkick.com/de/concerts/43328744-acht-eimer-huhnerherzen-at-juz-explosiv","source":"Songkick"},{"id":"innsbruck-baeckerei-2027-04-09","venue":"baeckerei","date":"2027-04-09","time":"20:00","title":"JUSE JU – In jenen Tagen Tour","genre":"hiphop","price":null,"age":null,"url":"https://krasserstoff.com/en/events/juse-ju-in-jenen-tagen-tour-die-baeckerei-kulturbackstube","source":"krasserstoff.com"}],"prices":{"week":{"cents":499,"student":399},"month":{"cents":799,"student":499},"year":{"cents":3999,"student":2999}}});
+})({"updated":"2026-12-15","cities":[{"id":"graz","de":"Graz","en":"Graz"},{"id":"wien","de":"Wien","en":"Vienna"},{"id":"linz","de":"Linz","en":"Linz"},{"id":"salzburg","de":"Salzburg","en":"Salzburg"},{"id":"innsbruck","de":"Innsbruck","en":"Innsbruck"}],"venues":[{"id":"postgarage","city":"graz","name":"Postgarage","street":"Dreihackengasse 42","zip":"8020","genres":["techno","house","party"],"url":"https://www.postgarage.at/"},{"id":"ppc","city":"graz","name":"ppc – Project Pop Culture","street":"Neubaugasse 6","zip":"8020","genres":["pop","rock","party"],"url":"https://www.popculture.at/"},{"id":"orpheum","city":"graz","name":"Orpheum","street":"Orpheumgasse 8","zip":"8020","genres":["pop","rock"],"url":"https://spielstaetten.buehnen-graz.com/"},{"id":"domimberg","city":"graz","name":"Dom im Berg","street":"Schloßbergplatz 1","zip":"8010","genres":["pop","techno","party"],"url":"https://spielstaetten.buehnen-graz.com/"},{"id":"kottulinsky","city":"graz","name":"Kottulinsky","street":"Beethovenstraße 9","zip":"8010","genres":["house","hiphop","party"],"url":"https://www.kottulinsky.at/"},{"id":"explosiv","city":"graz","name":"Explosiv","street":"Bahnhofgürtel 55a","zip":"8020","genres":["rock"],"url":"https://www.explosiv.at/"},{"id":"grelleforelle","city":"wien","name":"Grelle Forelle","street":"Spittelauer Lände 12","zip":"1090","genres":["techno","house","dnb"],"url":"https://www.grelleforelle.com/"},{"id":"daswerk","city":"wien","name":"Das Werk","street":"Spittelauer Lände 12","zip":"1090","genres":["techno","rave"],"url":"https://www.daswerk.org/"},{"id":"flex","city":"wien","name":"Flex","street":"Augartenbrücke 1","zip":"1010","genres":["techno","dnb","rock"],"url":"https://flex.at/"},{"id":"u4","city":"wien","name":"U4","street":"Schönbrunner Straße 222","zip":"1120","genres":["party","pop","student"],"url":"https://www.u4.at/"},{"id":"volksgarten","city":"wien","name":"Volksgarten","street":"Burgring 1","zip":"1010","genres":["house","hiphop","party"],"url":"https://volksgarten.at/"},{"id":"sass","city":"wien","name":"SASS Music Club","street":"Karlsplatz 1","zip":"1010","genres":["house","techno"],"url":"https://sassvienna.com/"},{"id":"fluc","city":"wien","name":"Fluc","street":"Praterstern 5","zip":"1020","genres":["techno","pop","rock"],"url":"https://www.fluc.at/"},{"id":"chelsea","city":"wien","name":"Chelsea","street":"Lerchenfelder Gürtel, U-Bahnbögen 29–30","zip":"1080","genres":["rock","pop"],"url":"https://www.chelsea.co.at/"},{"id":"stwst","city":"linz","name":"Stadtwerkstatt","street":"Kirchengasse 4","zip":"4040","genres":["pop","rock","techno"],"url":"https://stwst.at/"},{"id":"posthof","city":"linz","name":"Posthof","street":"Posthofstraße 43","zip":"4020","genres":["pop","rock","hiphop"],"url":"https://www.posthof.at/"},{"id":"kapu","city":"linz","name":"KAPU","street":"Kapuzinerstraße 36","zip":"4020","genres":["rock","hiphop","techno"],"url":"https://www.kapu.or.at/"},{"id":"rockhouse","city":"salzburg","name":"Rockhouse Salzburg","street":"Schallmooser Hauptstraße 46","zip":"5020","genres":["rock","pop","hiphop"],"url":"https://www.rockhouse.at/"},{"id":"argekultur","city":"salzburg","name":"ARGEkultur","street":"Ulrike-Gschwandtner-Straße 5","zip":"5020","genres":["pop","hiphop","party"],"url":"https://www.argekultur.at/"},{"id":"citybeats","city":"salzburg","name":"City Beats","street":"Griesgasse 23","zip":"5020","genres":["house","hiphop","party"],"url":"https://www.citybeats.at/"},{"id":"treibhaus","city":"innsbruck","name":"Treibhaus","street":"Angerzellgasse 8","zip":"6020","genres":["pop","hiphop","festival"],"url":"https://www.treibhaus.at/"},{"id":"pmk","city":"innsbruck","name":"p.m.k","street":"Viaduktbogen 18–20","zip":"6020","genres":["rock","techno","festival"],"url":"https://www.pmk.or.at/"},{"id":"musichall","city":"innsbruck","name":"Music Hall Innsbruck","street":"Grabenweg 74","zip":"6020","genres":["rock","hiphop","party"],"url":"https://www.music-hall.at/"},{"id":"baeckerei","city":"innsbruck","name":"Die Bäckerei – Kulturbackstube","street":"Dreiheiligenstraße 21a","zip":"6020","genres":["pop","party"],"url":"https://www.diebaeckerei.at/"}],"events":[{"id":"wien-grelleforelle-2026-12-16","venue":"grelleforelle","date":"2026-12-16","time":"20:00","title":"Uche Yara","genre":"pop","price":null,"age":null,"url":"https://www.regioactive.de/location/wien/grelle-forelle-ZkC8SC3b7v","source":"regioactive.de"},{"id":"wien-daswerk-2026-12-16","venue":"daswerk","date":"2026-12-16","time":"23:00","title":"Rave am Mittwoch","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"linz-stwst-2026-12-17","venue":"stwst","date":"2026-12-17","time":"20:00","title":"Mambo Kurt","genre":"party","price":null,"age":null,"url":"https://www.oberoesterreich.at/oesterreich-veranstaltung/detail/430292832/mambo-kurt.html","source":"oberoesterreich.at"},{"id":"innsbruck-musichall-2026-12-18","venue":"musichall","date":"2026-12-18","time":"19:00","title":"X-Mas Rock Tribute Fest","genre":"rock","price":null,"age":null,"url":"https://allevents.in/innsbruck/december","source":"allevents.in"},{"id":"linz-posthof-2026-12-18","venue":"posthof","date":"2026-12-18","time":"20:00","title":"Turbobier – „Das Leben is ein Oaschloch“-Tour","genre":"rock","price":null,"age":null,"url":"https://www.donauregion.at/en/oesterreich-veranstaltung/detail/430286700/turbobier.html","source":"donauregion.at"},{"id":"salzburg-argekultur-2026-12-18","venue":"argekultur","date":"2026-12-18","time":"20:00","title":"Shantel & Bucovina Club Soundsystem","genre":"party","price":null,"age":null,"url":"https://www.mvp.de/oesterreich/veranstaltungen/shantel-bucovina-club-soundsystem-argekultur-salzburg/","source":"mvp.de"},{"id":"graz-postgarage-2026-12-18","venue":"postgarage","date":"2026-12-18","time":"23:00","title":"EMC","genre":"party","price":null,"age":null,"url":"https://grazgraz.at/event/4463-emc-postgarage-2026-12-18-2300","source":"grazgraz.at"},{"id":"wien-sass-2026-12-18","venue":"sass","date":"2026-12-18","time":"23:00","title":"Joyce Muniz im Wohnzimmer","genre":"house","price":null,"age":null,"url":"https://www.technoairlines.com/event/joyce-muniz-im-wohnzimmer-sass-music-club-2026-12-18","source":"technoairlines.com"},{"id":"wien-daswerk-2026-12-18","venue":"daswerk","date":"2026-12-18","time":"23:00","title":"HERZFREQUENZ Weekender – Day 1","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"wien-daswerk-2026-12-19","venue":"daswerk","date":"2026-12-19","time":"23:00","title":"HERZFREQUENZ Weekender – Day 2","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"graz-postgarage-2026-12-19","venue":"postgarage","date":"2026-12-19","time":null,"title":"Adventschranz by Oblivion","genre":"techno","price":null,"age":null,"url":"https://spot-event.eu/event/66493/adventschranz-by-oblivion","source":"spot-event.eu"},{"id":"wien-daswerk-2026-12-26","venue":"daswerk","date":"2026-12-26","time":"23:00","title":"SYNERGY – Rave for a good cause (für die Wiener Frauenhäuser)","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"wien-daswerk-2026-12-30","venue":"daswerk","date":"2026-12-30","time":"23:00","title":"Rave am Mittwoch","genre":"rave","price":null,"age":null,"url":"https://www.technoairlines.com/events/vienna","source":"technoairlines.com"},{"id":"innsbruck-musichall-2027-01-11","venue":"musichall","date":"2027-01-11","time":"19:30","title":"LaFee – 20 Jahre Virus Tour","genre":"rock","price":null,"age":null,"url":"https://www.regioactive.de/konzert/lafee-20-jahre-virus-tour-innsbruck-music-hall-2027-01-11-tickets-JfYHMqk2X1","source":"regioactive.de"},{"id":"graz-orpheum-2027-01-20","venue":"orpheum","date":"2027-01-20","time":"20:00","title":"Hannes Ringlstetter","genre":"pop","price":45,"age":null,"url":"https://songkick.com/concerts/42889516-hannes-ringlstetter-at-orpheum","source":"Songkick"},{"id":"linz-posthof-2027-01-28","venue":"posthof","date":"2027-01-28","time":"19:30","title":"Lennart Schilgen","genre":"pop","price":null,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/lennart-schilgen-posthof-grosser-saal-linz/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-02-03","venue":"rockhouse","date":"2027-02-03","time":null,"title":"Kytes – Indie Rave Tour 2027","genre":"pop","price":37.5,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/kytes-indie-rave-tour-2027-salzburg-rockhouse-salzburg/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-02-22","venue":"rockhouse","date":"2027-02-22","time":null,"title":"Davy Knowles","genre":"rock","price":null,"age":null,"url":"https://www.regioactive.de/konzert/davy-knowles-salzburg-rockhouse-2027-02-22-tickets-HL1VnKHRt7","source":"regioactive.de"},{"id":"salzburg-rockhouse-2027-02-24","venue":"rockhouse","date":"2027-02-24","time":null,"title":"Thundermother – Mothers of Thunder Tour 2027","genre":"rock","price":46.3,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/thundermother-mothers-of-thunder-tour-2027-salzburg/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-02-27","venue":"rockhouse","date":"2027-02-27","time":null,"title":"Fischer-Z","genre":"rock","price":46,"age":null,"url":"https://songkick.com/concerts/43145036-fischerz-at-rockhouse-salzburg","source":"Songkick"},{"id":"graz-ppc-2027-03-03","venue":"ppc","date":"2027-03-03","time":null,"title":"Kakkmaddafakka","genre":"pop","price":null,"age":null,"url":"https://www.regioactive.de/konzert/kakkmaddafakka-graz-p-c-2027-03-03-H4CJ92dzwd","source":"regioactive.de"},{"id":"innsbruck-musichall-2027-03-04","venue":"musichall","date":"2027-03-04","time":null,"title":"Dicht & Ergreifend – Zweiländerdreieck Tour","genre":"hiphop","price":null,"age":null,"url":"https://www.mvp.de/bayern/veranstaltungen/dicht-ergreifend-zweilaenderdreieck-tour-2026-2027-music-hall-innsbruck/","source":"mvp.de"},{"id":"salzburg-rockhouse-2027-03-05","venue":"rockhouse","date":"2027-03-05","time":null,"title":"dicht & ergreifend","genre":"hiphop","price":47,"age":null,"url":"https://songkick.com/concerts/42858361-dicht-and-ergreifend-at-salzburg-rockhouse","source":"Songkick"},{"id":"innsbruck-musichall-2027-03-12","venue":"musichall","date":"2027-03-12","time":null,"title":"Thorsteinn Einarsson – Solstice Tour 2027","genre":"pop","price":null,"age":null,"url":"https://www.regioactive.de/sonstige/thorsteinn-einarsson-solstice-tour-2027-innsbruck-music-hall-2027-03-12-YjMZ5KL5Pr","source":"regioactive.de"},{"id":"wien-grelleforelle-2027-03-18","venue":"grelleforelle","date":"2027-03-18","time":null,"title":"Lance Butters","genre":"hiphop","price":null,"age":null,"url":"https://songkick.com/concerts/43151172-lance-butters-at-grelle-forelle","source":"Songkick"},{"id":"graz-explosiv-2027-04-03","venue":"explosiv","date":"2027-04-03","time":null,"title":"Acht Eimer Hühnerherzen","genre":"rock","price":null,"age":null,"url":"https://www.songkick.com/de/concerts/43328744-acht-eimer-huhnerherzen-at-juz-explosiv","source":"Songkick"},{"id":"innsbruck-baeckerei-2027-04-09","venue":"baeckerei","date":"2027-04-09","time":"20:00","title":"JUSE JU – In jenen Tagen Tour","genre":"hiphop","price":null,"age":null,"url":"https://krasserstoff.com/en/events/juse-ju-in-jenen-tagen-tour-die-baeckerei-kulturbackstube","source":"krasserstoff.com"}],"prices":{"week":{"cents":499,"student":399},"month":{"cents":799,"student":499},"year":{"cents":3999,"student":2999}},"games":{"nie":{"premium":false,"cards":[{"de":"im Nachtbus eingeschlafen und meine Station verpasst","en":"fallen asleep on the night bus and missed my stop"},{"de":"einem Türsteher erzählt, dass meine Freunde schon drinnen sind, obwohl es nicht stimmte","en":"told a bouncer my friends were already inside when they weren't"},{"de":"die Garderobenmarke verloren","en":"lost my cloakroom ticket"},{"de":"um vier Uhr früh beim Würstelstand gegessen","en":"eaten at a late-night food stand at 4 a.m."},{"de":"einen Song so oft gewünscht, bis der DJ ihn gespielt hat","en":"kept requesting a song until the DJ played it"},{"de":"jemanden auf einer Party mit dem falschen Namen angesprochen","en":"called someone by the wrong name at a party"},{"de":"so getan, als würde ich den Text eines Liedes kennen","en":"pretended to know the lyrics of a song"},{"de":"mit einem Prozent Akku den Heimweg gesucht","en":"found my way home with 1 % battery left"},{"de":"auf einer Party die Musik übernommen, ohne zu fragen","en":"taken over the music at a party without asking"},{"de":"ein Outfit nur für ein einziges Foto angezogen","en":"worn an outfit just for one photo"},{"de":"nach Mitternacht eine Sprachnachricht geschickt, die ich am nächsten Tag bereut habe","en":"sent a voice note after midnight that I regretted the next day"},{"de":"auf der Tanzfläche einen Schuh verloren","en":"lost a shoe on the dance floor"},{"de":"mich auf eine Party geschlichen, zu der ich nicht eingeladen war","en":"snuck into a party I wasn't invited to"},{"de":"mehr als eine halbe Stunde vor einem Club angestanden","en":"waited more than half an hour in line for a club"},{"de":"vor einem Club umgedreht, weil die Schlange zu lang war","en":"turned around at a club because the line was too long"},{"de":"eine Freundin oder einen Freund im Club aus den Augen verloren und erst am nächsten Tag wieder gehört","en":"lost a friend in a club and only heard from them the next day"},{"de":"Karaoke gesungen","en":"done karaoke"},{"de":"einen ganzen Abend lang einen erfundenen Akzent durchgezogen","en":"kept up a fake accent for a whole evening"},{"de":"beim Fortgehen mehr ausgegeben, als ich wollte","en":"spent more on a night out than I planned"},{"de":"mir mit Fremden ein Taxi geteilt","en":"shared a taxi with strangers"},{"de":"ein Festival-Armband wochenlang getragen","en":"worn a festival wristband for weeks"},{"de":"auf einem Festival im Regen im Zelt geschlafen","en":"slept in a tent at a rainy festival"},{"de":"die Nacht durchgemacht und bin direkt in die Arbeit, Schule oder Uni gegangen","en":"stayed out all night and gone straight to work, school or uni"},{"de":"auf einer Party eingeschlafen","en":"fallen asleep at a party"},{"de":"einen Club verlassen, weil mir die Musik nicht gefallen hat","en":"left a club because I didn't like the music"},{"de":"so getan, als würde ich jemanden nicht sehen, damit ich nicht reden muss","en":"pretended not to see someone so I didn't have to talk"},{"de":"beim Fortgehen meinen Ex oder meine Ex getroffen","en":"run into an ex on a night out"},{"de":"einen Abend mit Leuten verbracht, deren Namen ich nie erfahren habe","en":"spent a whole night with people whose names I never learned"},{"de":"einen Brunch um 15 Uhr Frühstück genannt","en":"called a 3 p.m. brunch breakfast"},{"de":"eine Mottoparty ohne Kostüm besucht","en":"gone to a theme party without a costume"},{"de":"für eine Mottoparty mehr Zeit ins Kostüm gesteckt als in alles andere in dieser Woche","en":"spent more time on a costume than on anything else that week"},{"de":"eine Party gegeben, die mir aus dem Ruder gelaufen ist","en":"thrown a party that got out of hand"},{"de":"wegen Lärm Besuch von der Polizei bekommen","en":"had the police come by because of noise"},{"de":"auf einem Tisch getanzt","en":"danced on a table"},{"de":"die Schuhe ausgezogen und barfuß weitergetanzt","en":"taken off my shoes and kept dancing barefoot"},{"de":"mit einer fremden Person ein Duett gesungen","en":"sung a duet with a stranger"},{"de":"einen Umweg nach Hause gemacht, nur um den Sonnenaufgang zu sehen","en":"taken a detour home just to watch the sunrise"},{"de":"in der Bim oder U-Bahn getanzt","en":"danced on a tram or the subway"},{"de":"ein Selfie mit einem DJ gemacht","en":"taken a selfie with a DJ"},{"de":"ein Konzert nur wegen eines einzigen Songs besucht","en":"gone to a concert for one single song"},{"de":"ein Ticket gekauft und bin dann doch nicht hingegangen","en":"bought a ticket and then not gone"},{"de":"„nur auf ein Getränk“ gesagt und war um fünf Uhr früh noch unterwegs","en":"said \"just one drink\" and was still out at 5 a.m."},{"de":"meine Freunde mit meiner Playlist gequält","en":"tortured my friends with my playlist"},{"de":"zum Fertigmachen länger gebraucht als alle anderen zusammen","en":"taken longer to get ready than everyone else combined"},{"de":"jemandem im Club meine Nummer gegeben","en":"given my number to someone at a club"},{"de":"jemandem eine falsche Nummer gegeben","en":"given someone a fake number"},{"de":"als einzige nüchterne Person den ganzen Abend organisiert","en":"been the only sober one and organised the whole night"},{"de":"ein Lied gehasst und am Ende doch mitgesungen","en":"hated a song and ended up singing along anyway"},{"de":"meinen Lieblingsclub geheim gehalten, damit er nicht zu voll wird","en":"kept my favourite club a secret so it wouldn't get too crowded"},{"de":"auf dem Heimweg mein Essen fallen lassen","en":"dropped my food on the way home"},{"de":"mich in einer fremden Stadt verlaufen, weil ich einfach der Gruppe nachgegangen bin","en":"got lost in a foreign city because I just followed the group"},{"de":"eine Nachricht an die falsche Person geschickt","en":"sent a message to the wrong person"},{"de":"beim Fortgehen meinen Schlüssel verloren","en":"lost my keys on a night out"},{"de":"auf einer Party Freundschaften geschlossen, die heute noch halten","en":"made friends at a party that I still have today"},{"de":"auf einem Festival meine Gruppe verloren","en":"lost my group at a festival"},{"de":"in einer Nacht mehr als drei Clubs besucht","en":"been to more than three clubs in one night"},{"de":"Silvester verschlafen","en":"slept through New Year's Eve"},{"de":"an einem Montag fortgegangen","en":"gone out on a Monday"},{"de":"einen Tanzwettbewerb auf der Tanzfläche angefangen","en":"started a dance-off on the dance floor"},{"de":"auf einer Hochzeit getanzt, als würde niemand zuschauen","en":"danced at a wedding like nobody was watching"},{"de":"nur wegen eines Clubs in eine andere Stadt gefahren","en":"travelled to another city just for a club"},{"de":"jemanden aus der Schlange vor dem Club später wiedergetroffen","en":"met someone from a club queue again later"},{"de":"beim Fortgehen ein Foto gemacht, das heute noch mein Profilbild ist","en":"taken a photo on a night out that's still my profile picture"},{"de":"im Club nach der Toilette gesucht und sie nicht gefunden","en":"looked for the toilets in a club and never found them"}]},"eher":{"premium":true,"preview":3,"cards":[{"de":"mit dem DJ befreundet sein","en":"end up best friends with the DJ"},{"de":"als Erstes auf der Tanzfläche stehen","en":"be first on the dance floor"},{"de":"um eins sagen „Ich geh dann bald“ und um fünf noch da sein","en":"say \"I'm leaving soon\" at 1 and still be there at 5"},{"de":"als Letztes heimgehen","en":"be the last to leave"},{"de":"mit dem Türsteher diskutieren","en":"argue with the bouncer"},{"de":"die Garderobenmarke verlieren","en":"lose the cloakroom ticket"},{"de":"in der Schlange neue Freunde finden","en":"make new friends in the queue"},{"de":"auf dem Heimweg noch etwas essen gehen","en":"stop for food on the way home"},{"de":"im Nachtbus einschlafen","en":"fall asleep on the night bus"},{"de":"ein Festival-Ticket kaufen, ohne das Line-up zu kennen","en":"buy a festival ticket without checking the line-up"},{"de":"die Party spontan zu sich nach Hause verlegen","en":"move the party to their place on the spot"},{"de":"den ganzen Abend Fotos machen","en":"take photos all night"},{"de":"kein einziges Foto vom Abend haben","en":"have zero photos of the night"},{"de":"ungefragt Karaoke anfangen","en":"start karaoke without being asked"},{"de":"im Club telefonieren","en":"take a phone call in the club"},{"de":"eine Sprachnachricht über zwei Minuten schicken","en":"send a voice note longer than two minutes"},{"de":"auf einer Hochzeit die Tanzfläche eröffnen","en":"open the dance floor at a wedding"},{"de":"für ein Konzert durch halb Europa fahren","en":"travel across Europe for a concert"},{"de":"die Playlist an sich reißen","en":"hijack the playlist"},{"de":"schon beim Vorglühen müde sein","en":"be tired before we even leave"},{"de":"jeden Song mitsingen können","en":"know the words to every song"},{"de":"sich in jemanden aus der Schlange verlieben","en":"fall for someone in the queue"},{"de":"ohne Handy den Weg nach Hause finden","en":"find the way home without a phone"},{"de":"ein Tanz-Battle gewinnen","en":"win a dance-off"},{"de":"am nächsten Morgen als Erstes Frühstück organisieren","en":"organise breakfast first thing the next morning"},{"de":"als Erstes keinen Akku mehr haben","en":"have their phone die first"},{"de":"eine Powerbank für alle dabeihaben","en":"bring a power bank for everyone"},{"de":"den Abend minutengenau planen","en":"plan the night down to the minute"},{"de":"alle Pläne in letzter Minute umwerfen","en":"change all the plans at the last minute"},{"de":"den Club wechseln wollen, kaum dass wir drinnen sind","en":"want to switch clubs as soon as we're in"},{"de":"irgendwann einen eigenen Club eröffnen","en":"open their own club one day"},{"de":"beim Fortgehen die eigenen Eltern treffen","en":"run into their parents on a night out"},{"de":"sich mit der Security anfreunden","en":"make friends with the security staff"},{"de":"eine Mottoparty viel zu ernst nehmen","en":"take a theme party way too seriously"},{"de":"die ganze Runde zahlen","en":"pay for the whole round"},{"de":"nach zwei Liedern sagen, dass die Musik früher besser war","en":"say the music used to be better after two songs"},{"de":"den Sonnenaufgang am Festival verschlafen","en":"sleep through the festival sunrise"},{"de":"für ein Selfie mit einem Star alles stehen und liegen lassen","en":"drop everything for a selfie with a celebrity"},{"de":"auf der Tanzfläche einen neuen Tanz erfinden","en":"invent a new dance move"},{"de":"den Abend mit einer Rede beenden","en":"end the night with a speech"},{"de":"im Club die Toilette nicht finden","en":"get lost looking for the toilets in the club"},{"de":"eine Stadt nur wegen ihrer Clubs besuchen","en":"visit a city just for its clubs"},{"de":"zu Fuß heimgehen, egal wie weit","en":"walk home no matter how far"},{"de":"in zehn Jahren noch jedes Wochenende fortgehen","en":"still go out every weekend in ten years"},{"de":"die beste Hausparty schmeißen","en":"throw the best house party"},{"de":"die Gruppe zu spät zum Konzert bringen","en":"make the group late for the concert"},{"de":"einen Promi direkt vor sich nicht erkennen","en":"not recognise a celebrity right in front of them"},{"de":"spät in der Nacht Wasser für alle holen","en":"get water for everyone late at night"},{"de":"dafür sorgen, dass alle gut heimkommen","en":"make sure everyone gets home safe"},{"de":"sich beim Fortgehen mit allen am Nebentisch anfreunden","en":"befriend the whole next table"}]},"runde":{"premium":true,"preview":3,"cards":[{"type":"duel","de":"{p} gegen {q}: Schere, Stein, Papier. Wer verliert, trinkt einen Schluck.","en":"{p} vs {q}: rock, paper, scissors. The loser takes a sip."},{"type":"task","de":"{p}, du bist Türsteher. Alle sagen dir in einem Satz, warum sie reindürfen. Wen du nicht reinlässt, der trinkt einen Schluck.","en":"{p}, you're the bouncer. Everyone tells you in one sentence why they should get in. Whoever you turn away takes a sip."},{"type":"rule","de":"Niemand darf mehr „Ja“ oder „Nein“ sagen. Wer es tut, trinkt einen Schluck.","en":"Nobody may say \"yes\" or \"no\". Whoever does takes a sip."},{"type":"task","de":"{p}, zeig deinen besten Tanzschritt. Alle machen ihn nach. Wer sich weigert, trinkt einen Schluck.","en":"{p}, show your best dance move. Everyone copies it. Whoever refuses takes a sip."},{"type":"task","de":"{p}, summ ein Lied. Wer es als Erstes errät, verteilt zwei Schlucke.","en":"{p}, hum a song. Whoever guesses it first hands out two sips."},{"type":"task","de":"{p}, erzähl in 30 Sekunden die Geschichte deines besten Abends. Schaffst du es nicht, trinkst du einen Schluck.","en":"{p}, tell the story of your best night out in 30 seconds. If you can't, take a sip."},{"type":"task","de":"{p}, sag allen in der Runde etwas Nettes. Vergisst du jemanden, trinkst du einen Schluck.","en":"{p}, say something nice to everyone in the group. Forget someone and you take a sip."},{"type":"task","de":"{p}, mach ein Gruppenfoto. Wer nicht lächelt, trinkt einen Schluck.","en":"{p}, take a group photo. Whoever doesn't smile takes a sip."},{"type":"task","de":"{p}, nenn in 15 Sekunden fünf Clubs oder Bars in Österreich. Schaffst du es nicht, trinkst du einen Schluck.","en":"{p}, name five clubs or bars in Austria in 15 seconds. If you can't, take a sip."},{"type":"task","de":"{p}, imitier jemanden aus der Runde. Wer zuerst errät, wer gemeint ist, verteilt einen Schluck.","en":"{p}, impersonate someone in the group. Whoever guesses first who it is hands out a sip."},{"type":"task","de":"{p}, du bist DJ: Such das nächste Lied aus. Wer es überspringen will, trinkt einen Schluck.","en":"{p}, you're the DJ: pick the next song. Whoever wants to skip it takes a sip."},{"type":"task","de":"{p}, sprich bis zu deiner nächsten Karte nur in Reimen. Jeder Fehler kostet einen Schluck.","en":"{p}, speak only in rhymes until your next card. Every slip costs a sip."},{"type":"task","de":"{p}, erfinde einen Namen für diese Runde. Gefällt er der Mehrheit, verteilst du zwei Schlucke. Sonst trinkst du einen.","en":"{p}, invent a name for this group. If most people like it, hand out two sips. If not, take one."},{"type":"task","de":"{p} und {q}, denkt euch einen Handschlag aus, den ihr ab jetzt beim Anstoßen macht. Wer ihn vergisst, trinkt einen Schluck.","en":"{p} and {q}, invent a handshake you do every time you toast from now on. Whoever forgets takes a sip."},{"type":"task","de":"{p}, mach zehn Kniebeugen oder trink zwei Schlucke.","en":"{p}, do ten squats or take two sips."},{"type":"task","de":"{p}, erklär {q} in einer Minute deinen Lieblingsfilm. Errät {q} den Titel, trinkt ihr beide einen Schluck Wasser.","en":"{p}, explain your favourite film to {q} in one minute without saying its name. If {q} guesses it, you both have a sip of water."},{"type":"duel","de":"{p} gegen {q}: Wer länger nicht blinzelt, gewinnt. Wer verliert, trinkt einen Schluck.","en":"{p} vs {q}: staring contest. The loser takes a sip."},{"type":"duel","de":"{p} gegen {q}: Nennt abwechselnd Städte in Österreich. Wer zögert oder wiederholt, trinkt einen Schluck.","en":"{p} vs {q}: take turns naming cities in Austria. Whoever hesitates or repeats takes a sip."},{"type":"duel","de":"{p} gegen {q}: Schaut euch in die Augen. Wer zuerst lacht, trinkt einen Schluck.","en":"{p} vs {q}: look each other in the eye. Whoever laughs first takes a sip."},{"type":"duel","de":"{p} gegen {q}: Daumencatchen. Wer verliert, trinkt einen Schluck.","en":"{p} vs {q}: thumb wrestling. The loser takes a sip."},{"type":"duel","de":"{p} gegen {q}: Zählt abwechselnd Lieder derselben Band auf. Die Band sucht {p} aus. Wer nicht weiterweiß, trinkt einen Schluck.","en":"{p} vs {q}: take turns naming songs by the same band. {p} picks the band. Whoever runs out takes a sip."},{"type":"duel","de":"{p} gegen {q}: Wer kann das Alphabet schneller rückwärts aufsagen? Wer verliert, trinkt einen Schluck.","en":"{p} vs {q}: who can say the alphabet backwards faster? The loser takes a sip."},{"type":"cat","de":"Clubs und Bars. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"Clubs and bars. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"cat","de":"Musikrichtungen. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"Music genres. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"cat","de":"DJs und Bands. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"DJs and bands. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"cat","de":"Dinge in einer Jackentasche. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"Things in a jacket pocket. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"cat","de":"Festivals. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"Festivals. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"cat","de":"Wörter, die sich auf „Nacht“ reimen. {p} beginnt, dann reihum. Wer nichts mehr weiß, trinkt einen Schluck.","en":"Words that rhyme with \"night\". {p} starts, then go round. Whoever blanks takes a sip."},{"type":"cat","de":"Lieder mit einer Stadt im Titel. {p} beginnt, dann reihum. Wer nichts mehr weiß, trinkt einen Schluck.","en":"Songs with a city in the title. {p} starts, then go round. Whoever blanks takes a sip."},{"type":"cat","de":"Ausreden, um früher heimzugehen. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"Excuses to leave early. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"cat","de":"Wörter aus dem österreichischen Dialekt. {p} beginnt, dann reihum. Wer nichts mehr weiß oder etwas wiederholt, trinkt einen Schluck.","en":"Austrian dialect words. {p} starts, then go round. Whoever blanks or repeats takes a sip."},{"type":"vote","de":"Wer hat heute das beste Outfit? Auf drei zeigen alle. Wer die meisten Stimmen hat, verteilt zwei Schlucke.","en":"Who has the best outfit tonight? Everyone points on three. Whoever gets the most votes hands out two sips."},{"type":"vote","de":"Wer hat den fragwürdigsten Musikgeschmack? Auf drei zeigen alle. Diese Person trinkt einen Schluck und sucht das nächste Lied aus.","en":"Who has the most questionable taste in music? Everyone points on three. That person takes a sip and picks the next song."},{"type":"vote","de":"Wer bringt heute alle sicher heim? Auf drei zeigen alle. Diese Person verteilt drei Schlucke und trinkt heute nur Alkoholfreies.","en":"Who's getting everyone home safe tonight? Everyone points on three. That person hands out three sips and only has alcohol-free drinks tonight."},{"type":"vote","de":"Wer postet den Abend am ehesten auf Instagram? Auf drei zeigen alle. Diese Person trinkt einen Schluck.","en":"Who's most likely to post tonight on Instagram? Everyone points on three. That person takes a sip."},{"type":"vote","de":"Wer hatte diese Woche die beste Idee? Auf drei zeigen alle. Diese Person verteilt zwei Schlucke.","en":"Who had the best idea this week? Everyone points on three. That person hands out two sips."},{"type":"vote","de":"Wer ist die gute Seele der Gruppe? Auf drei zeigen alle. Diese Person darf eine neue Regel aufstellen.","en":"Who's the heart of the group? Everyone points on three. That person makes up a new rule."},{"type":"truth","de":"{p}: Was war dein peinlichster Moment beim Fortgehen? Erzähl es oder trink zwei Schlucke.","en":"{p}: what was your most embarrassing moment on a night out? Tell it or take two sips."},{"type":"truth","de":"{p}: Welcher Song ist dein heimliches Lieblingslied, für das du dich ein bisschen schämst? Sag es oder trink zwei Schlucke.","en":"{p}: which song is your guilty pleasure? Say it or take two sips."},{"type":"truth","de":"{p}: Was ist die verrückteste Ausrede, die du je benutzt hast? Erzähl es oder trink zwei Schlucke.","en":"{p}: what's the craziest excuse you've ever used? Tell it or take two sips."},{"type":"truth","de":"{p}: Wen aus dieser Runde würdest du um vier Uhr früh anrufen, wenn du Hilfe brauchst? Sag es oder trink einen Schluck.","en":"{p}: who in this group would you call at 4 a.m. if you needed help? Say it or take a sip."},{"type":"truth","de":"{p}: Was war das beste Konzert deines Lebens? Erzähl es oder trink einen Schluck.","en":"{p}: what was the best concert of your life? Tell it or take a sip."},{"type":"truth","de":"{p}: Was ist das Kindischste, das du immer noch machst? Sag es oder trink zwei Schlucke.","en":"{p}: what's the most childish thing you still do? Say it or take two sips."},{"type":"truth","de":"{p}: Was hast du als Erstes über {q} gedacht? Ehrlich und nett, oder zwei Schlucke.","en":"{p}: what was your first impression of {q}? Honest and kind, or two sips."},{"type":"truth","de":"{p}: Was ist die größte Flunkerei, die du dieser Runde je erzählt hast? Beichte oder trink zwei Schlucke.","en":"{p}: what's the biggest fib you've ever told this group? Confess or take two sips."},{"type":"truth","de":"{p}: Welchen Abend würdest du gern noch einmal erleben? Erzähl es oder trink einen Schluck.","en":"{p}: which night would you love to live again? Tell it or take a sip."},{"type":"rule","de":"Getrunken wird nur mit der linken Hand. Wer es vergisst, trinkt einen Schluck.","en":"Drink with your left hand only. Whoever forgets takes a sip."},{"type":"rule","de":"{p} ist jetzt Fragenmeister. Wer eine Frage von {p} beantwortet, trinkt einen Schluck.","en":"{p} is now question master. Whoever answers a question from {p} takes a sip."},{"type":"rule","de":"Vor jedem Schluck sagt man „Prost, {p}!“. Wer es vergisst, trinkt einen Schluck.","en":"Before every sip, say \"Cheers, {p}!\". Whoever forgets takes a sip."},{"type":"rule","de":"Niemand darf Vornamen sagen. Wer es tut, trinkt einen Schluck.","en":"Nobody may say first names. Whoever does takes a sip."},{"type":"rule","de":"Wer aufs Handy schaut, trinkt einen Schluck. Das Spiel-Handy zählt nicht.","en":"Whoever looks at their phone takes a sip. The game phone doesn't count."},{"type":"rule","de":"Wer flucht, trinkt einen Schluck.","en":"Whoever swears takes a sip."},{"type":"rule","de":"{p} und {q} sind ab jetzt ein Team. Trinkt eine Person, trinkt die andere einen Schluck Wasser mit.","en":"{p} and {q} are a team now. When one drinks, the other has a sip of water too."},{"type":"rule","de":"Jeder Satz beginnt mit „Meine Damen und Herren“. Wer es vergisst, trinkt einen Schluck.","en":"Every sentence starts with \"Ladies and gentlemen\". Whoever forgets takes a sip."},{"type":"all","de":"Alle, die schon einmal auf einem Festival waren, trinken einen Schluck.","en":"Everyone who's been to a festival takes a sip."},{"type":"all","de":"Alle, die heute Schwarz tragen, trinken einen Schluck.","en":"Everyone wearing black tonight takes a sip."},{"type":"all","de":"Alle, die schon in einer anderen Stadt fortgegangen sind, trinken einen Schluck.","en":"Everyone who's been out in another city takes a sip."},{"type":"all","de":"Alle, die ein Ticket für ein kommendes Konzert haben, verteilen zwei Schlucke.","en":"Everyone with a ticket for an upcoming concert hands out two sips."},{"type":"all","de":"Wer zuletzt angekommen ist, trinkt einen Schluck.","en":"Whoever arrived last takes a sip."},{"type":"all","de":"Wer heute am längsten zum Fertigmachen gebraucht hat, trinkt einen Schluck.","en":"Whoever took longest to get ready tonight takes a sip."},{"type":"all","de":"Alle stoßen an: auf {p}!","en":"Everyone raise your glasses: to {p}!"},{"type":"all","de":"Wer als Nächstes Geburtstag hat, verteilt zwei Schlucke.","en":"Whoever has the next birthday hands out two sips."},{"type":"all","de":"Alle, die heute schon getanzt haben, verteilen einen Schluck.","en":"Everyone who's already danced tonight hands out a sip."}]}}});
 </script>
 <script>/* Nightstamp – Rechtstexte: Datenschutz, Impressum, AGB mit Rücktrittsrecht, Jugendschutz.
    Die Betreiberangaben kommen vom Server (Umgebungsvariablen OPERATOR_*).
@@ -716,6 +790,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       '<li><b>Live-Meldungen</b>, wie voll es ist. Sie werden spätestens am Morgen nach dem Event gelöscht.</li>' +
       '<li><b>Erinnerungen</b> an Events (Premium). Dafür schicken wir dir am Eventtag eine E-Mail.</li>' +
       '<li><b>Premium-Status</b>: gewählter Pass, Laufzeit und die Kundennummer bei unserem Zahlungsdienst.</li></ul>' +
+      '<p><b>Trinkspiele</b>: Wir speichern nicht, ob, was oder wie oft du spielst. Namen, die du für die Stempelrunde eingibst, ' +
+      'bleiben nur im geöffneten Browserfenster und werden nicht an uns geschickt.</p>' +
 
       '<h2>5. Freunde finden</h2>' +
       '<p>Andere Mitglieder sehen von dir <b>nur deinen Namen und dein Geschlecht</b>. Deine E-Mail-Adresse, dein Alter und deine übrigen Daten sieht niemand.</p><ul>' +
@@ -821,8 +897,11 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       '<p>Freundschaftsanfragen sind für Leute gedacht, die du kennst oder mit denen du ausgehen möchtest. Massenhaft Anfragen schicken, belästigen oder bedrängen ist verboten. ' +
       'Du kannst jede Person jederzeit entfernen oder blockieren. Verstöße meldest du an ' + val(o.email, 'E-Mail-Adresse') + '; wir können Konten dann sperren oder löschen.</p>' +
       '<h2>4. Was Premium enthält</h2>' +
-      '<p>Alle Clubs jeder Stadt, Live-Andrang am Eventabend, Erinnerungen per E-Mail am Eventtag und mehr Fragen an den KI-Assistenten pro Tag. ' +
+      '<p>Alle Clubs jeder Stadt, Live-Andrang am Eventabend, Erinnerungen per E-Mail am Eventtag, mehr Fragen an den KI-Assistenten pro Tag ' +
+      'und zwei zusätzliche Trinkspiele („Wer würde eher …“ und „Stempelrunde“). ' +
       'Der Live-Andrang beruht auf Meldungen anderer Gäste; wenn niemand meldet, gibt es keine Anzeige.</p>' +
+      '<p>Die Trinkspiele gibt es nur für Konten ab 18, auch das kostenlose Spiel „Ich hab noch nie …“. Sie sind Unterhaltung, keine Aufforderung zum Trinken: ' +
+      'Niemand muss trinken, jeder Schluck darf alkoholfrei sein, und wer fährt, trinkt nichts. Für deinen eigenen Alkoholkonsum bist du selbst verantwortlich.</p>' +
       '<h2>5. Preise und Laufzeit</h2><ul>' +
       '<li>Wochenpass: ' + euro(p.week.cents) + ' (Studierende ' + euro(p.week.student) + '), einmalige Zahlung, endet nach 7 Tagen von selbst.</li>' +
       '<li>Monatsabo: ' + euro(p.month.cents) + ' pro Monat (Studierende ' + euro(p.month.student) + ').</li>' +
@@ -860,6 +939,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       '<li>Unter 18 bist du in der Namenssuche von „Freunde finden“ nicht zu finden. Freunde fügen dich nur über deinen Code oder Einladungslink hinzu.</li>' +
       '<li>Andere sehen von dir nur deinen Namen und dein Geschlecht, nie dein Alter oder deine E-Mail-Adresse.</li>' +
       '<li>Premium kaufen kannst du erst ab 18.</li>' +
+      '<li>Die Trinkspiele gibt es erst ab 18, auch das kostenlose. Wer jünger ist, sieht sie gar nicht.</li>' +
       '<li>Bei Events, die ab 18 sind, kannst du nur zusagen, wenn du volljährig bist.</li>' +
       '<li>Der KI-Assistent gibt keine Tipps zum Umgehen von Alterskontrollen.</li></ul>' +
       '<h2>Mindestalter bei Events</h2>' +
@@ -905,6 +985,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     check: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     bell: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    cards: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="6.5" width="11" height="15" rx="2" transform="rotate(-10 8.5 14)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" transform="rotate(8 15.5 10.5)" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     users: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.7.7 2.9 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     share: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     plus: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
@@ -1020,7 +1101,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
         ['Alle Clubs der Stadt', 'Kostenlos siehst du drei pro Stadt.'],
         ['Live sehen, wie voll es ist', 'Vor dem Losgehen, nicht erst vor der Tür.'],
         ['Kein Event vergessen', 'Erinnerung per E-Mail am Eventtag.'],
-        ['Mehr Fragen an die KI', 'Bis zu 50 Fragen pro Tag an den Ausgeh-Assistenten.']
+        ['Mehr Fragen an die KI', 'Bis zu 50 Fragen pro Tag an den Ausgeh-Assistenten.'],
+        ['Zwei Trinkspiele mehr', '„Wer würde eher …“ und die Stempelrunde für den Vorabend. Ab 18.']
       ],
       priceLabel: 'Preis', normal: 'Normalpreis', studentL: 'Studierende',
       studentOk: 'Dein Konto läuft auf eine Hochschul-Adresse. Der Studierendenpreis gilt.',
@@ -1051,7 +1133,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
           ['Clubs', FREE_CLUBS + ' je Stadt', 'Alle'],
           ['Live: Wie voll ist es?', 'Nur melden', 1],
           ['Erinnerung am Eventtag', 0, 1],
-          ['KI-Assistent', f.aiFree + ' Fragen pro Tag', f.aiPremium + ' pro Tag']
+          ['KI-Assistent', f.aiFree + ' Fragen pro Tag', f.aiPremium + ' pro Tag'],
+          ['Trinkspiele (ab 18)', '1 Spiel', 'Alle 3']
         ];
       },
       friends: 'Freunde',
@@ -1084,6 +1167,45 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       inviteBad: 'Dieser Einladungslink gilt nicht mehr. Frag nach dem neuen.',
       fGoing: function (names, more) { return names.join(names.length === 2 && !more ? ' und ' : ', ') + (more ? ' und ' + more + ' weitere' : '') + (names.length + more === 1 ? ' geht hin' : ' gehen hin'); },
       fGoingHead: 'Von deinen Freunden gehen hin',
+      games: 'Spiele',
+      gamesTitle: 'Trinkspiele',
+      gamesLead: 'Drei Spiele für den Vorabend oder die Hausparty. Ein Handy reicht für die ganze Runde. Eines ist gratis, zwei gibt es mit Premium.',
+      gamesAdult: 'Die Trinkspiele gibt es erst ab 18. Bis dahin: Schau, was in deiner Stadt los ist, und setz deinen Stempel.',
+      gameList: {
+        nie: ['Ich hab noch nie …', 'Der Klassiker mit 64 Karten rund ums Fortgehen. Wer es schon gemacht hat, trinkt.'],
+        eher: ['Wer würde eher …', 'Auf drei zeigen alle auf eine Person. 50 Karten über eure Ausgeh-Macken.'],
+        runde: ['Stempelrunde', 'Aufgaben, Duelle, Regeln und Abstimmungen mit euren Namen. 63 Karten, jede Runde anders.']
+      },
+      gameFree: 'Gratis', gamePremium: 'Premium', gamePlay: 'Spielen', gameTry: '3 Karten testen',
+      gameRules: {
+        nie: 'Lest die Karte laut vor. Alle, die das schon einmal gemacht haben, trinken einen Schluck. Dann gebt das Handy weiter.',
+        eher: 'Lest die Karte laut vor. Auf drei zeigen alle gleichzeitig auf eine Person. Wer die meisten Stimmen hat, trinkt zwei Schlucke.',
+        runde: 'Gebt eure Namen ein und legt das Handy in die Mitte. Jede Karte sagt, wer dran ist und was passiert. Eine neue Regel gilt, bis die nächste kommt.'
+      },
+      gameTryNote: 'Ohne Premium spielt ihr die ersten 3 Karten zum Ausprobieren.',
+      fairTitle: 'Fair spielen',
+      fair: [
+        'Jeder Schluck darf Wasser, Limo oder etwas Alkoholfreies sein.',
+        'Niemand muss trinken. Kein Exen, keine Shots auf Kommando.',
+        'Wer fährt, trinkt nichts.',
+        'Achtet aufeinander und hört rechtzeitig auf.'
+      ],
+      gamePlayers: 'Wer spielt mit?', gamePlayer: function (n) { return 'Person ' + n; },
+      gameAddPlayer: 'Person hinzufügen', gameDelPlayer: function (n) { return 'Person ' + n + ' entfernen'; },
+      gamePlayersFine: 'Die Namen bleiben auf diesem Handy und werden nirgends gespeichert.',
+      gameNeedPlayers: 'Gebt mindestens zwei Namen ein.',
+      gameStart: 'Los geht’s', gameNext: 'Weiter', gameBack: 'Zurück', gameQuit: 'Spiel beenden', gameAgain: 'Neu mischen', gameAll: 'Alle Spiele',
+      gameTap: 'Tipp auf die Karte für die nächste.',
+      gameNie: 'Ich hab noch nie …', gameEher: 'Wer würde eher …',
+      gameTypes: { task: 'Aufgabe', duel: 'Duell', cat: 'Kategorie', vote: 'Abstimmung', truth: 'Wahrheit oder Schluck', rule: 'Neue Regel', all: 'Alle', water: 'Wasserpause' },
+      gameWater: 'Alle trinken einen Schluck Wasser. Kurz durchatmen, dann geht’s weiter.',
+      gameRuleOn: 'Gilt gerade:',
+      gameOverTitle: 'Runde vorbei',
+      gameOverText: 'Gut gespielt! Trinkt ein Glas Wasser, bevor ihr losgeht, und schaut, wer heute wo hingeht.',
+      gameOverInvite: 'Runde auf Nightstamp einladen',
+      gamePaywallTitle: 'Das waren die Probekarten',
+      gamePaywall: function (n) { return 'Mit Premium spielt ihr alle ' + n + ' Karten, dazu das zweite Premium-Spiel, alle Clubs, Live-Andrang und Erinnerungen.'; },
+      gamePaywallBtn: 'Premium ansehen',
       heroTitle: 'Wo gehst du heute hin – und wer kommt mit?',
       heroLead: 'Nightstamp zeigt dir echte Clubnächte und Konzerte in deiner Stadt. Setz deinen Stempel, wenn du hingehst, und sieh sofort, welche Freunde auch dort sind.',
       heroCta: 'Kostenlos Konto erstellen', heroLogin: 'Ich habe schon ein Konto',
@@ -1102,7 +1224,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
         ['Echte Termine', 'Aus öffentlichen Veranstaltungskalendern, mit Quelle und Ticketlink direkt zum Veranstalter. Ohne Aufschlag.'],
         ['Freunde finden', 'Über Name, Code oder Einladungslink. Sichtbar sind nur Name und Geschlecht.'],
         ['Wie voll ist es?', 'Live-Meldungen von Leuten, die schon dort sind. Bevor du losgehst, nicht erst vor der Tür.'],
-        ['Ausgeh-Assistent', 'Frag die KI nach dem passenden Abend, auf Deutsch oder Englisch.']
+        ['Vorglühen', 'Drei Trinkspiele für den Abend davor, eines davon gratis. Ab 18, und jeder Schluck darf alkoholfrei sein.'],
+        ['Ausgeh-Assistent', 'Frag die KI nach dem passenden Abend, auf Deutsch oder Englisch.', 'ai']
       ],
       promiseTitle: 'Deine Daten bleiben deine',
       promise: 'Andere sehen von dir nur Name und Geschlecht. Deine E-Mail-Adresse und dein Alter sieht niemand. Keine Werbung, kein Tracking, kein Verkauf von Daten. Du kannst dein Konto jederzeit mit einem Tipp löschen.',
@@ -1137,7 +1260,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
         link_invalid: 'Dieser Anmeldelink ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.',
         login_required: 'Bitte melde dich zuerst an.', adults_only: 'Das geht erst ab 18.', not_going: 'Melden kann, wer zugesagt hat.', not_tonight: 'Melden geht nur am Abend des Events.',
         premium_required: 'Das gibt es mit Premium.', pay_not_configured: 'Die Zahlung ist noch nicht eingerichtet.', not_student: 'Der Studierendenpreis gilt nur mit Hochschul-E-Mail-Adresse.',
-        already_premium: 'Du hast schon ein laufendes Abo.', no_event: 'Dieses Event gibt es nicht mehr.', cancel_failed: 'Dein Abo konnte nicht beendet werden. Versuch es später nochmal oder schreib uns.',
+        already_premium: 'Du hast schon ein laufendes Abo.', no_event: 'Dieses Event gibt es nicht mehr.', no_game: 'Dieses Spiel gibt es nicht.', cancel_failed: 'Dein Abo konnte nicht beendet werden. Versuch es später nochmal oder schreib uns.',
         ai_not_configured: 'Der KI-Assistent ist noch nicht eingerichtet.', ai_busy: 'Der Assistent ist gerade überlastet. Versuch es gleich nochmal.',
         ai_limit_free: 'Du hast dein Tageslimit erreicht. Mit Premium kannst du mehr fragen.', ai_limit_premium: 'Du hast dein Tageslimit erreicht. Morgen geht es weiter.',
         ai_refused: 'Dabei kann ich nicht helfen.', ai_error: 'Da ist etwas schiefgegangen. Versuch es nochmal.',
@@ -1248,7 +1371,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
         ['Every club in town', 'Free shows three per city.'],
         ['See live how full it is', 'Before you leave, not at the door.'],
         ['Never forget an event', 'Email reminder on the day.'],
-        ['More questions for the AI', 'Up to 50 questions a day for the going-out assistant.']
+        ['More questions for the AI', 'Up to 50 questions a day for the going-out assistant.'],
+        ['Two more drinking games', '“Who’s most likely to …” and Stamp Round for pre-drinks. 18+.']
       ],
       priceLabel: 'Price', normal: 'Standard', studentL: 'Students',
       studentOk: 'Your account uses a university address. The student price applies.',
@@ -1279,7 +1403,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
           ['Clubs', FREE_CLUBS + ' per city', 'All'],
           ['Live: how full is it?', 'Report only', 1],
           ['Reminder on the day', 0, 1],
-          ['AI assistant', f.aiFree + ' questions a day', f.aiPremium + ' a day']
+          ['AI assistant', f.aiFree + ' questions a day', f.aiPremium + ' a day'],
+          ['Drinking games (18+)', '1 game', 'All 3']
         ];
       },
       friends: 'Friends',
@@ -1312,6 +1437,45 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       inviteBad: 'This invite link no longer works. Ask for the new one.',
       fGoing: function (names, more) { return names.join(names.length === 2 && !more ? ' and ' : ', ') + (more ? ' and ' + more + ' more' : '') + (names.length + more === 1 ? ' is going' : ' are going'); },
       fGoingHead: 'Friends who are going',
+      games: 'Games',
+      gamesTitle: 'Drinking games',
+      gamesLead: 'Three games for pre-drinks or a house party. One phone is enough for the whole group. One is free, two come with Premium.',
+      gamesAdult: 'The drinking games are 18+. Until then: see what’s on in your city and set your stamp.',
+      gameList: {
+        nie: ['Never have I ever …', 'The classic, with 64 cards about going out. If you’ve done it, you drink.'],
+        eher: ['Who’s most likely to …', 'On three, everyone points at someone. 50 cards about your going-out quirks.'],
+        runde: ['Stamp Round', 'Tasks, duels, rules and votes with your names. 63 cards, different every round.']
+      },
+      gameFree: 'Free', gamePremium: 'Premium', gamePlay: 'Play', gameTry: 'Try 3 cards',
+      gameRules: {
+        nie: 'Read the card out loud. Everyone who has done it takes a sip. Then pass the phone on.',
+        eher: 'Read the card out loud. On three, everyone points at one person at the same time. Whoever gets the most votes takes two sips.',
+        runde: 'Enter your names and put the phone in the middle. Each card says whose turn it is and what happens. A new rule stays until the next one.'
+      },
+      gameTryNote: 'Without Premium you play the first 3 cards to try it out.',
+      fairTitle: 'Play fair',
+      fair: [
+        'Any sip can be water, soda or something alcohol-free.',
+        'Nobody has to drink. No chugging, no shots on command.',
+        'Whoever is driving doesn’t drink.',
+        'Look out for each other and stop in time.'
+      ],
+      gamePlayers: 'Who’s playing?', gamePlayer: function (n) { return 'Player ' + n; },
+      gameAddPlayer: 'Add player', gameDelPlayer: function (n) { return 'Remove player ' + n; },
+      gamePlayersFine: 'The names stay on this phone and aren’t saved anywhere.',
+      gameNeedPlayers: 'Enter at least two names.',
+      gameStart: 'Let’s go', gameNext: 'Next', gameBack: 'Back', gameQuit: 'End game', gameAgain: 'Shuffle again', gameAll: 'All games',
+      gameTap: 'Tap the card for the next one.',
+      gameNie: 'Never have I ever …', gameEher: 'Who’s most likely to …',
+      gameTypes: { task: 'Task', duel: 'Duel', cat: 'Category', vote: 'Vote', truth: 'Truth or sip', rule: 'New rule', all: 'Everyone', water: 'Water break' },
+      gameWater: 'Everyone has a sip of water. Take a breath, then carry on.',
+      gameRuleOn: 'Current rule:',
+      gameOverTitle: 'Round over',
+      gameOverText: 'Well played! Have a glass of water before you head out, and see who’s going where tonight.',
+      gameOverInvite: 'Invite the group to Nightstamp',
+      gamePaywallTitle: 'Those were the sample cards',
+      gamePaywall: function (n) { return 'With Premium you play all ' + n + ' cards, plus the second Premium game, every club, live crowd levels and reminders.'; },
+      gamePaywallBtn: 'See Premium',
       heroTitle: 'Where are you going tonight – and who’s coming?',
       heroLead: 'Nightstamp shows you real club nights and gigs in your city. Set your stamp when you’re going and see right away which friends will be there too.',
       heroCta: 'Create a free account', heroLogin: 'I already have an account',
@@ -1330,7 +1494,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
         ['Real dates', 'From public event calendars, with source and a ticket link straight to the organiser. No fees.'],
         ['Find friends', 'By name, code or invite link. Only name and gender are visible.'],
         ['How full is it?', 'Live reports from people already there. Before you leave, not at the door.'],
-        ['Going-out assistant', 'Ask the AI for the right night out, in English or German.']
+        ['Pre-drinks', 'Three drinking games for the night before, one of them free. 18+, and every sip can be alcohol-free.'],
+        ['Going-out assistant', 'Ask the AI for the right night out, in English or German.', 'ai']
       ],
       promiseTitle: 'Your data stays yours',
       promise: 'Others only see your name and gender. Nobody sees your email address or age. No ads, no tracking, no selling of data. You can delete your account with one tap at any time.',
@@ -1365,7 +1530,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
         link_invalid: 'This sign-in link has expired or was already used. Request a new one.',
         login_required: 'Please sign in first.', adults_only: 'That’s for ages 18 and over.', not_going: 'Only people who said they’re going can report.', not_tonight: 'Reports only work on the night of the event.',
         premium_required: 'That comes with Premium.', pay_not_configured: 'Payment isn’t set up yet.', not_student: 'The student price needs a university email address.',
-        already_premium: 'You already have a running subscription.', no_event: 'This event no longer exists.', cancel_failed: 'We couldn’t end your subscription. Try again later or write to us.',
+        already_premium: 'You already have a running subscription.', no_event: 'This event no longer exists.', no_game: 'This game doesn’t exist.', cancel_failed: 'We couldn’t end your subscription. Try again later or write to us.',
         ai_not_configured: 'The AI assistant isn’t set up yet.', ai_busy: 'The assistant is busy right now. Try again in a moment.',
         ai_limit_free: 'You’ve reached today’s limit. Premium lets you ask more.', ai_limit_premium: 'You’ve reached today’s limit. More tomorrow.',
         ai_refused: 'I can’t help with that.', ai_error: 'Something went wrong. Try again.',
@@ -1397,6 +1562,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     view: { type: 'list' }, just: null, scrollY: 0,
     dialog: null, returnFocus: null,
     fr: { q: '', results: null, busy: false, short: false },
+    game: null,
+    gamePlayers: ['', ''],
     pass: 'week', student: false, confirmDelete: false, buyErr: false,
     ai: { consent: lsGet('ns_ai_consent') === '1', msgs: [], busy: false, left: null, draft: '' },
     loadError: false
@@ -1939,7 +2106,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';
     }).join('') + '</ol>';
 
-    h += '<h2 class="sub">' + esc(L.featsTitle) + '</h2><ul class="feats">' + L.feats.filter(function (x, i) { return i !== 3 || DATA.features.ai; }).map(function (x) {
+    h += '<h2 class="sub">' + esc(L.featsTitle) + '</h2><ul class="feats">' + L.feats.filter(function (x) { return x[2] !== 'ai' || DATA.features.ai; }).map(function (x) {
       return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';
     }).join('') + '</ul>';
 
@@ -2133,6 +2300,156 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     }
     m.textContent = '';
   }
+  /* ---------- Trinkspiele ---------- */
+  var GAME_IDS = ['nie', 'eher', 'runde'];
+  var GAME_PREMIUM = { nie: false, eher: true, runde: true };
+  var GAME_ROUND = 40, GAME_WATER = 12, GAME_MAX_PLAYERS = 12;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function gameFor(id) {
+    if (!state.game || state.game.id !== id) state.game = { id: id, phase: 'intro', deck: null, preview: false, total: 0, seq: [], i: 0, err: '', busy: false };
+    return state.game;
+  }
+  function gamePlayers() {
+    return state.gamePlayers.map(function (n) { return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 16); }).filter(Boolean);
+  }
+  /** Mischt eine Runde: höchstens 40 Karten, alle 12 Karten eine Wasserpause, in der Stempelrunde mit Namen. */
+  function dealGame(g) {
+    var players = gamePlayers(), n = players.length, turn = 0;
+    var cards = g.preview ? g.deck.slice() : shuffle(g.deck.slice()).slice(0, GAME_ROUND);
+    g.seq = [];
+    cards.forEach(function (c, k) {
+      if (!g.preview && k && k % GAME_WATER === 0) g.seq.push({ type: 'water' });
+      var x = { type: c.type || g.id, de: c.de, en: c.en };
+      if (g.id === 'runde' && n) {
+        var pi = turn++ % n, qi = (pi + 1 + Math.floor(Math.random() * (n - 1))) % n;
+        x.p = players[pi]; x.q = players[qi];
+      }
+      g.seq.push(x);
+    });
+    g.i = 0;
+    g.phase = 'play';
+  }
+  function gameText(x) {
+    return String(x[state.lang] || x.de).replace(/\{p\}/g, x.p || '').replace(/\{q\}/g, x.q || '');
+  }
+  function fairPanel() {
+    var L = t();
+    return '<section class="panel fair"><h2>' + esc(L.fairTitle) + '</h2><ul>' + L.fair.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<p class="fine">' + link('youth', legalName('youth')) + '</p></section>';
+  }
+  function gameBadge(id) {
+    var L = t();
+    return GAME_PREMIUM[id] ? '<span class="gbadge prem">' + ICON.star + esc(L.gamePremium) + '</span>' : '<span class="gbadge">' + esc(L.gameFree) + '</span>';
+  }
+  function viewGames() {
+    var L = t();
+    var h = '<h1 class="title" id="view-title" tabindex="-1">' + esc(L.gamesTitle) + '</h1>';
+    if (!me().adult) return h + '<p class="note">' + esc(L.gamesAdult) + '</p>';
+    h += '<p class="lede">' + esc(L.gamesLead) + '</p><ul class="glist">';
+    GAME_IDS.forEach(function (id) {
+      var info = L.gameList[id], locked = GAME_PREMIUM[id] && !isPremium();
+      h += '<li class="gitem g-' + id + '"><div class="ghead"><h2>' + esc(info[0]) + '</h2>' + gameBadge(id) + '</div><p>' + esc(info[1]) + '</p>' +
+        '<button type="button" class="' + (locked ? 'ghost' : 'primary hot') + '" id="play-' + id + '" data-action="game-open" data-id="' + id + '">' + esc(locked ? L.gameTry : L.gamePlay) + '</button></li>';
+    });
+    return h + '</ul>' + fairPanel();
+  }
+  function gameCard(g) {
+    var L = t(), x = g.seq[g.i], label, text;
+    if (x.type === 'water') { label = L.gameTypes.water; text = L.gameWater; }
+    else if (g.id === 'nie') { label = L.gameNie; text = '… ' + gameText(x) + '.'; }
+    else if (g.id === 'eher') { label = L.gameEher; text = '… ' + gameText(x) + '?'; }
+    else { label = L.gameTypes[x.type] || ''; text = gameText(x); }
+    var h = '<button type="button" class="gcard t-' + esc(x.type) + '" id="game-card" data-action="game-next" aria-describedby="game-tap">' +
+      '<span class="gtype">' + esc(label) + '</span><span class="gtext" aria-live="polite">' + esc(text) + '</span></button>';
+    if (g.id === 'runde' && x.type !== 'rule') {
+      for (var k = g.i - 1; k >= 0; k--) {
+        if (g.seq[k].type === 'rule') { h += '<p class="grule"><b>' + esc(L.gameRuleOn) + '</b> ' + esc(gameText(g.seq[k])) + '</p>'; break; }
+      }
+    }
+    return h;
+  }
+  function viewGame(id) {
+    var L = t(), g = gameFor(id), info = L.gameList[id];
+    var h = '<button type="button" class="back" id="back" data-action="games">' + esc(L.gameAll) + '</button>';
+    h += '<div class="ghead"><h1 class="title" id="view-title" tabindex="-1">' + esc(info[0]) + '</h1>' + gameBadge(id) + '</div>';
+    if (!me().adult) return h + '<p class="note">' + esc(L.gamesAdult) + '</p>';
+
+    if (g.phase === 'play') {
+      var n = g.seq.length;
+      h += '<div class="gprog" aria-hidden="true"><i style="width:' + Math.round((g.i + 1) / n * 100) + '%"></i></div>';
+      h += '<p class="fine gcount">' + (g.i + 1) + ' / ' + n + '</p>';
+      h += gameCard(g);
+      h += '<p class="fine" id="game-tap">' + esc(L.gameTap) + '</p>';
+      h += '<div class="acts gnav"><button type="button" class="ghost" id="game-back" data-action="game-back"' + (g.i ? '' : ' disabled') + '>' + esc(L.gameBack) + '</button>' +
+        '<button type="button" class="primary hot" id="game-next" data-action="game-next">' + esc(L.gameNext) + '</button></div>';
+      h += '<button type="button" class="linkbtn" id="game-quit" data-action="game-quit">' + esc(L.gameQuit) + '</button>';
+      return h;
+    }
+    if (g.phase === 'end') {
+      h += '<div class="panel gover"><h2>' + esc(L.gameOverTitle) + '</h2><p>' + esc(L.gameOverText) + '</p>' +
+        '<div class="acts"><button type="button" class="primary hot" id="game-again" data-action="game-again">' + esc(L.gameAgain) + '</button>' +
+        '<button type="button" class="ghost" id="game-invite" data-action="fr-invite">' + ICON.share + esc(L.gameOverInvite) + '</button></div></div>';
+      return h + '<button type="button" class="linkbtn" id="game-all" data-action="games">' + esc(L.gameAll) + '</button>';
+    }
+    if (g.phase === 'paywall') {
+      h += '<div class="panel gover"><h2>' + esc(L.gamePaywallTitle) + '</h2><p>' + esc(L.gamePaywall(g.total)) + '</p>' +
+        '<div class="acts"><button type="button" class="primary hot" id="game-prem" data-action="premium">' + ICON.star + esc(L.gamePaywallBtn) + '</button>' +
+        '<button type="button" class="ghost" id="game-all" data-action="games">' + esc(L.gameAll) + '</button></div></div>';
+      return h;
+    }
+
+    // Vor dem Spiel: Regeln, bei der Stempelrunde die Namen.
+    h += '<p class="lede">' + esc(L.gameRules[id]) + '</p>';
+    if (GAME_PREMIUM[id] && !isPremium()) h += '<p class="note">' + esc(L.gameTryNote) + '</p>';
+    h += '<form id="gameForm" novalidate>';
+    if (id === 'runde') {
+      h += '<fieldset class="field gplayers"><legend>' + esc(L.gamePlayers) + '</legend>';
+      state.gamePlayers.forEach(function (name, i) {
+        h += '<div class="gp"><input class="input" id="game-p-' + i + '" data-i="' + i + '" type="text" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="' + esc(name) + '" aria-label="' + esc(L.gamePlayer(i + 1)) + '" placeholder="' + esc(L.gamePlayer(i + 1)) + '">' +
+          (state.gamePlayers.length > 2 ? '<button type="button" class="ghost gdel" id="game-del-' + i + '" data-action="game-delp" data-i="' + i + '" aria-label="' + esc(L.gameDelPlayer(i + 1)) + '">×</button>' : '') + '</div>';
+      });
+      if (state.gamePlayers.length < GAME_MAX_PLAYERS) h += '<button type="button" class="linkbtn" id="game-addp" data-action="game-addp">' + ICON.plus + esc(L.gameAddPlayer) + '</button>';
+      h += '<p class="fine">' + esc(L.gamePlayersFine) + '</p></fieldset>';
+    }
+    h += '<p class="err" id="game-err" role="alert">' + esc(g.err) + '</p>';
+    h += '<button type="submit" class="primary hot wide" id="game-start"' + (g.busy ? ' disabled' : '') + '>' + esc(L.gameStart) + '</button></form>';
+    return h + fairPanel();
+  }
+  function startGame() {
+    var g = state.game, L = t();
+    if (!g || g.busy) return;
+    g.err = '';
+    if (g.id === 'runde' && gamePlayers().length < 2) { g.err = L.gameNeedPlayers; render(); focusId('game-p-0'); return; }
+    var ready = g.deck ? Promise.resolve() : api('/api/games/deck', { game: g.id }).then(function (r) {
+      g.deck = r.cards; g.preview = !!r.preview; g.total = r.total;
+    });
+    g.busy = true;
+    render();
+    ready.then(function () {
+      g.busy = false;
+      dealGame(g);
+      render();
+      window.scrollTo(0, 0);
+      focusId('game-card');
+    }, function (err) {
+      g.busy = false;
+      g.err = errText(err);
+      render();
+    });
+  }
+  function stepGame(d) {
+    var g = state.game;
+    if (!g || g.phase !== 'play') return;
+    if (d < 0) { if (g.i > 0) g.i--; }
+    else if (g.i < g.seq.length - 1) g.i++;
+    else g.phase = g.preview ? 'paywall' : 'end';
+    render();
+    if (g.phase !== 'play') { window.scrollTo(0, 0); focusId(g.phase === 'end' ? 'game-again' : 'game-prem'); }
+  }
+
   function renderChrome() {
     var L = t(), vt = state.view.type;
     document.documentElement.lang = state.lang;
@@ -2151,16 +2468,19 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     hl.hidden = inside || !DATA;
     hl.textContent = L.signin;
     var nd = document.getElementById('nav-discover'), nf = document.getElementById('nav-friends'), np = document.getElementById('nav-premium'), na = document.getElementById('nav-account');
+    var ng = document.getElementById('nav-games');
+    ng.hidden = !(inside && me().adult);
+    ng.innerHTML = ICON.cards + '<span>' + esc(L.games) + '</span>';
     var reqs = inside ? social().incoming.length : 0;
     nd.innerHTML = ICON.search + '<span>' + esc(L.discover) + '</span>';
     nf.innerHTML = ICON.users + '<span>' + esc(L.friends) + '</span>' + (reqs ? '<b class="badge">' + reqs + '<span class="sr"> ' + esc(L.frRequests) + '</span></b>' : '');
     np.innerHTML = ICON.star + '<span>' + esc(L.premium) + '</span>';
     na.innerHTML = ICON.person + '<span>' + esc(L.account) + '</span>';
-    [[nd, vt === 'list' || vt === 'event' || vt === 'club'], [nf, vt === 'friends'], [np, vt === 'premium'], [na, vt === 'account']].forEach(function (p) {
+    [[nd, vt === 'list' || vt === 'event' || vt === 'club'], [nf, vt === 'friends'], [np, vt === 'premium'], [ng, vt === 'games' || vt === 'game'], [na, vt === 'account']].forEach(function (p) {
       if (p[1]) p[0].setAttribute('aria-current', 'page'); else p[0].removeAttribute('aria-current');
     });
     fab.innerHTML = ICON.spark + '<span>' + esc(L.aiBtn) + '</span>';
-    fab.hidden = !DATA || !inside;
+    fab.hidden = !DATA || !inside || vt === 'game';
   }
   function render() {
     var v = state.view, keep = document.activeElement && document.activeElement.id;
@@ -2182,6 +2502,8 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     else if (v.type === 'premium') app.innerHTML = viewPremium();
     else if (v.type === 'account') app.innerHTML = viewAccount();
     else if (v.type === 'friends') app.innerHTML = viewFriends();
+    else if (v.type === 'games') app.innerHTML = viewGames();
+    else if (v.type === 'game' && Object.prototype.hasOwnProperty.call(GAME_PREMIUM, v.id)) app.innerHTML = viewGame(v.id);
     else if (v.type === 'legal') app.innerHTML = viewLegal(v.page);
     else { state.view = { type: 'list' }; app.innerHTML = viewList(); fitPicks(); }
     state.just = null;
@@ -2453,6 +2775,14 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     else if (a === 'discover') { goList(false); }
     else if (a === 'account') { if (!needLogin()) open({ type: 'account' }); }
     else if (a === 'friends') { if (!needLogin()) open({ type: 'friends' }); }
+    else if (a === 'games') { if (!needLogin()) { state.game = null; open({ type: 'games' }); } }
+    else if (a === 'game-open') { state.game = null; open({ type: 'game', id: id }); }
+    else if (a === 'game-next') { stepGame(1); }
+    else if (a === 'game-back') { stepGame(-1); }
+    else if (a === 'game-quit') { state.game = null; open({ type: 'games' }); }
+    else if (a === 'game-again') { if (state.game) { dealGame(state.game); render(); window.scrollTo(0, 0); focusId('game-card'); } }
+    else if (a === 'game-addp') { if (state.gamePlayers.length < GAME_MAX_PLAYERS) { state.gamePlayers.push(''); render(); focusId('game-p-' + (state.gamePlayers.length - 1)); } }
+    else if (a === 'game-delp') { state.gamePlayers.splice(+el.getAttribute('data-i'), 1); render(); focusId('game-addp') || focusId('game-p-0'); }
     else if (a === 'profile') { openProfile(false); }
     else if (a === 'back') { goList(true); }
     else if (a === 'close') { closeDialog(); }
@@ -2481,12 +2811,12 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
     }
     else if (a.indexOf('fr-') === 0) { el.disabled = true; runFriend(a, id); }
     else if (a === 'logout') {
-      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; goList(false); toast(L.loggedOut); }, fail);
+      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; state.game = null; state.gamePlayers = ['', '']; goList(false); toast(L.loggedOut); }, fail);
     }
     else if (a === 'delete') { state.confirmDelete = true; render(); focusId('del-yes'); }
     else if (a === 'delete-no') { state.confirmDelete = false; render(); focusId('del'); }
     else if (a === 'delete-yes') {
-      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; goList(false); toast(L.deleted); }, fail);
+      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; state.fr = { q: '', results: null, busy: false, short: false }; state.game = null; state.gamePlayers = ['', '']; goList(false); toast(L.deleted); }, fail);
     }
     else if (a === 'copy') {
       var e = eventById(id);
@@ -2519,6 +2849,7 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
       askAi(document.getElementById('chat-input').value);
       return;
     }
+    if (f.id === 'gameForm') { evt.preventDefault(); startGame(); return; }
     if (f.id === 'friendForm') {
       evt.preventDefault();
       searchFriends(val('fr-q'));
@@ -2601,9 +2932,16 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
   document.addEventListener('input', function (evt) {
     if (evt.target.id === 'chat-input') state.ai.draft = evt.target.value;
     else if (evt.target.id === 'fr-q') state.fr.q = evt.target.value;
+    else if (evt.target.id.indexOf('game-p-') === 0) state.gamePlayers[+evt.target.getAttribute('data-i')] = evt.target.value;
   });
   document.addEventListener('keydown', function (evt) {
     if (evt.key === 'Escape' && state.dialog && !state.dialog.locked) { evt.preventDefault(); closeDialog(); }
+    // Im Spiel blättern die Pfeiltasten die Karten.
+    else if (!state.dialog && state.view.type === 'game' && state.game && state.game.phase === 'play' && (evt.key === 'ArrowRight' || evt.key === 'ArrowLeft') &&
+      !/^(INPUT|TEXTAREA|SELECT)$/.test((evt.target && evt.target.tagName) || '')) {
+      evt.preventDefault();
+      stepGame(evt.key === 'ArrowRight' ? 1 : -1);
+    }
   });
 
   window.addEventListener('resize', fitPicks);

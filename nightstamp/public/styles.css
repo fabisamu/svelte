@@ -200,11 +200,16 @@ a{color:inherit}
 /* Bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.55rem 1.25rem calc(.55rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
 @supports (backdrop-filter:blur(8px)){.bar{background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
-.barin{display:grid;grid-template-columns:1fr 1fr auto 1fr;align-items:center;gap:.25rem;max-width:44rem;margin:0 auto}
+.barin{display:flex;align-items:center;justify-content:space-between;gap:.25rem;max-width:44rem;margin:0 auto}
+.barin .navbtn{flex:1 1 0}
 .navbtn{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:3.9rem;border:0;background:none;padding:.3rem .4rem;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer}
 .navbtn[aria-current="page"]{color:var(--ink)}
 .navprem{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:999px;background:var(--ink);padding:.75rem 1.3rem;font-size:1rem;font-weight:700;color:var(--paper);cursor:pointer}
 @media (max-width:24rem){.navbtn{min-width:0;padding:.3rem .2rem;font-size:.72rem}.navprem{padding:.65rem .9rem;font-size:.9rem}}
+/* Fünf Punkte in der Leiste (mit „Spiele“): enger setzen, damit alles auf kleine Handys passt. */
+@media (max-width:30rem){.barin:has(#nav-games:not([hidden])) .navbtn{min-width:0;padding:.3rem .1rem;font-size:.7rem}
+  .barin:has(#nav-games:not([hidden])) .navprem{padding:.65rem .8rem;font-size:.88rem;gap:.35rem}
+  .bar:has(#nav-games:not([hidden])){padding-left:.6rem;padding-right:.6rem}}
 .bar[hidden]{display:none}
 .navprem[aria-current="page"]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
 
@@ -390,3 +395,42 @@ fieldset.field legend{margin:0 0 .35rem;padding:0;font-size:.9rem;font-weight:60
 .finalcta{margin:2rem 0 0;padding:1.6rem 0 0;border-top:1px solid var(--line)}
 .finalcta .herolead{margin:0 0 1rem;font-family:var(--display);font-stretch:85%;font-size:1.5rem}
 @media (prefers-reduced-motion: reduce){.herostamp{animation:none}}
+
+/* ---------- Trinkspiele ---------- */
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.ghead .title{margin-right:.2rem}
+.gbadge{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;font-size:.78rem;font-weight:700;color:var(--ink)}
+.gbadge.prem{border-color:transparent;background:var(--ink);color:var(--paper)}
+.gbadge svg{width:13px;height:13px}
+.glist{display:grid;gap:.9rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.gitem{position:relative;overflow:hidden;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--surface)}
+.gitem::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--gc,var(--stamp))}
+.g-nie{--gc:var(--stamp)}.g-eher{--gc:var(--g-rave)}.g-runde{--gc:var(--g-house)}
+.gitem h2{margin:0;font-family:var(--display);font-weight:800;font-stretch:85%;font-size:1.45rem;line-height:1.15}
+.gitem p{margin:.45rem 0 .9rem;color:var(--muted)}
+.fair ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.fair li{margin:.25rem 0}
+.gprog{height:6px;margin:1rem 0 .3rem;border-radius:999px;background:var(--line);overflow:hidden}
+.gprog i{display:block;height:100%;border-radius:inherit;background:var(--stamp);transition:width .25s ease}
+.gcount{margin:0 0 .6rem;text-align:right}
+.gcard{display:flex;flex-direction:column;justify-content:center;gap:1rem;width:100%;min-height:min(40vh,19rem);padding:1.4rem 1.3rem;border:2px solid var(--gc,var(--stamp));border-radius:1.4rem;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--gc,var(--stamp)) 22%,transparent),transparent 60%),var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.gcard:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gcard .gtype{align-self:flex-start;border:2px solid var(--gc,var(--stamp));border-radius:.5rem;padding:.2rem .6rem;font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gc,var(--stamp));transform:rotate(-3deg)}
+.gcard .gtext{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:clamp(1.55rem,6.4vw,2.2rem);line-height:1.15;text-wrap:pretty}
+.t-duel{--gc:var(--g-hiphop)}.t-cat{--gc:var(--g-dnb)}.t-vote{--gc:var(--g-rave)}.t-truth{--gc:var(--g-latin)}.t-rule{--gc:var(--g-festival)}.t-all{--gc:var(--g-house)}.t-task{--gc:var(--stamp)}
+.t-water{--gc:var(--g-techno)}
+.grule{margin:.8rem 0 0;padding:.6rem .8rem;border-left:4px solid var(--g-festival);border-radius:.3rem;background:var(--surface);font-size:.92rem}
+.grule b{color:var(--g-festival)}
+#game-tap{margin:.6rem 0 0}
+.gnav{display:grid;grid-template-columns:1fr 2fr;gap:.6rem}
+.gnav button{justify-content:center}
+.gnav button:disabled{opacity:.4;cursor:default}
+#game-quit,#game-all{margin-top:.8rem}
+.gover h2{font-size:1.6rem}
+.gplayers{display:grid;gap:.5rem}
+.gp{display:flex;gap:.4rem}
+.gp input{flex:1;min-width:0;font-size:16px}
+.gdel{flex:none;width:2.9rem;padding:0;justify-content:center;font-size:1.2rem}
+#game-start{margin-top:.4rem}
+@media (prefers-reduced-motion:reduce){.gprog i{transition:none}}

@@ -18,7 +18,8 @@ let css = read(pub('styles.css')).replace(/url\(\/fonts\/([^)]+\.woff2)\)/g, (_,
 );
 css += `
 .pvbanner{margin:0;padding:.55rem max(1rem,env(safe-area-inset-left));background:var(--stamp);color:#0E1030;font-size:.85rem;line-height:1.4;text-align:center}
-.pvbanner b{font-weight:700}`;
+.pvbanner b{font-weight:700}
+.pvbanner button{margin-left:.3rem;border:0;border-radius:999px;background:#0E1030;color:#EDECFB;padding:.25rem .7rem;font:inherit;font-weight:700;cursor:pointer}`;
 
 /* ---------- Seite aus index.html ---------- */
 const index = read(pub('index.html'));
@@ -38,7 +39,8 @@ const DATA = {
 	cities: venues.cities,
 	venues: venues.venues,
 	events: events.events,
-	prices: plans
+	prices: plans,
+	games: JSON.parse(read(path.join(root, 'data/games.json'))).games
 };
 
 /* ---------- Beispiel-Backend (läuft im Browser) ---------- */
@@ -82,7 +84,7 @@ function mock(DATA) {
 		var u = account;
 		return {
 			email: u.email, name: u.name, gender: u.gender, needsProfile: false, code: u.code, findable: u.findable, shareGoing: u.shareGoing,
-			adult: u.adult, studentEligible: false, premium: null, billing: false, going: Object.keys(u.going), reminders: [], reports: u.reports
+			adult: u.adult, studentEligible: false, premium: u.premium ? { plan: 'month', until: Date.now() + 30 * 86400000, renews: true } : null, billing: false, going: Object.keys(u.going), reminders: [], reports: u.reports
 		};
 	}
 	function list(map) { return Object.keys(map).map(function (id) { return P[id]; }).filter(Boolean); }
@@ -183,6 +185,13 @@ function mock(DATA) {
 		'/api/checkout': function () { return err(503, 'pay_not_configured'); },
 		'/api/billing': function () { return err(503, 'pay_not_configured'); },
 		'/api/chat': function () { return err(503, 'ai_not_configured'); },
+		'/api/games/deck': function (b) {
+			if (!account.adult) return err(403, 'adults_only');
+			var g = Object.prototype.hasOwnProperty.call(DATA.games, b.game) ? DATA.games[b.game] : null;
+			if (!g) return err(404, 'no_game');
+			var full = !g.premium || account.premium;
+			return res(200, { game: b.game, premium: g.premium, preview: !full, total: g.cards.length, cards: full ? g.cards : g.cards.slice(0, g.preview || 3) });
+		},
 		'/api/profile': function (b) {
 			if ('name' in b) { var n = cleanName(b.name); if (!n) return err(400, 'bad_name'); account.name = n; }
 			if ('gender' in b) { if (['m', 'w', 'd'].indexOf(b.gender) === -1) return err(400, 'bad_gender'); account.gender = b.gender; }
@@ -244,6 +253,27 @@ function mock(DATA) {
 		return new Promise(function (ok) { setTimeout(function () { ok(r(b)); }, 120); });
 	};
 
+	// Premium zum Ausprobieren ein- und ausschalten (nur in der Vorschau; echte Zahlung gibt es hier nicht).
+	function say(msg) {
+		var t = document.getElementById('toast');
+		if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 3600); }
+	}
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('#pv-prem');
+		if (!b) return;
+		if (!(session && account)) { say('Registrier dich zuerst, dann kannst du Premium hier testen.'); return; }
+		account.premium = !account.premium;
+		b.textContent = account.premium ? 'Premium-Test beenden' : 'Premium testen';
+		say(account.premium ? 'Vorschau: Premium ist zum Testen an. Es wird nichts bezahlt.' : 'Vorschau: Premium ist wieder aus.');
+		var r = document.createElement('button');
+		r.type = 'button'; r.hidden = true; r.setAttribute('data-action', 'retry');
+		document.body.appendChild(r); r.click(); r.remove();
+	});
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('[data-action="logout"],[data-action="delete-yes"]');
+		if (b && account) { account.premium = false; var p = document.getElementById('pv-prem'); if (p) p.textContent = 'Premium testen'; }
+	}, true);
+
 	// Herunterladen ist in der Vorschau gesperrt: den Export als Hinweis erklären statt ins Leere zu klicken.
 	document.addEventListener('click', function (e) {
 		var a = e.target.closest && e.target.closest('#export');
@@ -269,7 +299,7 @@ const noClose = (s) => s.replace(/<\/script/gi, '<\\/script');
 
 const search =
 	'Nightstamp ist eine Ausgeh-App für Graz, Wien, Linz, Salzburg und Innsbruck: echte Clubnächte und Konzerte mit Quelle, ' +
-	'Zusagen per Stempel und „Freunde finden“, bei dem andere nur Name und Geschlecht sehen. ' +
+	'Zusagen per Stempel, „Freunde finden“, bei dem andere nur Name und Geschlecht sehen, und drei Trinkspiele ab 18. ' +
 	'Dunkles Nachtblau mit pinkem Stempel, gebaut fürs Handy. Diese Vorschau läuft ohne Server mit Beispielprofilen.';
 
 const html = `<!DOCTYPE html>
@@ -287,7 +317,7 @@ ${css}
 </style>
 </head>
 <body>
-<p class="pvbanner"><b>Vorschau ohne Server.</b> Registrieren geht ohne E-Mail. Lena, Jonas, Mira, Kim und Alex sind Beispielprofile, und nach dem Neuladen ist alles weg.</p>
+<p class="pvbanner"><b>Vorschau ohne Server.</b> Registrieren geht ohne E-Mail. Lena, Jonas, Mira, Kim und Alex sind Beispielprofile, und nach dem Neuladen ist alles weg. <button type="button" id="pv-prem">Premium testen</button></p>
 ${body}
 <script>
 (${noClose(mock.toString())})(${noClose(JSON.stringify(DATA))});

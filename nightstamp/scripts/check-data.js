@@ -1,4 +1,4 @@
-// Prüft data/venues.json und data/events.json auf Tippfehler, bevor sie online gehen.
+// Prüft data/venues.json, data/events.json und data/games.json auf Tippfehler, bevor sie online gehen.
 // Aufruf: npm run check
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,7 +37,27 @@ for (const e of events) {
 	if (!/^https:\/\//.test(e.url || '')) problems.push(`${e.id}: url muss mit https:// beginnen`);
 	if (e.date < today) past++;
 }
-console.log(`${venues.length} Clubs, ${events.length} Events (${past} davon schon vorbei).`);
+const { games } = read('games.json');
+const TYPES = ['task', 'duel', 'cat', 'vote', 'truth', 'rule', 'all'];
+const BANNED = /\b(exen|auf ex|shots?|chug|down it)\b/i;
+const counts = [];
+for (const [id, g] of Object.entries(games)) {
+	if (typeof g.premium !== 'boolean') problems.push(`Spiel ${id}: "premium" muss true oder false sein`);
+	if (!Array.isArray(g.cards) || g.cards.length < 20) problems.push(`Spiel ${id}: mindestens 20 Karten`);
+	(g.cards || []).forEach((c, i) => {
+		const where = `Spiel ${id}, Karte ${i + 1}`;
+		for (const lang of ['de', 'en']) {
+			if (!c[lang] || typeof c[lang] !== 'string') problems.push(`${where}: Text "${lang}" fehlt`);
+			else if (BANNED.test(c[lang])) problems.push(`${where}: keine Shots oder Exen auf Karten`);
+		}
+		if (id === 'runde' && !TYPES.includes(c.type)) problems.push(`${where}: unbekannte Art "${c.type}"`);
+		if (c.de && c.en && (c.de.includes('{p}') !== c.en.includes('{p}') || c.de.includes('{q}') !== c.en.includes('{q}'))) {
+			problems.push(`${where}: Platzhalter {p}/{q} in DE und EN verschieden`);
+		}
+	});
+	counts.push(`${id} ${(g.cards || []).length}`);
+}
+console.log(`${venues.length} Clubs, ${events.length} Events (${past} davon schon vorbei). Spielkarten: ${counts.join(', ')}.`);
 if (problems.length) {
 	console.error(problems.map((p) => '  ✗ ' + p).join('\n'));
 	process.exit(1);
