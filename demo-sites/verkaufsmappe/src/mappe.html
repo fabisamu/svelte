@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verkaufsmappe – Fabian Spenger &amp; Lukas Glawar-Barth</title>
+<style>
+/*FONTS*/
+@page { size: A4; margin: 0; }
+:root { --ink: #1d1a17; --red: #c8281e; --paper: #fffaf3; --line: #eadfd2; --muted: #6b5f55; --green: #2b7a4b; --pc: var(--ink); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: InterV, system-ui, sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #8d847c; }
+@media print { body { background: none; } }
+.sheet { width: 210mm; height: 297mm; padding: 12mm 15mm 10mm; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #fff; break-after: page; }
+@media screen { .sheet { margin: 10mm auto; box-shadow: 0 6px 30px rgba(0,0,0,.35); } }
+.sheet[data-part="A"] { --pc: var(--ink); }
+.sheet[data-part="B"] { --pc: var(--red); }
+.sheet[data-part="C"] { --pc: var(--green); }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6mm; font-size: 7.6pt; color: var(--muted); }
+.tab { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pc); }
+.tab b { background: var(--pc); color: #fff; border-radius: 5px; padding: 2px 7px; font-size: 9pt; letter-spacing: .02em; }
+.who { font-weight: 600; letter-spacing: .02em; }
+.foot { margin-top: auto; padding-top: 3mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; font-size: 7.2pt; color: var(--muted); }
+.foot .kontakt { color: var(--ink); }
+h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 27pt; line-height: 1.02; letter-spacing: .005em; margin: 0 0 3mm; }
+h1 .r { color: var(--red); }
+h2 { font-size: 12pt; margin: 4.5mm 0 1.8mm; letter-spacing: -.01em; break-after: avoid; }
+h3 { font-size: 10pt; margin: 3mm 0 1.2mm; }
+p { margin: 0 0 2.2mm; }
+.lead { color: var(--muted); font-size: 10.2pt; margin-bottom: 4mm; max-width: 165mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+.small { font-size: 8pt; color: var(--muted); }
+.box { border: 1px solid var(--line); background: var(--paper); border-radius: 9px; padding: 3mm 4mm; margin: 2.5mm 0 3mm; break-inside: avoid; }
+.box.red { border-color: #f1c4bf; background: #fdf1ef; }
+.box.green { border-color: #c5e3cf; background: #f0f8f2; }
+.box.dark { background: var(--ink); border-color: var(--ink); color: #f6efe6; }
+.box .t { display: block; font-weight: 700; margin-bottom: 1.2mm; }
+.say { border-left: 3.5px solid var(--red); padding: 1.2mm 0 1.2mm 3.5mm; margin: 1.5mm 0 2.5mm; font-style: italic; break-inside: avoid; }
+.say .w { display: block; font-style: normal; font-weight: 700; font-size: 7.3pt; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: .6mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 8.8pt; }
+th { text-align: left; background: var(--ink); color: #fff; padding: 1.6mm 2.2mm; font-weight: 600; font-size: 8.2pt; }
+td { padding: 1.4mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--paper); }
+td.nw, th.nw { white-space: nowrap; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+.chk { list-style: none; padding-left: 0; }
+.chk li { position: relative; padding-left: 5.5mm; }
+.chk li::before { content: ""; position: absolute; left: 0; top: .9mm; width: 3.2mm; height: 3.2mm; border: 1.3px solid var(--ink); border-radius: 1mm; }
+.ok { list-style: none; padding-left: 0; }
+.ok li { position: relative; padding-left: 5mm; }
+.ok li::before { content: ""; position: absolute; left: .3mm; top: 1.3mm; width: 2.6mm; height: 1.4mm; border-left: 1.7px solid var(--red); border-bottom: 1.7px solid var(--red); transform: rotate(-45deg); }
+.cb { display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.3px solid var(--ink); border-radius: .8mm; vertical-align: -.5mm; margin: 0 1.2mm 0 0; }
+.num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; align-items: center; justify-content: center; font-size: 9pt; flex: none; }
+.blank { display: inline-block; min-width: 32mm; border-bottom: 1px solid #a79a8c; height: 1em; vertical-align: -1px; }
+.line { border-bottom: 1px solid #b4a898; height: 7.2mm; }
+.field { display: flex; align-items: flex-end; gap: 2mm; margin-bottom: 1.6mm; font-size: 8.8pt; }
+.field span { white-space: nowrap; }
+.field i { flex: 1; border-bottom: 1px solid #b4a898; height: 5.6mm; }
+.badge { font-family: InterV, system-ui, sans-serif; display: inline-block; background: var(--red); color: #fff; font-size: 7pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: .4mm 1.8mm; vertical-align: 1px; }
+.price { font-family: Anton, Impact, sans-serif; font-size: 25pt; line-height: 1; color: var(--red); }
+.price small { font-family: InterV, sans-serif; font-size: 8pt; color: var(--muted); margin-left: 1mm; }
+/* Paket-Karten */
+.pk { border: 1px solid var(--line); border-radius: 10px; padding: 4mm; display: flex; flex-direction: column; break-inside: avoid; background: #fff; }
+.pk.hl { border: 2px solid var(--red); box-shadow: 0 6px 18px rgba(200,40,30,.12); }
+.pk .name { font-family: Anton, Impact, sans-serif; font-size: 17pt; text-transform: uppercase; line-height: 1; margin-bottom: 2mm; }
+.pk .for { font-size: 8.2pt; color: var(--muted); margin: 1.5mm 0 3mm; min-height: 9mm; }
+.pk ul { font-size: 8.8pt; }
+/* Cover */
+.cover { padding: 0; }
+.cover .top { background: linear-gradient(140deg, #1d120e, #3d1710 55%, #7a2614); color: #fff; padding: 16mm 18mm 11mm; }
+.cover .top .k { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #f0a64a; margin-bottom: 5mm; }
+.cover h1 { color: #fff; font-size: 40pt; margin-bottom: 4mm; }
+.cover .top p { color: #f1e0cf; font-size: 11.5pt; max-width: 150mm; margin: 0; }
+.cover .names { display: flex; gap: 10mm; margin-top: 6mm; }
+.cover .names div { font-size: 13pt; font-weight: 700; }
+.cover .names span { display: block; font-size: 8pt; font-weight: 500; color: #e3b98f; letter-spacing: .08em; text-transform: uppercase; }
+.cover .body { padding: 7mm 18mm 0; font-size: 8.8pt; flex: 1; display: flex; flex-direction: column; }
+.reg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 4mm; }
+.reg > div { border-radius: 10px; padding: 3.5mm 4mm; color: #fff; }
+.reg .rA { background: var(--ink); }
+.reg .rB { background: var(--red); }
+.reg .rC { background: var(--green); }
+.reg b.L { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 30pt; line-height: 1; display: block; }
+.reg .rt { font-weight: 700; font-size: 10.5pt; margin: 1mm 0 .5mm; display: block; }
+.reg .rs { font-size: 8pt; opacity: .85; display: block; margin-bottom: 2.5mm; }
+.reg ol { list-style: none; padding: 0; margin: 0; font-size: 8.3pt; }
+.reg ol li { margin: 0; padding: .55mm 0; border-top: 1px solid rgba(255,255,255,.22); }
+.reg ol li b { display: inline-block; width: 7mm; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin: 2mm 0 4mm; }
+.steps > div { border: 1px solid var(--line); border-radius: 9px; padding: 3mm; background: var(--paper); font-size: 8.4pt; }
+.steps b { display: block; margin: 1.5mm 0 .8mm; font-size: 9pt; }
+.big-promise { background: var(--ink); color: #fff; border-radius: 10px; padding: 5mm 6mm; display: flex; align-items: center; gap: 5mm; margin: 3mm 0; }
+.big-promise div { font-family: Anton, Impact, sans-serif; font-size: 19pt; line-height: 1.05; text-transform: uppercase; }
+.big-promise div span { color: #ff6a55; }
+.big-promise p { margin: 0; font-size: 8.6pt; color: #e8ddd2; max-width: 70mm; }
+.timeline td:first-child { font-weight: 700; white-space: nowrap; color: var(--red); }
+.mini td, .mini th { padding: 1.1mm 1.8mm; }
+.cut { border-top: 1.2px dashed #b4a898; margin: 4mm -15mm 4mm; position: relative; }
+.cut::after { content: "hier schneiden"; position: absolute; right: 15mm; top: -2.4mm; background: #fff; padding: 0 2mm; font-size: 6.8pt; color: #a79a8c; }
+.prot { display: flex; flex-direction: column; gap: .2mm; }
+.grid-lines td { height: 8.6mm; }
+.sheet[data-part="C"] .field { margin-bottom: 2.6mm; }
+.prot .field i { height: 6.6mm; }
+.prot p { margin: 2.2mm 0 !important; }
+.b1 .pk { padding: 5mm 4.5mm; }
+.b1 .pk ul { font-size: 9.4pt; }
+.b1 .pk li { margin-bottom: 1.6mm; }
+/* Werkzeugleiste (nur Bildschirm) */
+#bar { position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+#bar b { font-weight: 800; margin-right: 4px; }
+#bar input { font: inherit; padding: 6px 8px; border-radius: 6px; border: 0; width: 150px; }
+#bar button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; background: #fff; color: var(--ink); }
+#bar button.r { background: var(--red); color: #fff; }
+#bar .grp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#bar small { opacity: .7; }
+@media print { #bar { display: none !important; } }
+</style>
+</head>
+<body>
+<script>
+// ===== Kontaktdaten: hier eintragen, dann neu bauen (leere Felder werden als Schreiblinie gedruckt) =====
+window.KONTAKT = {
+  fabian: { name: 'Fabian Spenger', tel: '', mail: '' },
+  lukas: { name: 'Lukas Glawar-Barth', tel: '', mail: '' },
+  web: '',
+};
+</script>
+
+<div id="bar">
+  <div class="grp"><b>Kontakt für die Kundenblätter:</b>
+    <input data-k="fabian.tel" placeholder="Tel. Fabian"><input data-k="lukas.tel" placeholder="Tel. Lukas"><input data-k="fabian.mail" placeholder="E-Mail"><input data-k="web" placeholder="Website"></div>
+  <div class="grp"><b>Drucken:</b>
+    <button class="r" data-teil="">Alles</button><button data-teil="A">A Intern</button><button data-teil="B">B Kundenblätter</button><button data-teil="C">C Formulare</button></div>
+  <small>Leere Felder werden als Schreiblinie gedruckt. Im Druckdialog: Ränder „Keine“, Hintergrundgrafiken an.</small>
+</div>
+
+<!-- ================= DECKBLATT ================= -->
+<section class="sheet cover" data-part="A" data-cover>
+  <div class="top">
+    <div class="k">Verkaufsmappe · Websites &amp; Coaching für Lokale</div>
+    <h1>Gut vorbereitet<br>ins Lokal.</h1>
+    <p>Alles für den Verkauf vor Ort: Preise, Ablauf, Gesprächsleitfaden, Coaching-Pläne, Formulare und Kundenblätter. Zum Ausdrucken, Abheften und Mitnehmen.</p>
+    <div class="names"><div><span>Websites &amp; Coaching</span>Fabian Spenger</div><div><span>Websites &amp; Coaching</span>Lukas Glawar-Barth</div></div>
+  </div>
+  <div class="body">
+    <h2 style="margin-top:0">Die Mappe hat drei Register</h2>
+    <div class="reg">
+      <div class="rA"><b class="L">A</b><span class="rt">Für euch</span><span class="rs">Intern. Nicht herzeigen.</span>
+        <ol><li><b>A1</b>Auf einen Blick (Spickzettel)</li><li><b>A2</b>Vor dem Rundgang</li><li><b>A3</b>Ablauf im Lokal</li><li><b>A4</b>Gesprächsleitfaden</li><li><b>A5</b>Coaching verkaufen</li><li><b>A6</b>Einwände &amp; Antworten</li><li><b>A7</b>Preise intern</li><li><b>A8</b>Vom Ja bis online</li><li><b>A9</b>Coaching-Plan: Termin 1</li><li><b>A10</b>Coaching-Plan: Termin 2 &amp; 3</li><li><b>A11</b>Rechtliches &amp; Organisation</li></ol></div>
+      <div class="rB"><b class="L">B</b><span class="rt">Zum Herzeigen</span><span class="rs">Für Kunden. Zeigen und dalassen.</span>
+        <ol><li><b>B1</b>Preise: Websites</li><li><b>B2</b>Betreuung &amp; Coaching</li><li><b>B3</b>Extras &amp; so läuft’s ab</li><li><b>B4</b>Spickzettel für das Lokal</li></ol></div>
+      <div class="rC"><b class="L">C</b><span class="rt">Zum Ausfüllen</span><span class="rs">Formulare. Vor jedem Rundgang nachdrucken.</span>
+        <ol><li><b>C1</b>Besuchsliste</li><li><b>C2</b>Besuchsprotokoll</li><li><b>C3</b>Auftrag</li><li><b>C4</b>Was wir brauchen (Fragebogen)</li><li><b>C5</b>Coaching-Plan für Kunden</li></ol></div>
+    </div>
+    <div class="two">
+      <div class="box"><span class="t">So benutzt ihr die Mappe</span>
+        <ol style="margin:0">
+          <li>Einmal komplett drucken und in einen Ordner mit 3 Trennblättern (A, B, C) heften.</li>
+          <li><b>A1</b> herausnehmen, falten, in die Jackentasche. Das ist euer Spickzettel.</li>
+          <li><b>B1–B3</b> in Klarsichthüllen zum Zeigen. Dazu 5 Sets zum Mitgeben.</li>
+          <li><b>C</b> vor jedem Rundgang frisch drucken (Mengen in A2).</li>
+          <li><b>B4</b> und <b>C5</b> braucht ihr erst beim Coaching.</li>
+        </ol>
+      </div>
+      <div class="box red"><span class="t">Dazu gehören</span>
+        <ul class="ok" style="margin:0">
+          <li>Visitenkarten für Fabian und Lukas (eigene Datei)</li>
+          <li>„Leitfaden Lokale Graz“ zum Nachlesen</li>
+          <li>Demo-Websites am Handy: Kebaphaus Gratwein (3D) und Istanbul 1</li>
+          <li>Handy mit vollem Akku und Powerbank</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:auto;padding-bottom:9mm">Stand: Dezember 2026. Alle Preise sind Vorschläge und gelten, sobald ihr sie gemeinsam beschlossen habt. Kein Rechtsrat: Rechtliches im Zweifel bei der WKO klären (Gründungsberatung kostenlos).</p>
+  </div>
+</section>
+
+<!-- ================= A1 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A1</b>Auf einen Blick</span><span class="who">Für euch · intern</span></div>
+  <h1>Auf einen <span class="r">Blick</span></h1>
+  <p class="lead">Die wichtigsten Zahlen und Sätze. Diese Seite gehört gefaltet in die Jackentasche.</p>
+  <div class="box red"><span class="t">Euer Angebot in 30 Sekunden</span>
+    <i>„Wir sind Fabian und Lukas, zwei Studenten aus der Gegend. Wir machen Websites für Lokale: am Handy schön, mit Speisekarte, Öffnungszeiten und Anruf-Button, in 7 Tagen online. Und wer seine Seite und sein Google-Profil selbst aktuell halten will, dem zeigen wir das in einem kurzen Coaching. Sie zahlen erst, wenn Ihnen der Entwurf gefällt.“</i></div>
+  <h2>Alle Preise</h2>
+  <table>
+    <thead><tr><th>Angebot</th><th class="nw">Preis</th><th>Für wen</th><th>Ein Satz dazu</th></tr></thead>
+    <tbody>
+      <tr><td><b>Start</b></td><td class="nw">390&nbsp;€ einmalig</td><td>kleine Läden, wenig Budget</td><td>„Das Wichtigste, schnell online.“</td></tr>
+      <tr><td><b>Standard</b> <span class="badge">Empfehlen</span></td><td class="nw"><b>690&nbsp;€ einmalig</b></td><td>die meisten Lokale</td><td>„Mit Fotos, Google-Profil, QR-Karte und Coaching.“</td></tr>
+      <tr><td><b>Premium</b></td><td class="nw">990&nbsp;€ einmalig</td><td>Restaurants, Touristen</td><td>„Mehrere Seiten, zweisprachig, Instagram.“</td></tr>
+      <tr><td class="nw"><b>Betreuung Rundum</b></td><td class="nw">29&nbsp;€ / Monat</td><td>wer keine Zeit hat</td><td>„WhatsApp genügt, wir ändern es in 48 Std.“</td></tr>
+      <tr><td><b>Nur Hosting</b></td><td class="nw">12&nbsp;€ / Monat</td><td>wer selten etwas ändert</td><td>„Bleibt online, Änderungen nach Aufwand.“</td></tr>
+      <tr><td class="nw"><b>Coaching Einzeltermin</b></td><td class="nw">75&nbsp;€ / 60 Min.</td><td>wer selbst Kontrolle will</td><td>„Wir zeigen Ihnen am Handy, wie es geht.“</td></tr>
+      <tr><td><b>Coaching-Paket</b></td><td class="nw">199&nbsp;€ / 3 Termine</td><td>wer online besser werden will</td><td>„In 3 Monaten selbst sichtbar.“</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:-1mm">Extras: QR-Aufsteller ab 30&nbsp;€ · neue Fotos ab 50&nbsp;€ · Druck-Speisekarte ab 40&nbsp;€ · Aktionsseite ab 80&nbsp;€ · weitere Sprache 90&nbsp;€ · 3D-Effekt wie in der Demo ab 590&nbsp;€. Alles Endpreise.</p>
+  <div class="two">
+    <div>
+      <h2>Die 5 Regeln</h2>
+      <ol>
+        <li><b>Nie zur Stoßzeit.</b> Nicht 11:30–14:00, nicht Fr/Sa abends.</li>
+        <li><b>Immer nach dem Chef fragen.</b> Mitarbeiter entscheiden nicht.</li>
+        <li><b>Handy mit der Demo in die Hand geben</b> und schweigen.</li>
+        <li><b>Ein Paket empfehlen</b> (meist Standard), nicht alle vorlesen.</li>
+        <li><b>Immer einen nächsten Schritt mit Datum</b> ausmachen.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Wer macht was?</h2>
+      <table class="mini">
+        <thead><tr><th>Rolle</th><th>Aufgabe</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sprecher</b></td><td>begrüßt, stellt Fragen, nennt den Preis</td></tr>
+          <tr><td><b>Zeiger</b></td><td>gibt das Handy mit der Demo, erklärt Technik, schreibt das Protokoll (C2)</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Wechselt euch pro Lokal ab. Wer die Sprache des Inhabers spricht, redet. Heute spricht zuerst: <span class="cb"></span>Fabian <span class="cb"></span>Lukas</p>
+    </div>
+  </div>
+  <div class="big-promise" style="margin-bottom:0"><div>„Sie zahlen erst, wenn <span>Ihnen der Entwurf gefällt.</span>“</div><p>Der wichtigste Satz. Die Anzahlung (50&nbsp;%) gibt es erst nach dem Okay zum Entwurf, der Rest bei Livegang.</p></div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A2 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A2</b>Vor dem Rundgang</span><span class="who">Für euch · intern</span></div>
+  <h1>Vor dem <span class="r">Rundgang</span></h1>
+  <p class="lead">80&nbsp;% des Erfolgs passieren, bevor ihr das erste Lokal betretet.</p>
+  <div class="two">
+    <div>
+      <h2>Am Abend vorher</h2>
+      <ul class="chk">
+        <li>Zielliste mit 10–15 Lokalen in Google Maps suchen und als Route ordnen (C1).</li>
+        <li>Gute Ziele: keine Website, nur Facebook/Instagram, Seite am Handy schlecht, keine Speisekarte online, falsche Öffnungszeiten bei Google.</li>
+        <li>Gute Zeichen: viele Bewertungen (100+) und gute Sterne. Der Laden läuft.</li>
+        <li>Für die 2–3 besten Ziele eine Demo mit ihrem Namen vorbereiten.</li>
+        <li>Demos am Handy offline testen (Flugmodus an, Seite öffnen).</li>
+        <li>Google-Profil der Ziele anschauen: unbeantwortete Bewertungen? Fotos? Zeiten? Gut für das Coaching-Angebot.</li>
+        <li>Preise (A1) gemeinsam durchgehen. Beide sagen dasselbe.</li>
+        <li>Handy laden, Powerbank laden.</li>
+      </ul>
+      <h2>Wann hingehen?</h2>
+      <p><b>Gut:</b> Di–Do, ca. 14:30–17:00. Nach dem Mittag, vor dem Abend.<br><b>Schlecht:</b> 11:30–14:00, Fr/Sa abends, wenn Gäste warten.</p>
+      <p>Pro Lokal 10–15 Minuten. Realistisch sind <b>8–12 Lokale pro Nachmittag</b>. Von 10 Lokalen sagen 6–7 nein, 2–3 sind interessiert, vielleicht kauft eines. Das ist normal.</p>
+      <div class="box green"><span class="t">Ziel für einen Nachmittag</span>
+        <div class="three" style="gap:1.5mm 4mm;font-size:8.8pt"><div><b style="font-size:15pt">10</b><br>Lokale besucht</div><div><b style="font-size:15pt">3</b><br>Nummern oder Termine</div><div><b style="font-size:15pt">1</b><br>Fototermin oder Auftrag</div></div>
+        <p class="small" style="margin:2mm 0 0">Am Abend: C1 durchgehen, WhatsApps schicken (A8), Demos für die Interessierten vorbereiten.</p></div>
+    </div>
+    <div>
+      <h2>Was in die Tasche kommt</h2>
+      <table class="mini">
+        <thead><tr><th>Was</th><th class="nw">Menge</th></tr></thead>
+        <tbody>
+          <tr><td>Visitenkarten Fabian und Lukas</td><td class="nw">je 20</td></tr>
+          <tr><td>Kundenblätter B1 + B2 + B3 als Set (zum Mitgeben)</td><td class="nw">5 Sets</td></tr>
+          <tr><td>B1–B3 in Klarsichthüllen (zum Zeigen)</td><td class="nw">1 Satz</td></tr>
+          <tr><td>Besuchsliste C1</td><td class="nw">1</td></tr>
+          <tr><td>Besuchsprotokoll C2 (2 Lokale pro Blatt)</td><td class="nw">6 Blätter</td></tr>
+          <tr><td>Auftrag C3 (immer doppelt ausfüllen)</td><td class="nw">4</td></tr>
+          <tr><td>Fragebogen C4</td><td class="nw">2</td></tr>
+          <tr><td>A1 Spickzettel</td><td class="nw">je 1</td></tr>
+          <tr><td>2 Kugelschreiber, Klemmbrett oder feste Mappe</td><td class="nw"></td></tr>
+          <tr><td>Handy mit Demos, Powerbank, Kabel</td><td class="nw"></td></tr>
+        </tbody>
+      </table>
+      <h2>Welche Demo wann?</h2>
+      <table class="mini">
+        <tbody>
+          <tr><td><b>Eigene Demo für das Lokal</b></td><td>Das stärkste Werkzeug: ihr Name, ihre Zeiten, ihr Essen. Immer zuerst, wenn vorhanden.</td></tr>
+          <tr><td><b>3D-Demo Kebaphaus</b></td><td>Holt Aufmerksamkeit („Wow“). Danach sagen: „Das ist unser Showstück. Die meisten starten mit Standard.“</td></tr>
+          <tr><td><b>Einfache Demo Istanbul 1</b></td><td>So sieht ein Standard-Paket aus: schnell, klar, alles drauf.</td></tr>
+        </tbody>
+      </table>
+      <div class="box"><span class="t">Auftreten</span>Normale, saubere Kleidung. Wenn möglich etwas kaufen (Getränk). Dann seid ihr Gäste, keine Vertreter. Wenn Kunden kommen: sofort Platz machen.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A3 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A3</b>Ablauf im Lokal</span><span class="who">Für euch · intern</span></div>
+  <h1>Ablauf <span class="r">im Lokal</span></h1>
+  <p class="lead">Ziel des ersten Besuchs ist nicht unbedingt der Verkauf, sondern ein „Ja, zeig mal“ und ein fester nächster Schritt.</p>
+  <table>
+    <thead><tr><th>Schritt</th><th>Was ihr tut</th><th class="nw">Dauer</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>1 Reinkommen</b></td><td>Freundlich grüßen, wenn möglich etwas bestellen. Kurz schauen, ob es ruhig ist.</td><td class="nw">1 Min.</td></tr>
+      <tr><td class="nw"><b>2 Nach dem Chef fragen</b></td><td>„Ist der Chef oder die Chefin da?“ Wenn nicht: fragen, wann er da ist, Visitenkarte dalassen, Uhrzeit notieren, wiederkommen.</td><td class="nw">1 Min.</td></tr>
+      <tr><td class="nw"><b>3 Vorstellen</b></td><td>Namen, Studenten aus der Gegend, Websites für Lokale. Kurz! (A4)</td><td class="nw">30 Sek.</td></tr>
+      <tr><td class="nw"><b>4 Lob + Problem</b></td><td>Etwas Echtes loben (Bewertungen, Essen, Lage). Dann das Problem: „Wer euch googelt, findet keine Speisekarte.“</td><td class="nw">1 Min.</td></tr>
+      <tr><td class="nw"><b>5 Demo zeigen</b></td><td>Handy in die Hand geben. Selbst scrollen lassen. Erst erklären, wenn er fragt.</td><td class="nw">2–3 Min.</td></tr>
+      <tr><td class="nw"><b>6 Fragen stellen</b></td><td>Zuhören statt reden. Notieren, was ihm wichtig ist (Fragen unten).</td><td class="nw">2–3 Min.</td></tr>
+      <tr><td class="nw"><b>7 Angebot nennen</b></td><td>Ein Paket empfehlen, Preis klar sagen. B1 zeigen. Coaching nur anbieten, wenn es passt (A5).</td><td class="nw">1–2 Min.</td></tr>
+      <tr><td class="nw"><b>8 Nächster Schritt</b></td><td>Fester Termin oder WhatsApp-Nummer. Nie nur „Melden Sie sich“. Bei Ja: Auftrag C3 + Fragebogen C4.</td><td class="nw">1–5 Min.</td></tr>
+      <tr><td class="nw"><b>9 Bedanken</b></td><td>Auch bei Nein freundlich bleiben, Karte und B1–B3 dalassen. Viele melden sich Wochen später.</td><td class="nw">30 Sek.</td></tr>
+      <tr><td class="nw"><b>10 Vor der Tür</b></td><td>Sofort das Besuchsprotokoll C2 ausfüllen und C1 aktualisieren. Nicht erst am Abend!</td><td class="nw">2 Min.</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <div>
+      <h2>Gute Fragen (Schritt 6)</h2>
+      <ul>
+        <li>„Wie finden neue Gäste Sie momentan?“</li>
+        <li>„Rufen Leute oft wegen Öffnungszeiten oder Preisen an?“</li>
+        <li>„Wie oft ändern sich Karte und Preise?“</li>
+        <li>„Abholung oder Lieferung? Über Lieferando, Mjam, Wolt?“</li>
+        <li>„Wer kümmert sich um Google und Instagram?“</li>
+        <li>„Hatten Sie schon einmal eine Website? Was hat gestört?“</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Das macht ihr nicht</h2>
+      <ul>
+        <li>Fachwörter (SEO, Hosting, Responsive). Sagt „bei Google gefunden werden“, „am Handy schön“.</li>
+        <li>Die alte Website schlechtmachen. Vielleicht hat sie der Neffe gebaut.</li>
+        <li>Versprechen wie „Platz 1 bei Google“ oder „doppelter Umsatz“.</li>
+        <li>Preis senken. Lieber ein Extra dazugeben (A7).</li>
+        <li>Bleiben, wenn Gäste warten.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box green"><span class="t">Wenn der Chef Ja sagt</span>Auftrag C3 zweimal ausfüllen und beide unterschreiben lassen. Fragebogen C4 gemeinsam ausfüllen oder dalassen. Fototermin ausmachen (ruhige Zeit, Tageslicht). <b>Jetzt kein Geld nehmen:</b> Die Anzahlung kommt erst nach der Freigabe des Entwurfs.</div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A4 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A4</b>Gesprächsleitfaden</span><span class="who">Für euch · intern</span></div>
+  <h1>Gesprächs<span class="r">leitfaden</span></h1>
+  <p class="lead">Nicht auswendig aufsagen, sondern in eigenen Worten. Mit „Sie“ beginnen und zu „du“ wechseln, wenn der Inhaber es anbietet.</p>
+  <div class="two">
+    <div>
+      <div class="say"><span class="w">Einstieg · Sprecher</span>„Grüß Gott! Sind Sie der Chef? … Super. Ich bin Fabian, das ist Lukas. Wir sind Studenten aus der Gegend und machen Websites für Lokale. Haben Sie zwei Minuten? Wir wollen Ihnen nur kurz was zeigen.“</div>
+      <div class="say"><span class="w">Lob und Problem · Sprecher</span>„Sie haben richtig gute Bewertungen auf Google, über [Anzahl] Stück. Uns ist aufgefallen: Wer Sie googelt, findet keine Speisekarte und keine eigene Website. Genau das schauen sich die Leute am Handy an, bevor sie kommen.“</div>
+      <div class="say"><span class="w">Demo · Zeiger</span>„Wir haben schon einmal einen Entwurf für Sie gemacht. Schauen Sie ruhig selbst.“<br>(Handy übergeben, schweigen, scrollen lassen.)<br>„Oben sieht man sofort, ob offen ist. Mit einem Tipp ruft man an oder bekommt die Route.“</div>
+      <div class="say"><span class="w">Angebot · Sprecher</span>„Mit Ihren echten Fotos und Ihrer Karte ist das in einer Woche online. Wir empfehlen das Standard-Paket: 690 Euro einmalig. Da ist alles dabei: Fotos, Google-Profil, QR-Speisekarte für die Tische und eine Stunde, in der wir Ihnen zeigen, wie Sie selbst etwas ändern.“</div>
+    </div>
+    <div>
+      <div class="say"><span class="w">Danach · Sprecher</span>„Damit die Seite online bleibt, gibt es zwei Wege: Wir ändern alles für Sie, Sie schicken nur eine WhatsApp, um 29 Euro im Monat. Oder wir zeigen Ihnen, wie Sie es selbst machen.“</div>
+      <div class="say"><span class="w">Abschluss · Sprecher</span>„Machen wir es so: Wir kommen am [Tag] um [Uhrzeit] noch einmal vorbei, machen ein paar Fotos und nehmen Ihre Karte mit. Dann sehen Sie die fertige Seite, bevor Sie irgendetwas zahlen.“</div>
+      <div class="say"><span class="w">Bei Zögern</span>„Kein Problem. Darf ich Ihnen den Link per WhatsApp schicken? Dann können Sie es in Ruhe anschauen, auch mit der Familie.“ (Nummer notieren, Tag für das Nachfassen ausmachen.)</div>
+      <div class="say"><span class="w">Wenn der Preis zu hoch ist</span>„Verstehe. Wir können auch mit Start anfangen, 390 Euro. Das Wichtigste ist dann online, und Fotos oder Google-Profil kann man später dazunehmen.“</div>
+      <div class="say"><span class="w">Wenn er schon eine Website hat</span>„Dann schauen wir uns lieber Ihr Google-Profil an. Da sind [Zahl] Bewertungen unbeantwortet. In einer Stunde zeigen wir Ihnen, wie Sie das selbst schnell erledigen.“ (Weiter mit A5.)</div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="say"><span class="w">Chef nicht da</span>„Kein Problem. Wann ist er oder sie meistens da? Dürfen wir unsere Karte und ein Blatt dalassen? Wir kommen am [Tag] noch einmal vorbei.“ (Uhrzeit in C2 notieren.)</div>
+    <div class="say"><span class="w">Am Telefon nachfassen</span>„Grüß Gott, hier ist Fabian, wir waren am [Tag] wegen der Website bei Ihnen. Haben Sie den Entwurf schon gesehen? Passt Ihnen [Tag] für die Fotos?“</div>
+  </div>
+  <p class="small" style="margin:-1mm 0 2mm">Wenn Lukas spricht, Namen tauschen. Wer gerade nicht spricht, nickt, lächelt und hält das Handy bereit.</p>
+  <div class="big-promise"><div>„Sie zahlen erst, wenn <span>Ihnen der Entwurf gefällt.</span>“</div><p>Dieser Satz nimmt fast jede Angst. Er stimmt auch: Anzahlung erst nach dem Okay zum Entwurf.</p></div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A5 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A5</b>Coaching verkaufen</span><span class="who">Für euch · intern</span></div>
+  <h1>Coaching <span class="r">verkaufen</span></h1>
+  <p class="lead">Coaching ist kein Kurs, sondern Unabhängigkeit: „Sie sollen uns nicht jedes Mal anrufen müssen, wenn der Dürüm 50 Cent teurer wird.“</p>
+  <div class="two">
+    <div>
+      <h2>Wann ihr Coaching anbietet</h2>
+      <ul class="ok">
+        <li>Der Inhaber sagt: „Ich will das selbst machen.“</li>
+        <li>Das Lokal hat schon eine Website, aber das Google-Profil ist schwach.</li>
+        <li>Viele Google-Bewertungen sind unbeantwortet.</li>
+        <li>Öffnungszeiten oder Telefonnummer bei Google stimmen nicht.</li>
+        <li>Instagram ist da, aber der letzte Beitrag ist Monate alt.</li>
+        <li>Sohn, Tochter oder Neffe „machen Social Media“, haben aber keine Zeit.</li>
+      </ul>
+      <h2>Was ihr anbietet</h2>
+      <table class="mini">
+        <tbody>
+          <tr><td><b>Einzeltermin</b><br>75&nbsp;€ · 60 Min.</td><td>Google-Profil fit machen: Zeiten, Fotos, Bewertungen. Ablauf: A9.</td></tr>
+          <tr><td><b>Paket „Online sichtbar“</b><br>199&nbsp;€ · 3 Termine</td><td>Termin 1 Google-Profil, Termin 2 Fotos &amp; Inhalte, Termin 3 Instagram/Facebook. Abstand 3–6 Wochen. Ablauf: A9–A10.</td></tr>
+          <tr><td><b>Im Standard/Premium</b><br>1 Stunde inklusive</td><td>Nach dem Livegang Termin 1 machen. Danach das Paket für Termin 2 und 3 anbieten.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>So sagt ihr es</h2>
+      <div class="say"><span class="w">Mit Website</span>„In Standard ist eine Stunde Coaching dabei. Da zeigen wir Ihnen am eigenen Handy, wie Sie Öffnungszeiten ändern und auf Bewertungen antworten. Fünf Minuten pro Woche, dann ist alles aktuell.“</div>
+      <div class="say"><span class="w">Ohne Website</span>„Ihr Google-Profil hat [4,6] Sterne, aber [30] Bewertungen sind unbeantwortet und die Öffnungszeiten stimmen nicht. In einer Stunde bringen wir das gemeinsam in Ordnung, und Sie wissen danach, wie es geht. 75 Euro.“</div>
+      <div class="say"><span class="w">Das Paket</span>„Wenn Sie wirklich mehr Gäste über Google und Instagram wollen: drei Termine in drei Monaten. Nach jedem Termin sehen Sie in Ihrem Google-Profil, ob mehr Leute anrufen und die Route suchen.“</div>
+      <h2>Kombi statt Rabatt</h2>
+      <p>Website <b>plus</b> Coaching-Paket: kein Rabatt, aber ein Extra gratis (z. B. QR-Aufsteller). So bleiben die Preise glaubwürdig.</p>
+      <div class="box"><span class="t">Coaching ist ein guter Einstieg</span>75&nbsp;€ sagt man leichter als 690&nbsp;€. Wer mit dem Coaching zufrieden ist, kauft später oft die Website oder empfiehlt euch weiter.</div>
+    </div>
+  </div>
+  <div class="box red"><span class="t">Regeln im Coaching</span>Der Inhaber tippt selbst, an seinem eigenen Handy. Passwörter nie aufschreiben, fotografieren oder sich merken. Höchstens 3 Themen pro Termin. Keine Versprechen zu Google-Platzierung oder Umsatz. Nach jedem Termin den Coaching-Plan C5 ausfüllen und den Spickzettel B4 dalassen.</div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A6 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A6</b>Einwände &amp; Antworten</span><span class="who">Für euch · intern</span></div>
+  <h1>Einwände &amp; <span class="r">Antworten</span></h1>
+  <p class="lead">Einwände sind normal. Erst zustimmen („Verstehe“, „Stimmt“), dann antworten. Nie diskutieren.</p>
+  <table>
+    <thead><tr><th style="width:36%">Inhaber sagt …</th><th>Ihr antwortet …</th></tr></thead>
+    <tbody>
+      <tr><td>„Brauch ich nicht, ich hab genug Kunden.“</td><td>„Das sieht man, der Laden läuft. Die Seite ist für Leute, die Sie noch nicht kennen: Touristen, Studenten, Büros nebenan. Und sie spart Anrufe wegen der Öffnungszeiten.“</td></tr>
+      <tr><td>„Ich hab Instagram / Facebook.“</td><td>„Super, das binden wir ein. Aber bei Google erscheint Instagram selten mit Speisekarte, und nicht jeder hat Instagram. Auf der Website steht alles auf einen Blick.“</td></tr>
+      <tr><td>„Ich bin auf Lieferando / Mjam / Wolt.“</td><td>„Dort zahlen Sie bei jeder Bestellung Provision. Wer Sie direkt findet, ruft an oder holt ab, ohne Gebühr.“</td></tr>
+      <tr><td>„Zu teuer.“</td><td>„Verstehe. Auf ein Jahr sind das unter 2 Euro am Tag. Wir können auch mit Start anfangen, 390 Euro.“</td></tr>
+      <tr><td>„Mein Neffe / Sohn macht das.“</td><td>„Perfekt, zeigen Sie ihm gern unseren Entwurf. Und beim Coaching nehmen wir ihn mit, dann weiß er, was bei Google zählt.“</td></tr>
+      <tr><td>„Ich hatte schon eine Website, die war nichts.“</td><td>„Was hat gestört?“ Zuhören. Dann zeigen, was ihr anders macht: am Handy, schnell, immer aktuell.</td></tr>
+      <tr><td>„Ich muss nachdenken.“</td><td>„Klar. Ich schicke Ihnen den Entwurf per WhatsApp und melde mich am [Tag] kurz.“ Nummer notieren.</td></tr>
+      <tr><td>„Ich habe keine Zeit für so etwas.“</td><td>„Genau deshalb machen wir alles. Sie brauchen nur 15 Minuten für Fotos und die Karte.“</td></tr>
+      <tr><td>„Wer seid ihr überhaupt?“</td><td>Visitenkarte geben, Demos zeigen. „Zwei Studenten aus der Gegend. Sie zahlen erst, wenn Ihnen der Entwurf gefällt, Sie riskieren also nichts.“</td></tr>
+      <tr><td>„Coaching? Das kann ich auch googeln.“</td><td>„Stimmt. Bei uns machen Sie es aber gleich am eigenen Handy, und nach einer Stunde ist es erledigt.“</td></tr>
+      <tr><td>„Für Termine habe ich keine Zeit.“</td><td>„Eine Stunde, wann es bei Ihnen ruhig ist, direkt im Lokal. Danach brauchen Sie fünf Minuten pro Woche.“</td></tr>
+      <tr><td>„Was ist, wenn mir der Entwurf nicht gefällt?“</td><td>„Dann zahlen Sie nichts. Zwei Korrekturrunden sind dabei, meistens passt es danach.“</td></tr>
+      <tr><td>„Was passiert, wenn ihr mit dem Studium fertig seid?“</td><td>„Die Seite gehört Ihnen. Wenn wir aufhören, übergeben wir alles, und jemand anderer kann weitermachen.“</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="t">Wenn es ein klares Nein ist</span>Bedanken, Visitenkarte und B1 dalassen, im Protokoll „S“ (später) eintragen und in 2–3 Monaten noch einmal vorbeischauen. Neue Saison, neue Karte, Feiertage: gute Anlässe.</div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A7 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A7</b>Preise intern</span><span class="who">Für euch · intern</span></div>
+  <h1>Preise <span class="r">intern</span></h1>
+  <p class="lead">Was ihr wissen müsst, aber nicht vorlesen sollt: Spielraum, Zahlung, Aufwand und wie ihr das Geld aufteilt.</p>
+  <div class="two">
+    <div>
+      <h2>Spielraum</h2>
+      <ul>
+        <li><b>Preise sind fix.</b> Nicht verhandeln, sonst glaubt der nächste Kunde euren Preisen nicht.</li>
+        <li>Wenn jemand zögert: <b>ein Extra dazugeben</b> (QR-Aufsteller, 5 Fotos mehr), nicht den Preis senken.</li>
+        <li>Oder ein kleineres Paket (Start statt Standard).</li>
+        <li>Erste 3 Kunden: Ihr dürft um eine ehrliche Google-Bewertung und um Fotos für eure Referenzen bitten.</li>
+      </ul>
+      <h2>Zahlung</h2>
+      <table class="mini">
+        <tbody>
+          <tr><td><b>Website</b></td><td>50&nbsp;% nach Freigabe des Entwurfs, 50&nbsp;% bei Livegang</td></tr>
+          <tr><td><b>Betreuung</b></td><td>monatlich oder pro Quartal im Voraus; 6 Monate Mindestlaufzeit, dann monatlich kündbar</td></tr>
+          <tr><td><b>Coaching</b></td><td>Einzeltermin nach dem Termin, Paket beim ersten Termin</td></tr>
+          <tr><td><b>Änderungen ohne Betreuung</b></td><td>60&nbsp;€ pro Stunde, in 15-Minuten-Schritten</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Immer mit Rechnung, auch bei Barzahlung. Überweisung ist besser als bar.</p>
+      <h2>Nicht im Preis (nur auf Anfrage)</h2>
+      <p>Online-Shop oder Bestellsystem, Tischreservierung mit Kalender, Logo-Design, Profi-Fotograf, Google-Werbung, mehr als 2 Sprachen, viele lange Texte.</p>
+      <div class="box green"><span class="t">Rechenbeispiel: ein guter Monat</span>
+        <table class="mini" style="margin:0;background:none">
+          <tbody>
+            <tr><td>2 × Standard</td><td class="nw" style="text-align:right">1.380&nbsp;€</td></tr>
+            <tr><td>1 × Coaching-Paket</td><td class="nw" style="text-align:right">199&nbsp;€</td></tr>
+            <tr><td><b>Einmalig</b></td><td class="nw" style="text-align:right"><b>1.579&nbsp;€</b></td></tr>
+            <tr><td>+ 2 × Rundum-Betreuung, jeden Monat</td><td class="nw" style="text-align:right">58&nbsp;€</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin:1.5mm 0 0">Die Betreuung ist das, was sich über die Zeit summiert: 10 Kunden = 290&nbsp;€ pro Monat.</p></div>
+    </div>
+    <div>
+      <h2>Aufwand (Richtwerte)</h2>
+      <table class="mini">
+        <thead><tr><th>Leistung</th><th class="nw">Stunden</th><th class="nw">pro Stunde</th></tr></thead>
+        <tbody>
+          <tr><td>Start (390&nbsp;€)</td><td class="nw">6–10</td><td class="nw">39–65&nbsp;€</td></tr>
+          <tr><td>Standard (690&nbsp;€)</td><td class="nw">10–15</td><td class="nw">46–69&nbsp;€</td></tr>
+          <tr><td>Premium (990&nbsp;€)</td><td class="nw">15–25</td><td class="nw">40–66&nbsp;€</td></tr>
+          <tr><td>Coaching-Termin (75&nbsp;€)</td><td class="nw">1,5 inkl. Vorbereitung</td><td class="nw">50&nbsp;€</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Wenn ein Auftrag deutlich mehr Zeit braucht: vorher sagen und ein Extra anbieten, nicht heimlich gratis arbeiten.</p>
+      <h2>Eure Kosten</h2>
+      <ul>
+        <li>Domain (.at): ca. 15–25&nbsp;€ pro Jahr, über die Betreuung abgedeckt</li>
+        <li>Hosting für einfache Seiten: günstig, oft wenige Euro im Monat</li>
+        <li>QR-Aufsteller drucken: wenige Euro pro Stück</li>
+        <li>Fahrtkosten, Druck dieser Mappe, Visitenkarten</li>
+      </ul>
+      <h2>Geld aufteilen</h2>
+      <p>Vor dem ersten Auftrag schriftlich festhalten, z. B.:</p>
+      <ul>
+        <li>Wer stellt die Rechnung? (A11)</li>
+        <li>Teilung 50/50 oder nach Arbeit (z. B. 20&nbsp;% für den, der den Kunden bringt, Rest nach Stunden)</li>
+        <li>Wer betreut welchen Kunden langfristig?</li>
+      </ul>
+      <div class="box red"><span class="t">Coaching „selbst pflegen“ braucht eine pflegbare Seite</span>Wenn Kunden Speisekarte und Zeiten auf der Website selbst ändern sollen, muss die Seite das können, z. B. über eine verknüpfte Tabelle oder einen Baukasten. Sonst im Coaching den Weg „Änderung per WhatsApp an uns“ zeigen.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A8 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A8</b>Vom Ja bis online</span><span class="who">Für euch · intern</span></div>
+  <h1>Vom Ja <span class="r">bis online</span></h1>
+  <p class="lead">So läuft ein Auftrag ab. Haltet euch an die Tage, dann ist die Seite in einer Woche online.</p>
+  <table class="timeline mini">
+    <thead><tr><th>Wann</th><th>Was</th><th>Wer</th></tr></thead>
+    <tbody>
+      <tr><td>Tag 0</td><td>Im Lokal: Auftrag C3 doppelt ausfüllen und unterschreiben. Fragebogen C4 ausfüllen oder dalassen. Fototermin ausmachen.</td><td class="nw">Sprecher</td></tr>
+      <tr><td>Tag 1–2</td><td>Fotos vor Ort (Tageslicht, ruhige Zeit): Essen, Lokal innen und außen, Team (nur mit Erlaubnis). Speisekarte abfotografieren, Logo und Impressumsdaten mitnehmen.</td><td class="nw">beide</td></tr>
+      <tr><td>Tag 3–5</td><td>Entwurf bauen. Link per WhatsApp schicken mit Bitte um Rückmeldung.</td><td class="nw">Umsetzer</td></tr>
+      <tr><td>Tag 5–6</td><td>Korrekturrunde 1 und 2. Danach schriftliche Freigabe (WhatsApp reicht). Rechnung Anzahlung 50&nbsp;%.</td><td class="nw">Umsetzer</td></tr>
+      <tr><td>Tag 7</td><td>Domain verbinden, Seite online, Google-Profil verknüpfen, QR-Code erstellen. Restrechnung 50&nbsp;%.</td><td class="nw">Umsetzer</td></tr>
+      <tr><td>Woche 2–4</td><td>Coaching Termin 1 (bei Standard/Premium inklusive). Betreuung startet. Coaching-Paket anbieten.</td><td class="nw">Coach</td></tr>
+      <tr><td>Nach 1 Monat</td><td>Kurz anrufen oder vorbeischauen: „Passt alles? Was sagen die Gäste?“ Um eine Empfehlung bitten.</td><td class="nw">Sprecher</td></tr>
+    </tbody>
+  </table>
+  <h2>Nachfassen, wenn noch kein Ja</h2>
+  <table class="mini">
+    <tbody>
+      <tr><td class="nw"><b>Am selben Abend</b></td><td>WhatsApp mit Dank und Demo-Link (Vorlage 1).</td></tr>
+      <tr><td class="nw"><b>Nach 3–4 Tagen</b></td><td>Freundliche Erinnerung (Vorlage 2) oder kurz vorbeischauen.</td></tr>
+      <tr><td class="nw"><b>Nach 2 Wochen</b></td><td>Letzter Versuch, danach Status „S“ (später) und in 2–3 Monaten wieder.</td></tr>
+    </tbody>
+  </table>
+  <h2>WhatsApp-Vorlagen</h2>
+  <div class="two">
+    <div>
+      <div class="say"><span class="w">1 · Nach dem Besuch</span>„Hallo [Name], danke für Ihre Zeit heute! Hier ist der Entwurf für [Lokal]: [Link]. Wenn er Ihnen gefällt, kommen wir gern für Fotos vorbei. Liebe Grüße, Fabian &amp; Lukas“</div>
+      <div class="say"><span class="w">2 · Erinnerung</span>„Hallo [Name], konnten Sie sich den Entwurf schon anschauen? Wir hätten am [Tag] Zeit für die Fotos. Passt das? Liebe Grüße, Fabian &amp; Lukas“</div>
+    </div>
+    <div>
+      <div class="say"><span class="w">3 · Entwurf fertig</span>„Hallo [Name], Ihre Seite ist fertig zum Anschauen: [Link]. Schreiben Sie uns einfach, was wir ändern sollen. Wenn alles passt, geht sie diese Woche online.“</div>
+      <div class="say"><span class="w">4 · Nach dem Livegang</span>„Hallo [Name], die Seite läuft seit einem Monat. Passt alles? Wenn Sie zufrieden sind: Kennen Sie noch ein Lokal, dem wir helfen können?“</div>
+    </div>
+  </div>
+  <div class="box" style="margin-bottom:0"><span class="t">Checkliste vor dem Livegang</span>
+    <div class="three" style="gap:1mm 5mm;font-size:8.8pt">
+      <div><span class="cb"></span>Am Handy und am PC getestet</div><div><span class="cb"></span>Anruf- und Routen-Button gehen</div><div><span class="cb"></span>Zeiten und Preise stimmen</div>
+      <div><span class="cb"></span>Impressum und Datenschutz drin</div><div><span class="cb"></span>Link im Google-Profil eingetragen</div><div><span class="cb"></span>QR-Code getestet</div>
+      <div><span class="cb"></span>Freigabe vom Kunden schriftlich</div><div><span class="cb"></span>Rechnungen geschickt</div><div><span class="cb"></span>Coaching-Termin ausgemacht</div>
+    </div></div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A9 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A9</b>Coaching-Plan · Termin 1</span><span class="who">Für euch · intern</span></div>
+  <h1>Coaching-Plan: <span class="r">Online sichtbar</span></h1>
+  <p class="lead">Ziel: Nach drei Terminen pflegt der Inhaber Google-Profil, Fotos, Bewertungen und Instagram selbst, in etwa 15 Minuten pro Woche. Jeder Termin dauert 60 Minuten, findet im Lokal statt und läuft am Handy des Inhabers. Der Einzeltermin ist Termin 1.</p>
+  <div class="box"><span class="t">Vorbereitung vor jedem Termin (15 Min.)</span>Google-Profil des Lokals anschauen und in C5 notieren: Sterne, Anzahl Bewertungen, wie viele unbeantwortet, stimmen Zeiten und Telefonnummer, wie viele eigene Fotos. Screenshot als „Vorher“ machen. Spickzettel B4 und C5 ausdrucken.</div>
+  <h2>Termin 1 · Google-Unternehmensprofil</h2>
+  <table>
+    <thead><tr><th class="nw">Minute</th><th>Inhalt</th><th style="width:30%">Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td class="nw">0–5</td><td>Ziele und Fragen klären. Prüfen: Ist der Inhaber in Google als Inhaber des Profils bestätigt? Wenn nicht: Bestätigung starten (kann einige Tage dauern, Rest beim nächsten Mal).</td><td>Zugang ist geklärt</td></tr>
+      <tr><td class="nw">5–20</td><td>Grunddaten: Öffnungszeiten, Sonderöffnungszeiten (Feiertage, Urlaub), Telefonnummer, Website-Link, Link zur Speisekarte, Kategorie, Merkmale (Abholung, Lieferung, Sitzplätze im Freien, Zahlungsarten).</td><td>Alles stimmt und ist vollständig</td></tr>
+      <tr><td class="nw">20–35</td><td>Fotos: 5–10 gute Fotos hochladen (Essen, Lokal außen und innen, Theke). Erklären, warum Fotos wichtig sind: Leute entscheiden mit den Augen.</td><td>Profil sieht einladend aus</td></tr>
+      <tr><td class="nw">35–50</td><td>Bewertungen: Gemeinsam auf 3–5 Bewertungen antworten, auch auf eine kritische. Vorlagen aus B4 zeigen. Regel: Jede Bewertung innerhalb einer Woche beantworten.</td><td>Inhaber kann selbst antworten</td></tr>
+      <tr><td class="nw">50–60</td><td>Ersten Beitrag posten (z. B. Angebot der Woche). Spickzettel B4 übergeben. Hausaufgabe festlegen und in C5 eintragen. Nächsten Termin ausmachen.</td><td>Nächster Schritt steht fest</td></tr>
+    </tbody>
+  </table>
+  <h2>Hausaufgabe bis Termin 2</h2>
+  <ul class="chk">
+    <li>Jede neue Bewertung innerhalb einer Woche beantworten.</li>
+    <li>Jede Woche 1–2 neue Fotos ins Google-Profil.</li>
+    <li>Sonderöffnungszeiten für die nächsten Feiertage eintragen.</li>
+  </ul>
+  <div class="box green"><span class="t">Beim Einzeltermin</span>Am Ende das Paket anbieten: „Wenn Sie wollen, machen wir in vier Wochen weiter: Fotos und Inhalte, danach Instagram. Das Paket kostet 199 Euro, dieser Termin wird angerechnet.“ <span class="small">(Angerechnet heißt: noch 124&nbsp;€ für Termin 2 und 3.)</span></div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A10 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A10</b>Coaching-Plan · Termin 2 &amp; 3</span><span class="who">Für euch · intern</span></div>
+  <h1>Termin 2 <span class="r">&amp; 3</span></h1>
+  <p class="lead">Abstand jeweils 3–6 Wochen, damit der Inhaber dazwischen übt und ihr Ergebnisse zeigen könnt.</p>
+  <h2>Termin 2 · Fotos und Inhalte aktuell halten</h2>
+  <table>
+    <thead><tr><th class="nw">Minute</th><th>Inhalt</th><th style="width:28%">Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td class="nw">0–10</td><td>Rückblick: Hausaufgabe erledigt? Im Google-Profil unter „Leistung“ die Zahlen zeigen: Aufrufe, Anrufe, Routenanfragen. Vorher/Nachher in C5 eintragen.</td><td>Fortschritt ist sichtbar</td></tr>
+      <tr><td class="nw">10–30</td><td>Handyfotos, die Hunger machen: Tageslicht vom Fenster, kein Blitz, nah ran, sauberer Teller und Hintergrund, von schräg oben oder auf Tellerhöhe. Gemeinsam 10 Fotos machen und die 3 besten hochladen.</td><td>Inhaber macht gute Fotos selbst</td></tr>
+      <tr><td class="nw">30–45</td><td>Website aktuell halten: Speisekarte und Preise gemeinsam prüfen. Zeigen, was der Inhaber selbst ändern kann (wenn die Seite das erlaubt), oder wie er Änderungen per WhatsApp schickt (Vorlage in B4).</td><td>Website ist aktuell</td></tr>
+      <tr><td class="nw">45–60</td><td>Aktionsplan für die nächsten 3 Monate: Feiertage, Saison, Mittagsmenü, Ferien. Wann was posten? Hausaufgabe und nächsten Termin eintragen.</td><td>Plan hängt im Lokal</td></tr>
+    </tbody>
+  </table>
+  <h2>Termin 3 · Instagram / Facebook und Stammgäste</h2>
+  <table>
+    <thead><tr><th class="nw">Minute</th><th>Inhalt</th><th style="width:28%">Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td class="nw">0–10</td><td>Rückblick und Zahlen (Google-Profil, Website-Anrufe). Was hat gut funktioniert?</td><td>Erfolge sind klar</td></tr>
+      <tr><td class="nw">10–25</td><td>Profil verbessern: Profilbild (Logo), Kurzbeschreibung (was, wo, wann offen), Link zur Website, Story-Highlights „Speisekarte“ und „Anfahrt“.</td><td>Profil ist vollständig</td></tr>
+      <tr><td class="nw">25–45</td><td>Was posten? 5 Ideen: Zubereitung (Spieß, Ofen), Angebot der Woche, Team und Blick hinter die Theke, Gäste-Fotos (nur mit Erlaubnis), Aktionen und Feiertage. Gemeinsam 1 Beitrag und 1 Story erstellen.</td><td>Inhaber hat selbst gepostet</td></tr>
+      <tr><td class="nw">45–55</td><td>Mini-Plan: 2 Beiträge pro Woche an festen Tagen (z. B. Dienstag und Freitag), je 10 Minuten.</td><td>Routine steht</td></tr>
+      <tr><td class="nw">55–60</td><td>Abschluss: Vorher/Nachher in C5 vergleichen. Betreuung oder weitere Termine anbieten. Um eine Empfehlung bitten.</td><td>Zufriedener Kunde</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <div class="box"><span class="t">Wer coacht?</span>Wer geduldiger erklärt. Der andere kann mitkommen, schreibt C5 und macht Fotos. Bei Termin 3 hilft es, wenn einer von euch Instagram selbst gut kennt.</div>
+    <div class="box red"><span class="t">Wenn etwas nicht klappt</span>Kein Zugang zum Google-Profil, das Handy ist zu alt, keine Zeit: Termin abbrechen ist okay. Neuen Termin ausmachen, nichts verrechnen, was nicht stattgefunden hat.</div>
+  </div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= A11 ================= -->
+<section class="sheet" data-part="A">
+  <div class="head"><span class="tab"><b>A11</b>Rechtliches &amp; Organisation</span><span class="who">Für euch · intern</span></div>
+  <h1>Rechtliches &amp; <span class="r">Organisation</span></h1>
+  <p class="lead">Kein Rechtsrat, sondern das, was ihr vor dem ersten Auftrag klären solltet. Die Gründungsberatung der WKO ist kostenlos. Geht dort zu zweit hin und nehmt diese Seite mit.</p>
+  <table>
+    <thead><tr><th style="width:24%">Thema</th><th>Was zu tun ist</th></tr></thead>
+    <tbody>
+      <tr><td><b>Gewerbe</b></td><td>Bevor ihr Geld nehmt, ein Gewerbe anmelden. Websites erstellen fällt meist unter „Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik“ (freies Gewerbe). Anmeldung online über das Unternehmensserviceportal (USP) oder bei der WKO.</td></tr>
+      <tr><td><b>Coaching</b></td><td>Nennt es „Website- und Google-Coaching“ oder „Einschulung“. Nicht „Unternehmensberatung“: Das ist ein reglementiertes Gewerbe. Fragt bei der WKO, ob eure Gewerbeberechtigung Schulungen dieser Art abdeckt.</td></tr>
+      <tr><td><b>Zu zweit</b></td><td>Entweder verrechnet einer von euch und der andere stellt ihm Rechnungen, oder ihr gründet eine Gesellschaft (z. B. GesbR). Klärt Haftung, Aufteilung und Steuern. Haltet eure Abmachung schriftlich fest (A7).</td></tr>
+      <tr><td><b>Steuer</b></td><td>Kleinunternehmerregelung bis 55.000&nbsp;€ Umsatz pro Jahr: keine Umsatzsteuer, mit Hinweis auf der Rechnung. Das Einkommen trotzdem in der Steuererklärung angeben.</td></tr>
+      <tr><td><b>Als Studenten</b></td><td>Zuverdienstgrenzen für Familienbeihilfe und Studienbeihilfe prüfen. Ab einer bestimmten Gewinnhöhe wird die Sozialversicherung (SVS) fällig.</td></tr>
+      <tr><td><b>Rechnungen</b></td><td>Fortlaufende Nummer, eure Namen und Adressen, Kunde, Datum, Leistung, Betrag, Hinweis auf die Kleinunternehmerregelung. Rechnungsvorlagen gibt es bei der WKO.</td></tr>
+      <tr><td><b>Auftrag</b></td><td>Immer schriftlich (C3). Die Vorlage ist einfach gehalten. Für große Aufträge lasst sie prüfen.</td></tr>
+      <tr><td><b>Websites der Kunden</b></td><td>Jede Seite braucht ein Impressum (E-Commerce-Gesetz, Mediengesetz) und eine Datenschutzerklärung. Die Daten liefert der Kunde (C4). Keine eingebundenen Google-Fonts, Karten oder Tracker ohne Einwilligung.</td></tr>
+      <tr><td><b>Fotos &amp; Logos</b></td><td>Nur eigene Fotos oder Fotos des Kunden. Keine Bilder aus Google Maps oder dem Internet. Personen nur mit Erlaubnis fotografieren.</td></tr>
+      <tr><td><b>Demo-Seiten</b></td><td>Demos mit dem Namen eines Lokals nur privat zeigen, nicht öffentlich ins Netz stellen. Immer „Entwurf“ draufschreiben.</td></tr>
+      <tr><td><b>Datenschutz im Coaching</b></td><td>Keine Passwörter notieren oder speichern. Keine Daten von Gästen weitergeben. Inhaber tippt selbst.</td></tr>
+      <tr><td><b>Eure eigene Seite</b></td><td>Auch eure Website braucht Impressum und Datenschutzerklärung. Preise dort und in dieser Mappe gleich halten.</td></tr>
+    </tbody>
+  </table>
+  <div class="box green"><span class="t">Checkliste vor dem ersten Auftrag</span>
+    <div class="three" style="gap:2mm 6mm">
+      <div><span class="cb"></span>Gewerbe angemeldet</div><div><span class="cb"></span>Wer verrechnet, ist geklärt</div><div><span class="cb"></span>Aufteilung schriftlich</div>
+      <div><span class="cb"></span>Rechnungsvorlage fertig</div><div><span class="cb"></span>Eigenes Geschäftskonto</div><div><span class="cb"></span>Preise beschlossen</div>
+      <div><span class="cb"></span>Visitenkarten gedruckt</div><div><span class="cb"></span>Eigene Website mit Impressum</div><div><span class="cb"></span>Familien-/Studienbeihilfe geprüft</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth · Verkaufsmappe</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= B1 ================= -->
+<section class="sheet" data-part="B">
+  <div class="head"><span class="tab"><b>B1</b>Websites</span><span class="who">Fabian Spenger &amp; Lukas Glawar-Barth</span></div>
+  <h1>Ihre Website.<br><span class="r">In 7 Tagen online.</span></h1>
+  <p class="lead">Für Lokale, Cafés und kleine Restaurants: am Handy schön, mit Speisekarte, Öffnungszeiten und Anruf-Button. Und bei Google gut zu finden.</p>
+  <div class="three b1" style="margin:3mm 0 5mm">
+    <div class="pk">
+      <div class="name">Start</div>
+      <div class="price">390&nbsp;€<small>einmalig</small></div>
+      <div class="for">Das Wichtigste, schnell online.</div>
+      <ul class="ok">
+        <li>Eine Seite, am Handy optimiert</li>
+        <li>Speisekarte mit Preisen</li>
+        <li>Öffnungszeiten, „Jetzt geöffnet“</li>
+        <li>Anruf- und Routen-Button</li>
+        <li>Impressum &amp; Datenschutz</li>
+        <li>2 Korrekturrunden</li>
+      </ul>
+    </div>
+    <div class="pk hl">
+      <div class="name">Standard <span class="badge">Empfehlung</span></div>
+      <div class="price">690&nbsp;€<small>einmalig</small></div>
+      <div class="for">Für die meisten Lokale: alles, was Gäste suchen.</div>
+      <ul class="ok">
+        <li><b>Alles aus Start</b></li>
+        <li>Fotos vor Ort von Essen und Lokal</li>
+        <li>Google-Unternehmensprofil gepflegt und mit der Seite verknüpft</li>
+        <li>QR-Speisekarte für Tische und Fenster</li>
+        <li>1 Stunde Coaching inklusive</li>
+      </ul>
+    </div>
+    <div class="pk">
+      <div class="name">Premium</div>
+      <div class="price">990&nbsp;€<small>einmalig</small></div>
+      <div class="for">Für Restaurants mit mehr Angebot und vielen Touristen.</div>
+      <ul class="ok">
+        <li><b>Alles aus Standard</b></li>
+        <li>Mehrere Unterseiten (z. B. Mittagsmenü, Catering)</li>
+        <li>Zweisprachig (z. B. Deutsch/Englisch)</li>
+        <li>Instagram-Einbindung</li>
+        <li>Bewertungs-QR-Aufsteller</li>
+        <li>Moderne Animationen</li>
+      </ul>
+    </div>
+  </div>
+  <div class="big-promise"><div>Sie zahlen erst, wenn<br><span>Ihnen der Entwurf gefällt.</span></div><p>Sie sehen Ihre fertige Seite, bevor Sie etwas zahlen. 50&nbsp;% nach Ihrem Okay zum Entwurf, 50&nbsp;% wenn die Seite online ist. Gefällt sie Ihnen nicht, kostet es nichts.</p></div>
+  <h2>Bei jedem Paket dabei</h2>
+  <div class="three">
+    <ul class="ok" style="margin:0"><li>Gebaut für das Handy</li><li>Schnell geladen</li></ul>
+    <ul class="ok" style="margin:0"><li>Gut lesbare Speisekarte</li><li>Ein Tipp zum Anrufen oder zur Route</li></ul>
+    <ul class="ok" style="margin:0"><li>Impressum &amp; Datenschutz</li><li>Die Seite gehört Ihnen</li></ul>
+  </div>
+  <div class="box" style="margin-top:4mm"><span class="t">Damit Ihre Seite online bleibt</span>Domain und Hosting ab 12&nbsp;€ im Monat. Oder Rundum-Betreuung um 29&nbsp;€ im Monat: Sie schicken uns Änderungen per WhatsApp, wir setzen sie in 48 Stunden um. Mehr dazu auf dem Blatt „Betreuung &amp; Coaching“.</div>
+  <div class="foot"><span class="kontakt" data-kontakt></span><span>Alle Preise sind Endpreise in Euro.</span></div>
+</section>
+
+<!-- ================= B2 ================= -->
+<section class="sheet" data-part="B">
+  <div class="head"><span class="tab"><b>B2</b>Betreuung &amp; Coaching</span><span class="who">Fabian Spenger &amp; Lukas Glawar-Barth</span></div>
+  <h1>Nach dem Start:<br><span class="r">Wir oder Sie.</span></h1>
+  <p class="lead">Preise ändern sich, Feiertage kommen, neue Gerichte auch. Sie entscheiden: Wir kümmern uns darum, oder wir zeigen Ihnen, wie Sie es in wenigen Minuten selbst machen.</p>
+  <div class="two">
+    <div>
+      <h2 style="margin-top:0">Wir kümmern uns: Betreuung</h2>
+      <div class="pk hl" style="margin-bottom:4mm">
+        <div class="name">Rundum <span class="badge">Beliebt</span></div>
+        <div class="price">29&nbsp;€<small>pro Monat</small></div>
+        <ul class="ok" style="margin-top:3mm">
+          <li>Domain und Hosting inklusive</li>
+          <li>Technische Updates und Sicherheit</li>
+          <li>Änderungen an Speisekarte, Preisen und Öffnungszeiten: einfach per WhatsApp schicken, wir setzen sie <b>innerhalb von 48 Stunden</b> um</li>
+          <li>Sonderöffnungszeiten an Feiertagen</li>
+        </ul>
+      </div>
+      <div class="pk">
+        <div class="name">Nur Hosting</div>
+        <div class="price">12&nbsp;€<small>pro Monat</small></div>
+        <ul class="ok" style="margin-top:3mm">
+          <li>Domain und Hosting inklusive</li>
+          <li>Technische Updates</li>
+          <li>Änderungen nach Aufwand: 60&nbsp;€ pro Stunde, abgerechnet in 15-Minuten-Schritten</li>
+        </ul>
+      </div>
+      <p class="small" style="margin-top:2mm">Mindestlaufzeit 6 Monate, danach monatlich kündbar.</p>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Sie machen es selbst: Coaching</h2>
+      <div class="pk" style="margin-bottom:4mm">
+        <div class="name">Einzeltermin</div>
+        <div class="price">75&nbsp;€<small>60 Minuten</small></div>
+        <ul class="ok" style="margin-top:3mm">
+          <li>Bei Ihnen im Lokal, an Ihrem Handy</li>
+          <li>Google-Profil fit machen: Öffnungszeiten, Fotos, Speisekarte</li>
+          <li>Auf Bewertungen richtig antworten</li>
+          <li>Mit Spickzettel zum Aufhängen</li>
+        </ul>
+      </div>
+      <div class="pk hl">
+        <div class="name">Paket „Online sichtbar“</div>
+        <div class="price">199&nbsp;€<small>3 Termine</small></div>
+        <ul class="ok" style="margin-top:3mm">
+          <li><b>Termin 1:</b> Google-Profil und Bewertungen</li>
+          <li><b>Termin 2:</b> Fotos, die Hunger machen, und eine aktuelle Speisekarte</li>
+          <li><b>Termin 3:</b> Instagram und Facebook für Ihr Lokal</li>
+          <li>Je 60 Minuten, verteilt auf ca. 3 Monate</li>
+          <li>Fragen zwischendurch per WhatsApp</li>
+        </ul>
+      </div>
+      <p class="small" style="margin-top:2mm">Auch ohne Website von uns buchbar. In Standard und Premium ist eine Coaching-Stunde schon dabei.</p>
+    </div>
+  </div>
+  <div class="box red" style="margin-top:auto;margin-bottom:3mm"><span class="t">Nach dem Coaching brauchen Sie etwa 15 Minuten pro Woche</span>Bewertungen beantworten, ein neues Foto, ein Beitrag. Mehr nicht. Sie sehen in Ihrem Google-Profil, wie viele Leute anrufen und die Route zu Ihnen suchen.</div>
+  <div class="foot"><span class="kontakt" data-kontakt></span><span>Alle Preise sind Endpreise in Euro.</span></div>
+</section>
+
+<!-- ================= B3 ================= -->
+<section class="sheet" data-part="B">
+  <div class="head"><span class="tab"><b>B3</b>Extras &amp; Ablauf</span><span class="who">Fabian Spenger &amp; Lukas Glawar-Barth</span></div>
+  <h1>So läuft’s ab.<br><span class="r">Ganz einfach.</span></h1>
+  <p class="lead">Von Ihnen brauchen wir nur 15 Minuten und ein paar Infos. Den Rest machen wir.</p>
+  <div class="steps">
+    <div><span class="num">1</span><b>Kennenlernen</b>Wir besprechen, was Sie brauchen, und füllen kurz den Auftrag aus.</div>
+    <div><span class="num">2</span><b>Fotos &amp; Infos</b>Wir kommen vorbei, machen Fotos und nehmen Ihre Speisekarte mit. Dauer: ca. 15 Minuten.</div>
+    <div><span class="num">3</span><b>Entwurf</b>Nach 3–5 Tagen schicken wir Ihnen den Link per WhatsApp.</div>
+    <div><span class="num">4</span><b>Ihr Okay</b>Zwei Korrekturrunden sind dabei. Wenn alles passt: Anzahlung 50&nbsp;%.</div>
+    <div><span class="num">5</span><b>Online</b>Ihre Seite geht online und wird mit Google verknüpft. Rest 50&nbsp;%.</div>
+  </div>
+  <div class="big-promise"><div>Gefällt Ihnen der Entwurf nicht,<br><span>zahlen Sie nichts.</span></div><p>Kein Risiko für Sie. Sie sehen Ihre Seite fertig am Handy, bevor Sie etwas zahlen.</p></div>
+  <div class="two" style="margin-top:2mm">
+    <div>
+      <h2>Was wir von Ihnen brauchen</h2>
+      <ul class="ok">
+        <li>Ihre Speisekarte (Foto reicht)</li>
+        <li>Öffnungszeiten und Ruhetage</li>
+        <li>Logo, falls vorhanden</li>
+        <li>15 Minuten Zeit für Fotos</li>
+        <li>Ihre Firmendaten fürs Impressum</li>
+        <li>Wunsch-Adresse, z. B. ihr-lokal.at</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Extras zum Dazubuchen</h2>
+      <table class="mini">
+        <tbody>
+          <tr><td>QR-Aufsteller für Tische und Fenster</td><td class="nw">ab 30&nbsp;€</td></tr>
+          <tr><td>Neue Fotos (z. B. für die neue Saison)</td><td class="nw">ab 50&nbsp;€</td></tr>
+          <tr><td>Speisekarte als Druck-PDF</td><td class="nw">ab 40&nbsp;€</td></tr>
+          <tr><td>Aktions- oder Eröffnungsseite</td><td class="nw">ab 80&nbsp;€</td></tr>
+          <tr><td>Weitere Sprache</td><td class="nw">90&nbsp;€</td></tr>
+          <tr><td>3D-Effekt beim Scrollen, wie in unserer Demo</td><td class="nw">ab 590&nbsp;€</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="box" style="margin-top:auto;margin-bottom:3mm"><span class="t">Wer wir sind</span>Wir sind Fabian Spenger und Lukas Glawar-Barth, zwei Studenten, die Websites und Online-Auftritte für Lokale machen. Persönlich, aus der Gegend und mit festen Preisen. Rufen Sie uns an oder schreiben Sie uns auf WhatsApp.</div>
+  <div class="foot"><span class="kontakt" data-kontakt></span><span>Alle Preise sind Endpreise in Euro.</span></div>
+</section>
+
+<!-- ================= B4 ================= -->
+<section class="sheet" data-part="B">
+  <div class="head"><span class="tab"><b>B4</b>Spickzettel</span><span class="who">Zum Aufhängen hinter der Theke</span></div>
+  <h1>Online in <span class="r">15 Minuten</span><br>pro Woche.</h1>
+  <p class="lead">Ihr Spickzettel nach dem Coaching. Hängen Sie ihn neben die Kassa und haken Sie ab.</p>
+  <div class="three">
+    <div class="box"><span class="t">Jede Woche</span>
+      <ul class="chk" style="margin:0"><li>Neue Google-Bewertungen beantworten</li><li>1–2 neue Fotos ins Google-Profil</li><li>1 Beitrag: Angebot, Neuheit oder Aktion</li></ul></div>
+    <div class="box"><span class="t">Jeden Monat</span>
+      <ul class="chk" style="margin:0"><li>Öffnungszeiten und Telefonnummer bei Google prüfen</li><li>Speisekarte und Preise auf der Website prüfen</li><li>Zahlen ansehen: Aufrufe, Anrufe, Routen</li></ul></div>
+    <div class="box red"><span class="t">Vor Feiertagen &amp; Urlaub</span>
+      <ul class="chk" style="margin:0"><li>Sonderöffnungszeiten bei Google eintragen (24.12., 31.12., 1.1., Ostern …)</li><li>Hinweis auf Website und Instagram</li></ul></div>
+  </div>
+  <h2>Auf Bewertungen antworten: Vorlagen</h2>
+  <div class="two">
+    <div class="say"><span class="w">Gute Bewertung</span>„Danke, [Name]! Schön, dass es Ihnen geschmeckt hat. Bis zum nächsten Mal bei uns im [Lokal]!“</div>
+    <div class="say"><span class="w">Kritik</span>„Danke für Ihre ehrliche Rückmeldung, [Name]. Das tut uns leid. [Kurz erklären, was Sie ändern.] Kommen Sie gern wieder und sagen Sie uns direkt Bescheid. Wir machen es besser.“</div>
+  </div>
+  <p class="small" style="margin-top:-1mm">Immer freundlich und kurz. Nie streiten, keine Ausreden, keine persönlichen Daten nennen. Am besten innerhalb einer Woche antworten.</p>
+  <div class="two">
+    <div>
+      <h2>Fotos, die Hunger machen</h2>
+      <ul class="ok">
+        <li>Tageslicht vom Fenster, kein Blitz</li>
+        <li>Nah ran: Der Teller füllt das Bild</li>
+        <li>Sauberer Teller, ruhiger Hintergrund</li>
+        <li>Von schräg oben oder auf Tellerhöhe</li>
+        <li>Personen nur mit ihrer Erlaubnis</li>
+      </ul>
+      <h2>5 Ideen für Beiträge</h2>
+      <ul>
+        <li>Zubereitung (Spieß, Ofen, frisches Brot)</li>
+        <li>Angebot der Woche oder Mittagsmenü</li>
+        <li>Das Team und ein Blick hinter die Theke</li>
+        <li>Neues Gericht oder Saisonangebot</li>
+        <li>Feiertage, Urlaub, besondere Öffnungszeiten</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Änderung an der Website?</h2>
+      <div class="say"><span class="w">WhatsApp an uns</span>„Hallo, hier ist [Lokal]. Bitte ändern: [was genau, z. B. Dürüm neu 6,00&nbsp;€]. Gilt ab [Datum]. Danke!“</div>
+      <p class="small">Mit Rundum-Betreuung erledigen wir das innerhalb von 48 Stunden.</p>
+      <h2>Ihre Notizen</h2>
+      <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+  </div>
+  <div class="foot"><span class="kontakt" data-kontakt></span><span>Fragen? Einfach schreiben.</span></div>
+</section>
+
+<!-- ================= C1 ================= -->
+<section class="sheet" data-part="C">
+  <div class="head"><span class="tab"><b>C1</b>Besuchsliste</span><span class="who">Zum Ausfüllen</span></div>
+  <h1>Besuchs<span class="r">liste</span></h1>
+  <div class="three" style="margin-bottom:2mm"><div class="field"><span>Datum:</span><i></i></div><div class="field"><span>Gebiet / Bezirk:</span><i></i></div><div class="field"><span>Team:</span><i></i></div></div>
+  <table class="grid-lines">
+    <thead><tr><th style="width:5%">#</th><th style="width:22%">Lokal</th><th style="width:18%">Adresse</th><th style="width:15%">Website jetzt</th><th style="width:10%">Besucht</th><th style="width:9%">Status</th><th>Nächster Schritt + Datum</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>12</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>13</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>15</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>16</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>17</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>18</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>19</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>20</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>21</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <p class="small"><b>Website jetzt:</b> keine · schlecht · nur Social Media · gut<br><b>Status:</b> B besucht · I interessiert · T Termin · K Kunde · S später · N kein Interesse</p>
+    <p class="small"><b>Tipp:</b> Diese Liste am Abend in eine gemeinsame Tabelle am Handy übertragen (z. B. Google Tabellen), damit ihr beide immer den gleichen Stand habt.</p>
+  </div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= C2 ================= -->
+<section class="sheet" data-part="C">
+  <div class="head"><span class="tab"><b>C2</b>Besuchsprotokoll</span><span class="who">Direkt vor der Tür ausfüllen</span></div>
+  <h1 style="font-size:20pt;margin-bottom:2mm">Besuchs<span class="r">protokoll</span></h1>
+  <div class="prot">
+    <div class="two" style="gap:2mm 8mm"><div class="field"><span>Lokal:</span><i></i></div><div class="field"><span>Datum / Uhrzeit:</span><i></i></div></div>
+    <div class="two" style="gap:2mm 8mm"><div class="field"><span>Adresse:</span><i></i></div><div class="field"><span>Chef / Chefin:</span><i></i></div></div>
+    <div class="two" style="gap:2mm 8mm"><div class="field"><span>Telefon / WhatsApp:</span><i></i></div><div class="field"><span>Wir waren:</span><span><span class="cb"></span>Fabian <span class="cb"></span>Lukas</span></div></div>
+    <p style="margin:1mm 0"><b>Website jetzt:</b> <span class="cb"></span>keine <span class="cb"></span>schlecht <span class="cb"></span>nur Social Media <span class="cb"></span>gut</p>
+    <p style="margin:1mm 0"><b>Google-Profil:</b> ____ Sterne · ____ Bewertungen · ____ unbeantwortet · Zeiten richtig <span class="cb"></span>ja <span class="cb"></span>nein</p>
+    <p style="margin:1mm 0"><b>Interesse:</b> <span class="cb"></span>1 <span class="cb"></span>2 <span class="cb"></span>3 <span class="cb"></span>4 <span class="cb"></span>5 &nbsp;&nbsp; <b>Passt:</b> <span class="cb"></span>Start <span class="cb"></span>Standard <span class="cb"></span>Premium <span class="cb"></span>Betreuung <span class="cb"></span>Coaching</p>
+    <div class="field"><span>Was ihm / ihr wichtig ist:</span><i></i></div><div class="line" style="height:6mm"></div>
+    <div class="field"><span>Einwände:</span><i></i></div>
+    <div class="field"><span>Nächster Schritt + Datum:</span><i></i></div>
+    <div class="field"><span>Notizen:</span><i></i></div>
+    <p style="margin:1mm 0"><b>Dagelassen:</b> <span class="cb"></span>Visitenkarte <span class="cb"></span>B1–B3 <span class="cb"></span>Fragebogen C4 &nbsp;&nbsp; <b>Status:</b> <span class="cb"></span>B <span class="cb"></span>I <span class="cb"></span>T <span class="cb"></span>K <span class="cb"></span>S <span class="cb"></span>N</p>
+  </div>
+  <div class="cut"></div>
+  <div class="prot">
+    <div class="two" style="gap:2mm 8mm"><div class="field"><span>Lokal:</span><i></i></div><div class="field"><span>Datum / Uhrzeit:</span><i></i></div></div>
+    <div class="two" style="gap:2mm 8mm"><div class="field"><span>Adresse:</span><i></i></div><div class="field"><span>Chef / Chefin:</span><i></i></div></div>
+    <div class="two" style="gap:2mm 8mm"><div class="field"><span>Telefon / WhatsApp:</span><i></i></div><div class="field"><span>Wir waren:</span><span><span class="cb"></span>Fabian <span class="cb"></span>Lukas</span></div></div>
+    <p style="margin:1mm 0"><b>Website jetzt:</b> <span class="cb"></span>keine <span class="cb"></span>schlecht <span class="cb"></span>nur Social Media <span class="cb"></span>gut</p>
+    <p style="margin:1mm 0"><b>Google-Profil:</b> ____ Sterne · ____ Bewertungen · ____ unbeantwortet · Zeiten richtig <span class="cb"></span>ja <span class="cb"></span>nein</p>
+    <p style="margin:1mm 0"><b>Interesse:</b> <span class="cb"></span>1 <span class="cb"></span>2 <span class="cb"></span>3 <span class="cb"></span>4 <span class="cb"></span>5 &nbsp;&nbsp; <b>Passt:</b> <span class="cb"></span>Start <span class="cb"></span>Standard <span class="cb"></span>Premium <span class="cb"></span>Betreuung <span class="cb"></span>Coaching</p>
+    <div class="field"><span>Was ihm / ihr wichtig ist:</span><i></i></div><div class="line" style="height:6mm"></div>
+    <div class="field"><span>Einwände:</span><i></i></div>
+    <div class="field"><span>Nächster Schritt + Datum:</span><i></i></div>
+    <div class="field"><span>Notizen:</span><i></i></div>
+    <p style="margin:1mm 0"><b>Dagelassen:</b> <span class="cb"></span>Visitenkarte <span class="cb"></span>B1–B3 <span class="cb"></span>Fragebogen C4 &nbsp;&nbsp; <b>Status:</b> <span class="cb"></span>B <span class="cb"></span>I <span class="cb"></span>T <span class="cb"></span>K <span class="cb"></span>S <span class="cb"></span>N</p>
+  </div>
+  <div class="foot"><span>Interesse: 1 = gar nicht, 5 = will sofort · Status wie in C1</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= C3 ================= -->
+<section class="sheet" data-part="C">
+  <div class="head"><span class="tab"><b>C3</b>Auftrag</span><span class="who">Bitte zweimal ausfüllen: je ein Exemplar für beide Seiten</span></div>
+  <h1 style="font-size:22pt">Auftrag: Website, Betreuung &amp; Coaching</h1>
+  <div class="two" style="gap:6mm">
+    <div>
+      <h3>Auftraggeber (Lokal)</h3>
+      <div class="field"><span>Lokal:</span><i></i></div>
+      <div class="field"><span>Inhaber/in:</span><i></i></div>
+      <div class="field"><span>Adresse:</span><i></i></div>
+      <div class="field"><span>Telefon:</span><i></i></div>
+      <div class="field"><span>E-Mail:</span><i></i></div>
+    </div>
+    <div>
+      <h3>Auftragnehmer</h3>
+      <p style="margin-bottom:1.5mm">Fabian Spenger &amp; Lukas Glawar-Barth</p>
+      <p class="small" style="margin-bottom:1.5mm" data-kontakt-lines></p>
+      <p style="margin:0"><b>Rechnung stellt:</b> <span class="cb"></span>Fabian <span class="cb"></span>Lukas</p>
+    </div>
+  </div>
+  <h3>Leistungen (bitte ankreuzen)</h3>
+  <table class="mini">
+    <tbody>
+      <tr><td style="width:24%"><b>Website</b></td><td><span class="cb"></span>Start 390&nbsp;€ &nbsp; <span class="cb"></span>Standard 690&nbsp;€ &nbsp; <span class="cb"></span>Premium 990&nbsp;€ &nbsp; (einmalig)</td></tr>
+      <tr><td><b>Extras</b></td><td><span class="cb"></span>QR-Aufsteller ___&nbsp;€ &nbsp; <span class="cb"></span>Fotos ___&nbsp;€ &nbsp; <span class="cb"></span>Sprache 90&nbsp;€ &nbsp; <span class="cb"></span>3D ___&nbsp;€ &nbsp; <span class="cb"></span>_________ ___&nbsp;€</td></tr>
+      <tr><td><b>Betreuung</b></td><td><span class="cb"></span>Rundum 29&nbsp;€/Monat &nbsp; <span class="cb"></span>Nur Hosting 12&nbsp;€/Monat &nbsp; ab: ______________</td></tr>
+      <tr><td><b>Coaching</b></td><td><span class="cb"></span>Einzeltermin 75&nbsp;€ &nbsp; <span class="cb"></span>Paket „Online sichtbar“ 199&nbsp;€ (3 Termine)</td></tr>
+      <tr><td><b>Gratis dazu</b></td><td>__________________________________________________</td></tr>
+    </tbody>
+  </table>
+  <div class="three" style="margin:1mm 0 1mm">
+    <div class="field"><span><b>Einmalig gesamt:</b></span><i></i><span>€</span></div>
+    <div class="field"><span><b>Monatlich:</b></span><i></i><span>€</span></div>
+    <div class="field"><span>Wunsch-Domain:</span><i></i></div>
+  </div>
+  <div class="two" style="gap:2mm 8mm">
+    <div class="field"><span>Fototermin am:</span><i></i></div>
+    <div class="field"><span>Geplant online bis:</span><i></i></div>
+  </div>
+  <h3>Vereinbarungen</h3>
+  <ol style="font-size:8.3pt;margin-bottom:2mm">
+    <li><b>Entwurf:</b> ca. 5 Werktage nach Erhalt von Fotos und Infos. 2 Korrekturrunden sind inklusive, weitere Änderungen nach Aufwand (60&nbsp;€/Stunde).</li>
+    <li><b>Zahlung:</b> 50&nbsp;% nach Freigabe des Entwurfs, 50&nbsp;% wenn die Seite online ist, jeweils gegen Rechnung. Gefällt der Entwurf nicht und wird er nicht freigegeben, entstehen keine Kosten.</li>
+    <li><b>Inhalte:</b> Der Auftraggeber liefert Speisekarte, Öffnungszeiten, Logo und Impressumsdaten und bestätigt, dass er die Rechte an gelieferten Fotos und Logos hat.</li>
+    <li><b>Nutzung:</b> Nach vollständiger Bezahlung darf der Auftraggeber die Website zeitlich unbegrenzt nutzen. Die Auftragnehmer dürfen sie als Referenz zeigen, sofern nicht anders vereinbart.</li>
+    <li><b>Betreuung:</b> Mindestlaufzeit 6 Monate, danach monatlich kündbar (schriftlich oder per E-Mail). Domain und Inhalte werden bei Kündigung übergeben.</li>
+    <li><b>Coaching:</b> Termine werden gemeinsam vereinbart. Absage bis 24 Stunden vorher kostenlos.</li>
+    <li><b>Keine Garantie</b> für bestimmte Platzierungen bei Google oder bestimmte Umsätze.</li>
+  </ol>
+  <div class="field"><span>Weitere Vereinbarungen:</span><i></i></div>
+  <div class="two" style="margin-top:4mm;gap:12mm">
+    <div><div class="line" style="height:14mm"></div><p class="small">Ort, Datum, Unterschrift Auftraggeber/in</p></div>
+    <div><div class="line" style="height:14mm"></div><p class="small">Ort, Datum, Unterschrift Auftragnehmer</p></div>
+  </div>
+  <div class="box" style="margin-top:3mm;padding:2.4mm 4mm"><span class="t" style="font-size:8pt">Nur für uns: Ablauf</span>
+    <div class="three" style="gap:1mm 5mm;font-size:8.2pt"><div><span class="cb"></span>Entwurf freigegeben am ______</div><div><span class="cb"></span>Anzahlung erhalten am ______</div><div><span class="cb"></span>Online seit ______</div><div><span class="cb"></span>Rest erhalten am ______</div><div><span class="cb"></span>Coaching am ______</div><div><span class="cb"></span>Betreuung ab ______</div></div></div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth</span><span class="pg"></span></div>
+</section>
+
+<!-- ================= C4 ================= -->
+<section class="sheet" data-part="C">
+  <div class="head"><span class="tab"><b>C4</b>Fragebogen</span><span class="who">Für Ihre neue Website</span></div>
+  <h1 style="font-size:22pt">Was wir von Ihnen brauchen</h1>
+  <p class="small" style="margin-bottom:2mm">Bitte ausfüllen, was Sie wissen. Den Rest klären wir gemeinsam beim Fototermin.</p>
+  <div class="two" style="gap:7mm">
+    <div>
+      <h3>1 · Ihr Lokal</h3>
+      <div class="field"><span>Name (wie auf der Seite):</span><i></i></div>
+      <div class="field"><span>Adresse:</span><i></i></div>
+      <div class="field"><span>Telefon für Gäste:</span><i></i></div>
+      <div class="field"><span>WhatsApp für Bestellungen:</span><i></i></div>
+      <div class="field"><span>E-Mail:</span><i></i></div>
+      <h3>2 · Öffnungszeiten</h3>
+      <table class="mini grid-lines" style="margin-top:0">
+        <tbody>
+          <tr><td style="width:22%">Mo</td><td></td><td style="width:22%">Fr</td><td></td></tr>
+          <tr><td>Di</td><td></td><td>Sa</td><td></td></tr>
+          <tr><td>Mi</td><td></td><td>So</td><td></td></tr>
+          <tr><td>Do</td><td></td><td>Feiertage</td><td></td></tr>
+        </tbody>
+      </table>
+      <h3>3 · Ihr Angebot</h3>
+      <p style="margin-bottom:1.6mm"><b>Speisekarte:</b> <span class="cb"></span>Foto <span class="cb"></span>PDF <span class="cb"></span>kommt per WhatsApp</p>
+      <p style="margin-bottom:1.6mm"><span class="cb"></span>Abholung <span class="cb"></span>Lieferung <span class="cb"></span>Lieferdienst-App</p>
+      <p style="margin-bottom:1.6mm"><span class="cb"></span>Gastgarten <span class="cb"></span>Mittagsmenü <span class="cb"></span>Catering</p>
+      <p style="margin-bottom:1.6mm"><b>Zahlung:</b> <span class="cb"></span>bar <span class="cb"></span>Karte</p>
+      <div class="field"><span>Besonderheiten (z. B. halal, vegan):</span><i></i></div>
+    </div>
+    <div>
+      <h3>4 · Bilder und Aussehen</h3>
+      <p style="margin-bottom:1.6mm"><b>Logo:</b> <span class="cb"></span>vorhanden <span class="cb"></span>keines</p>
+      <p style="margin-bottom:1.6mm"><b>Fotos:</b> <span class="cb"></span>haben wir <span class="cb"></span>bitte ihr machen</p>
+      <div class="field"><span>Farben / Wünsche:</span><i></i></div>
+      <div class="field"><span>Websites, die Ihnen gefallen:</span><i></i></div>
+      <h3>5 · Online</h3>
+      <p style="margin-bottom:1.6mm"><b>Google-Profil:</b> <span class="cb"></span>vorhanden <span class="cb"></span>bestätigt <span class="cb"></span>weiß nicht</p>
+      <div class="field"><span>Instagram:</span><i></i></div>
+      <div class="field"><span>Facebook / TikTok:</span><i></i></div>
+      <div class="field"><span>Alte Website / Domain:</span><i></i></div>
+      <div class="field"><span>Wunsch-Adresse (www.):</span><i></i></div>
+      <h3>6 · Impressum (gesetzlich Pflicht)</h3>
+      <div class="field"><span>Firma / Inhaber:</span><i></i></div>
+      <div class="field"><span>Rechtsform:</span><i></i></div>
+      <div class="field"><span>Firmenbuchnr. + Gericht:</span><i></i></div>
+      <div class="field"><span>UID-Nummer:</span><i></i></div>
+      <div class="field"><span>Gewerbebehörde:</span><i></i></div>
+      <div class="field"><span>Mitglied der WKO, Fachgruppe:</span><i></i></div>
+    </div>
+  </div>
+  <div class="two" style="gap:7mm">
+    <div><h3>7 · Ansprechpartner für die Website</h3><div class="field"><span>Name:</span><i></i></div><div class="field"><span>Handy / WhatsApp:</span><i></i></div></div>
+    <div><h3>8 · Was ist Ihnen sonst noch wichtig?</h3><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="two" style="gap:7mm">
+    <div><h3>9 · Ihre 5 beliebtesten Gerichte</h3><p class="small" style="margin:0">Kommen ganz oben auf die Seite.</p><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <div><h3>10 · Ihr Lokal in 2–3 Sätzen</h3><p class="small" style="margin:0">Seit wann gibt es Sie? Was ist besonders?</p><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </div>
+  <div class="foot"><span class="kontakt" data-kontakt></span><span class="pg"></span></div>
+</section>
+
+<!-- ================= C5 ================= -->
+<section class="sheet" data-part="C">
+  <div class="head"><span class="tab"><b>C5</b>Coaching-Plan</span><span class="who">Paket „Online sichtbar“</span></div>
+  <h1 style="font-size:22pt">Coaching-Plan für <span class="blank" style="min-width:80mm;height:8mm"></span></h1>
+  <div class="two" style="gap:2mm 8mm"><div class="field"><span>Ansprechpartner/in:</span><i></i></div><div class="field"><span>Coach:</span><span><span class="cb"></span>Fabian <span class="cb"></span>Lukas</span></div></div>
+  <h3>Ziele (in den Worten des Inhabers)</h3>
+  <div class="line"></div><div class="line"></div>
+  <h3>Vorher und nachher</h3>
+  <table class="mini">
+    <thead><tr><th style="width:44%">Wert</th><th>Vorher (Datum: ______)</th><th>Nach 3 Monaten (Datum: ______)</th></tr></thead>
+    <tbody>
+      <tr><td>Google: Sterne / Anzahl Bewertungen</td><td></td><td></td></tr>
+      <tr><td>Google: unbeantwortete Bewertungen</td><td></td><td></td></tr>
+      <tr><td>Google: eigene Fotos</td><td></td><td></td></tr>
+      <tr><td>Google „Leistung“: Anrufe / Routen pro Monat</td><td></td><td></td></tr>
+      <tr><td>Öffnungszeiten und Telefon richtig?</td><td></td><td></td></tr>
+      <tr><td>Instagram: Follower / Beiträge pro Monat</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>Termine</h3>
+  <table class="mini grid-lines">
+    <thead><tr><th style="width:6%">#</th><th style="width:20%">Datum, Uhrzeit</th><th style="width:26%">Thema</th><th>Hausaufgabe bis zum nächsten Termin</th><th style="width:10%">Erledigt</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td></td><td>Google-Profil &amp; Bewertungen</td><td></td><td><span class="cb"></span></td></tr>
+      <tr><td>2</td><td></td><td>Fotos &amp; Inhalte</td><td></td><td><span class="cb"></span></td></tr>
+      <tr><td>3</td><td></td><td>Instagram / Facebook</td><td></td><td><span class="cb"></span></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td><span class="cb"></span></td></tr>
+    </tbody>
+  </table>
+  <h3>Zugänge geklärt (ohne Passwörter!)</h3>
+  <p style="margin-bottom:1mm"><span class="cb"></span>Google-Profil: Inhaber ist bestätigt &nbsp; <span class="cb"></span>Instagram/Facebook: Inhaber kommt selbst hinein &nbsp; <span class="cb"></span>Website-Änderungen: <span class="cb"></span>per WhatsApp <span class="cb"></span>selbst</p>
+  <h3>Notizen</h3>
+  <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="box red" style="margin-top:3mm"><b>Wichtig:</b> Keine Passwörter oder Zugangscodes auf diesem Blatt notieren. Der Inhaber tippt sie selbst ein.</div>
+  <div class="foot"><span>Fabian Spenger &amp; Lukas Glawar-Barth</span><span class="pg"></span></div>
+</section>
+
+<script>
+(function () {
+  const KEY = 'lokal-kontakt-v1';
+  const K = JSON.parse(JSON.stringify(window.KONTAKT));
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s) {
+      for (const who of ['fabian', 'lukas']) for (const f of ['tel', 'mail']) if (!K[who][f] && s[who] && s[who][f]) K[who][f] = s[who][f];
+      if (!K.web && s.web) K.web = s.web;
+    }
+  } catch (e) {}
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const val = (v, w) => (v ? `<b>${esc(v)}</b>` : `<span class="blank" style="min-width:${w || 26}mm"></span>`);
+  const webShow = (w) => w.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+
+  function fill() {
+    const mail = K.fabian.mail || K.lukas.mail;
+    const line = `${esc(K.fabian.name)} · Tel. ${val(K.fabian.tel)} &nbsp;|&nbsp; ${esc(K.lukas.name)} · Tel. ${val(K.lukas.tel)}` +
+      (K.web ? ` &nbsp;|&nbsp; <b>${esc(webShow(K.web))}</b>` : mail ? ` &nbsp;|&nbsp; ${val(mail)}` : '');
+    document.querySelectorAll('[data-kontakt]').forEach((el) => (el.innerHTML = line));
+    const lines = `Tel. Fabian: ${val(K.fabian.tel, 30)}<br>Tel. Lukas: ${val(K.lukas.tel, 30)}<br>E-Mail: ${val(mail, 40)}` + (K.web ? `<br>Web: <b>${esc(webShow(K.web))}</b>` : '');
+    document.querySelectorAll('[data-kontakt-lines]').forEach((el) => (el.innerHTML = lines));
+  }
+  function number() {
+    const sheets = [...document.querySelectorAll('.sheet')].filter((s) => s.style.display !== 'none');
+    sheets.forEach((s, i) => s.querySelectorAll('.pg').forEach((p) => (p.textContent = `Seite ${i + 1} von ${sheets.length}`)));
+  }
+  function only(teil) {
+    document.querySelectorAll('.sheet').forEach((s) => (s.style.display = teil && s.dataset.part !== teil ? 'none' : ''));
+    number();
+  }
+
+  // Werkzeugleiste
+  document.querySelectorAll('#bar input[data-k]').forEach((inp) => {
+    const [a, b] = inp.dataset.k.split('.');
+    inp.value = b ? K[a][b] : K[a];
+    inp.addEventListener('input', () => {
+      if (b) K[a][b] = inp.value.trim(); else K[a] = inp.value.trim();
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || 'null') || { fabian: {}, lukas: {} };
+        s.fabian = s.fabian || {}; s.lukas = s.lukas || {};
+        if (b) s[a][b] = K[a][b]; else s[a] = K[a];
+        localStorage.setItem(KEY, JSON.stringify(s));
+      } catch (e) {}
+      fill();
+    });
+  });
+  document.querySelectorAll('#bar [data-teil]').forEach((btn) => btn.addEventListener('click', () => {
+    only(btn.dataset.teil);
+    setTimeout(() => { window.print(); only(''); }, 60);
+  }));
+
+  const params = new URLSearchParams(location.search);
+  if (params.has('render')) document.getElementById('bar').remove();
+  const teil = params.get('teil');
+  if (teil) document.querySelectorAll('.sheet').forEach((s) => { if (s.dataset.part !== teil) s.remove(); });
+  fill();
+  number();
+})();
+</script>
+</body>
+</html>
