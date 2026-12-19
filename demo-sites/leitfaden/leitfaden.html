@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Leitfaden: Websites für Lokale in Graz verkaufen</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, sans-serif; color: #1d1a17; font-size: 9.8pt; line-height: 1.45; margin: 0; }
+  h1 { font-family: "Inter Display", Inter, sans-serif; font-size: 30pt; line-height: 1.05; letter-spacing: -0.8px; margin: 0 0 10px; }
+  h2 { font-family: "Inter Display", Inter, sans-serif; font-size: 17pt; letter-spacing: -0.3px; margin: 0 0 4px; color: #1d1a17; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 5px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .page { break-before: page; }
+  .kicker { font-size: 9pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #c8281e; margin-bottom: 6px; }
+  .lead { color: #5f564d; font-size: 10.5pt; margin-bottom: 12px; }
+  .num { display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: #c8281e; color: #fff; font-weight: 700; text-align: center; line-height: 24px; font-size: 10pt; margin-right: 8px; }
+  .box { border: 1px solid #eadfd2; background: #fffaf3; border-radius: 10px; padding: 12px 14px; margin: 10px 0 12px; break-inside: avoid; }
+  .box.red { border-color: #f1c4bf; background: #fdf1ef; }
+  .box.green { border-color: #c9e6cf; background: #f1f9f2; }
+  .box b.t { display: block; margin-bottom: 4px; }
+  .script { border-left: 4px solid #c8281e; background: #fff; padding: 6px 12px; margin: 4px 0 8px; font-style: italic; break-inside: avoid; }
+  .script .who { font-style: normal; font-weight: 700; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .8px; color: #c8281e; display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.6pt; break-inside: avoid; }
+  th { text-align: left; background: #1d1a17; color: #fff; padding: 7px 9px; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid #eadfd2; vertical-align: top; }
+  tr:nth-child(even) td { background: #fffaf3; }
+  .pkg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0 12px; }
+  .card { border: 1px solid #eadfd2; border-radius: 10px; padding: 12px; break-inside: avoid; }
+  .card.hl { border: 2px solid #c8281e; }
+  .card h4 { margin: 0; font-size: 11.5pt; }
+  .card .price { font-size: 18pt; font-weight: 800; color: #c8281e; margin: 4px 0 2px; font-family: "Inter Display", Inter; }
+  .card .sub { font-size: 8.5pt; color: #5f564d; margin-bottom: 6px; }
+  .card ul { padding-left: 15px; font-size: 9.2pt; }
+  .badge { display: inline-block; background: #c8281e; color: #fff; font-size: 7.5pt; font-weight: 700; border-radius: 4px; padding: 1px 6px; vertical-align: 2px; margin-left: 4px; }
+  .cover { height: 265mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-top { background: linear-gradient(135deg,#2a1610,#4a1d12 55%,#7a2a14); color: #fff; border-radius: 14px; padding: 34px 30px; }
+  .cover-top h1 { color: #fff; font-size: 34pt; }
+  .cover-top .kicker { color: #e9a23b; }
+  .cover-top p { color: #f3e3d3; font-size: 12pt; max-width: 420px; }
+  .toc { columns: 2; column-gap: 24px; }
+  .toc div { padding: 6px 0; border-bottom: 1px solid #eadfd2; break-inside: avoid; }
+  .toc b { color: #c8281e; margin-right: 8px; }
+  .check li { list-style: none; margin-left: -18px; padding-left: 22px; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 3px; width: 11px; height: 11px; border: 1.5px solid #1d1a17; border-radius: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .line { border-bottom: 1px solid #b8aa9a; height: 22px; }
+  .small { font-size: 8.8pt; color: #5f564d; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="kicker">Leitfaden für den Vor-Ort-Verkauf · Graz</div>
+    <h1>Rein in den Laden,<br>raus mit einem Termin.</h1>
+    <p>So sprecht ihr Dönerläden, Cafés und kleine Restaurants an, zeigt ihnen eine fertige Website und verkauft Website und Coaching.</p>
+  </div>
+  <div>
+    <h2 style="margin-bottom:10px">Inhalt</h2>
+    <div class="toc">
+      <div><b>1</b>Vorbereitung vor dem Rundgang</div>
+      <div><b>2</b>Rollen &amp; beste Uhrzeit</div>
+      <div><b>3</b>Ablauf im Laden, Schritt für Schritt</div>
+      <div><b>4</b>Gesprächsleitfaden zum Vorlesen</div>
+      <div><b>5</b>Was ihr anbietet: Pakete &amp; Preise</div>
+      <div><b>6</b>Einwände und gute Antworten</div>
+      <div><b>7</b>Nach dem Besuch: Nachfassen</div>
+      <div><b>8</b>Rechtliches in Österreich, kurz</div>
+      <div><b>9</b>Checkliste zum Mitnehmen</div>
+      <div><b>10</b>Notizzettel pro Lokal</div>
+    </div>
+    <p class="small" style="margin-top:16px">Alle Preise sind Vorschläge. Stimmt sie mit dem Angebot auf der Website deines Freundes ab, damit ihr im Laden dasselbe sagt wie online. Platzhalter in [eckigen Klammern] ersetzt ihr mit euren Daten.</p>
+  </div>
+</section>
+
+<!-- 1 + 2 -->
+<section class="page">
+  <div class="kicker">Kapitel 1</div>
+  <h2>Vorbereitung vor dem Rundgang</h2>
+  <p class="lead">80 % des Erfolgs passieren, bevor ihr den ersten Laden betretet.</p>
+
+  <h3><span class="num">1</span>Zielliste erstellen (30–50 Lokale)</h3>
+  <ul>
+    <li>In Google Maps nach „Döner Graz“, „Kebap Graz“, „Café Graz“, „Pizzeria Graz“ suchen.</li>
+    <li>Gute Ziele: <b>keine Website</b>, nur Facebook oder Instagram, eine Seite, die am Handy schlecht aussieht, keine Speisekarte online, falsche Öffnungszeiten.</li>
+    <li>Gute Zeichen: <b>viele Bewertungen (100+) und gute Sterne</b>. Der Laden läuft und hat Geld, aber keine gute Seite.</li>
+    <li>Nach Bezirken gruppieren, damit ihr zu Fuß eine Route gehen könnt: z. B. Innere Stadt, Lend, Gries, Jakomini, Geidorf (Uni-Nähe).</li>
+  </ul>
+
+  <h3><span class="num">2</span>Für die 3–5 besten Ziele eine Demo-Seite vorbereiten</h3>
+  <p>Das ist euer stärkstes Werkzeug. Eine Seite mit <b>ihrem Namen, ihren Öffnungszeiten und ihrem Essen</b> überzeugt mehr als jedes Gespräch. Daten dafür stehen meist schon im Google-Maps-Eintrag. Oben auf der Seite einen Hinweis „Entwurf“ lassen.</p>
+  <p>Für alle anderen Läden: 2 allgemeine Beispielseiten (Döner und Café) am Handy bereithalten.</p>
+
+  <h3><span class="num">3</span>Material</h3>
+  <ul>
+    <li>Handy (voll geladen) plus Powerbank. Demo-Seiten als Lesezeichen gespeichert, auch offline geöffnet.</li>
+    <li><b>Visitenkarten oder kleine Flyer</b> mit QR-Code zur Website deines Freundes, Name, Telefonnummer.</li>
+    <li>Diese Notizzettel (Kapitel 10) und ein Stift.</li>
+    <li>Ordentliche, normale Kleidung. Kein Anzug, aber auch nicht wie gerade aus dem Fitnessstudio.</li>
+  </ul>
+
+  <div class="kicker" style="margin-top:22px">Kapitel 2</div>
+  <h2>Rollen &amp; beste Uhrzeit</h2>
+  <div class="two">
+    <div class="box">
+      <b class="t">Wer macht was?</b>
+      <ul>
+        <li><b>Person A (Sprecher):</b> begrüßt, führt das Gespräch, stellt Fragen.</li>
+        <li><b>Person B (Zeiger):</b> hält das Handy mit der Demo, beantwortet Technikfragen, schreibt danach Notizen.</li>
+        <li>Wechselt euch ab. Wer Türkisch, Arabisch oder eine andere Sprache des Inhabers spricht, übernimmt dort das Reden. Das öffnet Türen.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <b class="t">Wann hingehen?</b>
+      <ul>
+        <li><b>Gut:</b> Di–Do, ca. 14:30–17:00. Nach dem Mittagsansturm, vor dem Abend.</li>
+        <li><b>Schlecht:</b> 11:30–14:00, Freitag- und Samstagabend, wenn eine Schlange steht.</li>
+        <li>Plant pro Laden 10–15 Minuten. Realistisch sind <b>8–12 Läden an einem Nachmittag</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box green">
+    <b class="t">Realistische Erwartung</b>
+    Von 10 Läden sagen ca. 6–7 „kein Interesse“, 2–3 wollen mehr wissen, und vielleicht 1 kauft. Das ist normal und kein Misserfolg. Jedes „Nein“ macht euch beim nächsten Laden besser.
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <div class="kicker">Kapitel 3</div>
+  <h2>Ablauf im Laden, Schritt für Schritt</h2>
+  <p class="lead">Das Ziel des ersten Besuchs ist nicht unbedingt der Verkauf, sondern ein „Ja, zeig mal“ und ein nächster Schritt.</p>
+
+  <table>
+    <tr><th style="width:24%">Schritt</th><th>Was ihr tut</th><th style="width:22%">Dauer</th></tr>
+    <tr><td><b>1. Reinkommen</b></td><td>Wenn möglich etwas kaufen (Getränk, Tee, kleiner Döner). Ihr seid dann Gast, kein Vertreter. Freundlich grüßen.</td><td>1 Min.</td></tr>
+    <tr><td><b>2. Nach dem Chef fragen</b></td><td>„Ist der Chef oder die Chefin da?“ Mitarbeiter dürfen meist nicht entscheiden. Ist der Inhaber nicht da: fragen, <b>wann</b> er da ist, Karte dalassen, wiederkommen.</td><td>1 Min.</td></tr>
+    <tr><td><b>3. Kurz vorstellen</b></td><td>Name, Studenten aus Graz, ihr baut Websites für Lokale hier. Kurz halten (Skript in Kapitel 4).</td><td>30 Sek.</td></tr>
+    <tr><td><b>4. Kompliment + Problem</b></td><td>Etwas Echtes loben (Bewertungen, Brot, Lage). Dann das Problem nennen: „Wer euch googelt, findet keine Speisekarte.“</td><td>1 Min.</td></tr>
+    <tr><td><b>5. Demo zeigen</b></td><td>Handy direkt in die Hand geben. Selbst scrollen lassen. Nichts erklären, bis er fragt.</td><td>2–3 Min.</td></tr>
+    <tr><td><b>6. Fragen stellen</b></td><td>Zuhören statt reden (Fragen unten). Notieren, was ihm wichtig ist.</td><td>2–3 Min.</td></tr>
+    <tr><td><b>7. Angebot nennen</b></td><td>Ein Paket empfehlen, nicht alle drei vorlesen. Preis klar sagen. Flyer übergeben.</td><td>1–2 Min.</td></tr>
+    <tr><td><b>8. Nächsten Schritt festmachen</b></td><td>Fester Termin, Handynummer oder WhatsApp. Nie nur „Melden Sie sich“.</td><td>1 Min.</td></tr>
+    <tr><td><b>9. Bedanken &amp; gehen</b></td><td>Auch bei „Nein“: freundlich bleiben, Karte dalassen. Viele melden sich Wochen später.</td><td>30 Sek.</td></tr>
+  </table>
+
+  <h3>Gute Fragen (Schritt 6)</h3>
+  <div class="two">
+    <ul>
+      <li>„Wie finden neue Gäste euch momentan?“</li>
+      <li>„Fragen Leute oft am Telefon nach Öffnungszeiten oder Preisen?“</li>
+      <li>„Wie oft ändert sich eure Karte oder eure Preise?“</li>
+    </ul>
+    <ul>
+      <li>„Macht ihr Abholung oder Lieferung? Über Lieferando oder Mjam?“</li>
+      <li>„Wer kümmert sich bei euch um Instagram oder Google?“</li>
+      <li>„Hattet ihr schon einmal eine Website? Was hat gestört?“</li>
+    </ul>
+  </div>
+
+  <div class="box red">
+    <b class="t">Das solltet ihr nicht tun</b>
+    <ul style="margin:0">
+      <li>Fachbegriffe wie SEO, Hosting, Responsive, Domain. Sagt stattdessen: „bei Google gefunden werden“, „am Handy schön“.</li>
+      <li>Die alte Website schlechtmachen. Vielleicht hat der Neffe sie gebaut.</li>
+      <li>Versprechen wie „Platz 1 bei Google“ oder „doppelter Umsatz“. Das könnt ihr nicht garantieren.</li>
+      <li>Bleiben, wenn Kunden warten. Sofort Platz machen und anbieten, später wiederzukommen.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="kicker">Kapitel 4</div>
+  <h2>Gesprächsleitfaden zum Vorlesen</h2>
+  <p class="lead">Nicht auswendig aufsagen, sondern in eigenen Worten. Beginnt mit „Sie“ und wechselt zu „du“, wenn der Inhaber es anbietet.</p>
+
+  <h3>Einstieg</h3>
+  <div class="script"><span class="who">Sprecher</span>„Grüß Gott! Sind Sie der Chef? … Super. Ich bin [Name], das ist [Name]. Wir sind Studenten hier in Graz und machen Websites für Lokale. Haben Sie zwei Minuten? Ich will Ihnen nur kurz was zeigen.“</div>
+
+  <h3>Kompliment und Problem</h3>
+  <div class="script"><span class="who">Sprecher</span>„Ihr habt richtig gute Bewertungen auf Google, über [Anzahl] Stück. Uns ist aufgefallen: Wenn jemand euch googelt, findet er keine Speisekarte und keine eigene Website. Viele schauen aber genau das am Handy an, bevor sie kommen.“</div>
+
+  <h3>Demo</h3>
+  <div class="script"><span class="who">Zeiger</span>„Wir haben schon einmal einen Entwurf für euch gemacht. Schauen Sie ruhig selbst.“ <span style="font-style:normal">(Handy übergeben, schweigen, scrollen lassen.)</span></div>
+  <div class="script"><span class="who">Zeiger</span>„Oben sieht man sofort, ob offen ist. Mit einem Tipp ruft man an oder bekommt die Route. Die Karte ist am Handy gut lesbar.“</div>
+
+  <h3>Angebot</h3>
+  <div class="script"><span class="who">Sprecher</span>„Mit euren echten Fotos und eurer Karte ist das in einer Woche online. Das kostet einmalig [Preis] Euro. Wenn sich Preise oder Zeiten ändern, gibt es zwei Möglichkeiten: Wir ändern es für euch um [Preis] im Monat, oder wir zeigen euch in einem kurzen Coaching, wie ihr es selbst macht.“</div>
+
+  <h3>Abschluss: nächsten Schritt festmachen</h3>
+  <div class="script"><span class="who">Sprecher</span>„Wie wäre es so: Wir kommen [Tag] um [Uhrzeit] noch einmal vorbei, machen ein paar Fotos und nehmen eure Karte mit. Dann seht ihr die fertige Seite, bevor ihr irgendetwas zahlt.“</div>
+  <div class="script"><span class="who">Bei Zögern</span>„Kein Problem. Darf ich Ihnen den Link per WhatsApp schicken? Dann können Sie es in Ruhe anschauen, auch mit Ihrer Familie oder Ihrem Partner.“</div>
+
+  <div class="box green">
+    <b class="t">Der wichtigste Satz</b>
+    „<b>Sie zahlen erst, wenn Ihnen die Seite gefällt.</b>“ (Mit Anzahlung erst nach dem Okay zum Entwurf, siehe Kapitel 8.) Das nimmt fast jede Angst.
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <div class="kicker">Kapitel 5</div>
+  <h2>Was ihr anbietet: Pakete &amp; Preise</h2>
+  <p class="lead">Drei Pakete zeigen, das mittlere empfehlen. Die meisten Kunden nehmen die Mitte.</p>
+
+  <div class="pkg">
+    <div class="card">
+      <h4>Start</h4>
+      <div class="price">390 €</div>
+      <div class="sub">einmalig</div>
+      <ul>
+        <li>Onepager, am Handy optimiert</li>
+        <li>Speisekarte, Öffnungszeiten, Kontakt, Route</li>
+        <li>Anruf-Button</li>
+        <li>Impressum &amp; Datenschutz eingebaut</li>
+        <li>Online in 7 Tagen</li>
+      </ul>
+    </div>
+    <div class="card hl">
+      <h4>Standard <span class="badge">EMPFEHLUNG</span></h4>
+      <div class="price">690 €</div>
+      <div class="sub">einmalig</div>
+      <ul>
+        <li>Alles aus „Start“</li>
+        <li>Fotos vor Ort (vom Essen &amp; Lokal)</li>
+        <li>Google-Unternehmensprofil gepflegt und mit der Seite verknüpft</li>
+        <li>QR-Code-Speisekarte für Tische und Fenster</li>
+        <li><b>1 Coaching-Stunde</b> inklusive</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Premium</h4>
+      <div class="price">990 €</div>
+      <div class="sub">einmalig</div>
+      <ul>
+        <li>Alles aus „Standard“</li>
+        <li>Mehrere Unterseiten (z. B. Catering, Mittagsmenü)</li>
+        <li>Mehrsprachig (z. B. Deutsch/Englisch)</li>
+        <li>Instagram-Einbindung</li>
+        <li>Bewertungs-QR-Aufsteller</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Laufende Betreuung: Was danach passiert</h3>
+  <table>
+    <tr><th style="width:28%">Option</th><th>Inhalt</th><th style="width:20%">Preis (Vorschlag)</th></tr>
+    <tr><td><b>Rundum-sorglos</b></td><td>Hosting, Domain, technische Updates. Änderungen an Karte, Preisen und Zeiten per WhatsApp schicken, ihr setzt sie innerhalb von 48 Stunden um.</td><td>25–35 € / Monat</td></tr>
+    <tr><td><b>Nur Hosting</b></td><td>Seite bleibt online, Domain inklusive. Änderungen werden einzeln verrechnet.</td><td>10–15 € / Monat</td></tr>
+    <tr><td><b>Coaching „Selbst pflegen“</b></td><td>Persönlich im Lokal: wie man Karte, Preise, Fotos und Öffnungszeiten selbst ändert, wie man auf Google-Bewertungen antwortet und das Google-Profil aktuell hält. Inkl. Spickzettel.</td><td>60–90 € pro Stunde</td></tr>
+    <tr><td><b>Coaching-Paket</b></td><td>3 Termine über 3 Monate: Seite aktuell halten, Google-Profil, Instagram-Grundlagen für Lokale.</td><td>190–240 €</td></tr>
+  </table>
+
+  <div class="two">
+    <div class="box">
+      <b class="t">Wie ihr das Coaching verkauft</b>
+      Nicht als Kurs, sondern als <b>Unabhängigkeit</b>: „Ihr sollt nicht jedes Mal uns anrufen müssen, wenn der Dürüm 50 Cent teurer wird.“ Passt zu Inhabern, die gern selbst die Kontrolle haben. Wer keine Zeit hat, nimmt die monatliche Betreuung.
+    </div>
+    <div class="box">
+      <b class="t">Kleine Extras zum Draufsetzen</b>
+      <ul style="margin:0">
+        <li>Gedruckte QR-Aufsteller: ab 30 €</li>
+        <li>Neue Fotos (saisonal): ab 50 €</li>
+        <li>Speisekarte als Druck-PDF: ab 40 €</li>
+        <li>Eröffnungs- oder Aktionsseite: ab 80 €</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">Tipp: Wenn ein Laden zögert, lieber ein Extra dazugeben (z. B. QR-Aufsteller gratis) als den Preis senken. Der Preis bleibt dann für die nächsten Kunden glaubwürdig.</p>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="kicker">Kapitel 6</div>
+  <h2>Einwände und gute Antworten</h2>
+  <p class="lead">Einwände sind normal. Erst zustimmen, dann antworten.</p>
+  <table>
+    <tr><th style="width:30%">Inhaber sagt …</th><th>Ihr antwortet …</th></tr>
+    <tr><td>„Brauch ich nicht, ich hab genug Kunden.“</td><td>„Das sieht man, der Laden läuft. Die Seite ist vor allem für Leute, die euch noch nicht kennen: Touristen, Studenten, Leute aus dem Büro nebenan. Und sie spart Telefonate wegen Öffnungszeiten.“</td></tr>
+    <tr><td>„Ich hab Instagram / Facebook.“</td><td>„Super, das binden wir ein. Aber bei Google erscheint Instagram selten mit Speisekarte, und nicht jeder hat Instagram. Die Website ist der Ort, wo alles auf einen Blick steht.“</td></tr>
+    <tr><td>„Ich bin auf Lieferando / Mjam.“</td><td>„Dort zahlt ihr bei jeder Bestellung Provision. Wer euch direkt findet, ruft an oder holt ab, ohne Gebühr.“</td></tr>
+    <tr><td>„Zu teuer.“</td><td>„Verstehe. Das sind ca. [Preis ÷ 365] Euro pro Tag für ein Jahr, weniger als ein Dürüm im Monat. Wir können auch mit dem Start-Paket anfangen.“</td></tr>
+    <tr><td>„Mein Neffe / Cousin macht das.“</td><td>„Perfekt, dann zeigen Sie ihm gern unseren Entwurf. Und wenn er keine Zeit hat, sind wir da.“ Karte dalassen.</td></tr>
+    <tr><td>„Ich hatte schon einmal eine Website, die war nichts.“</td><td>„Was hat gestört?“ Zuhören. Dann zeigen, wie eure Lösung genau das anders macht (Handy, schnell, aktuell).</td></tr>
+    <tr><td>„Ich muss darüber nachdenken.“</td><td>„Klar. Darf ich Ihnen den Entwurf per WhatsApp schicken? Ich melde mich am [Tag] kurz.“ Nummer notieren.</td></tr>
+    <tr><td>„Ich habe keine Zeit für so etwas.“</td><td>„Genau deshalb machen wir alles. Sie brauchen nur 15 Minuten für Fotos und die Karte. Den Rest erledigen wir.“</td></tr>
+    <tr><td>„Wer seid ihr überhaupt?“</td><td>Website deines Freundes am Handy zeigen, Visitenkarte geben. „Wir sind zwei Studenten aus Graz. Hier sehen Sie unsere Arbeiten.“</td></tr>
+  </table>
+
+  <div class="kicker" style="margin-top:20px">Kapitel 7</div>
+  <h2>Nach dem Besuch: Nachfassen</h2>
+  <ol>
+    <li><b>Direkt vor der Tür:</b> Notizzettel ausfüllen (Name, Nummer, Interesse 1–5, was ihm wichtig war).</li>
+    <li><b>Am selben Abend:</b> WhatsApp mit dem Demo-Link und einem kurzen Dankeschön senden.</li>
+    <li><b>Nach 3–4 Tagen:</b> Eine freundliche Erinnerung oder kurz vorbeischauen.</li>
+    <li><b>Nach 2 Wochen:</b> Letzter Versuch, danach auf „später“ setzen und in 2–3 Monaten erneut fragen.</li>
+    <li>Alle Läden in einer gemeinsamen Tabelle führen: Name, Adresse, Status (besucht, interessiert, Termin, Kunde, kein Interesse), nächster Schritt.</li>
+  </ol>
+  <div class="script"><span class="who">Vorlage WhatsApp</span>„Hallo [Name], danke für die Zeit heute! Hier ist der Entwurf für [Lokal]: [Link]. Wenn er Ihnen gefällt, kommen wir gern für Fotos vorbei. Liebe Grüße, [Name]“</div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="kicker">Kapitel 8</div>
+  <h2>Rechtliches in Österreich, kurz</h2>
+  <p class="lead">Kein Rechtsrat, sondern das, was ihr vor dem ersten Auftrag klären solltet. Im Zweifel bei der WKO Steiermark nachfragen. Die Gründungsberatung dort ist kostenlos.</p>
+  <table>
+    <tr><th style="width:30%">Thema</th><th>Was zu tun ist</th></tr>
+    <tr><td><b>Gewerbe</b></td><td>Bevor ihr Geld nehmt, ein Gewerbe anmelden. Webdesign ist meist ein freies Gewerbe, die Anmeldung geht online über das Unternehmensserviceportal (USP) oder die WKO. Klärt, ob ihr zu zweit als Gesellschaft auftretet oder einer verrechnet.</td></tr>
+    <tr><td><b>Steuer</b></td><td>Kleinunternehmerregelung (bis ca. 55.000 € Jahresumsatz): Rechnungen ohne Umsatzsteuer, mit Hinweis darauf. Einkommen trotzdem in der Steuererklärung angeben.</td></tr>
+    <tr><td><b>Als Student</b></td><td>Zuverdienstgrenzen für Familienbeihilfe und Studienbeihilfe prüfen. Ab einer bestimmten Gewinnhöhe wird die Sozialversicherung (SVS) fällig.</td></tr>
+    <tr><td><b>Auftrag schriftlich</b></td><td>Kurzes Angebot oder Auftragsbestätigung: Paket, Preis, Lieferzeit, wie viele Korrekturrunden, was die Monatsbetreuung umfasst und wie sie kündbar ist.</td></tr>
+    <tr><td><b>Zahlung</b></td><td>50 % Anzahlung, wenn der Kunde den Entwurf freigibt. Rest bei Livegang. Immer mit Rechnung.</td></tr>
+    <tr><td><b>Impressum &amp; Datenschutz</b></td><td>Jede Seite braucht ein Impressum nach E-Commerce-Gesetz und Mediengesetz sowie eine Datenschutzerklärung. Die Daten liefert der Kunde. Vorlagen gibt es bei der WKO.</td></tr>
+    <tr><td><b>Fotos &amp; Logos</b></td><td>Nur eigene Fotos oder Fotos des Kunden verwenden, keine Bilder aus Google. Bei Personen auf Fotos vorher fragen.</td></tr>
+    <tr><td><b>Datenschutz-Technik</b></td><td>Keine eingebetteten Google-Fonts oder Tracker ohne Einwilligung. Karten nur als Link oder mit Zustimmung einbinden.</td></tr>
+  </table>
+
+  </section>
+<section class="page">
+  <div class="kicker">Kapitel 9</div>
+  <h2>Checkliste zum Mitnehmen</h2>
+  <div class="two">
+    <div>
+      <h3>Vor dem Rundgang</h3>
+      <ul class="check">
+        <li>Zielliste mit Route nach Bezirk</li>
+        <li>3–5 Demo-Seiten für konkrete Lokale</li>
+        <li>2 allgemeine Beispielseiten am Handy</li>
+        <li>Website des Freundes funktioniert am Handy</li>
+        <li>Visitenkarten / Flyer mit QR-Code</li>
+        <li>Preise untereinander abgestimmt</li>
+        <li>Handy geladen, Powerbank dabei</li>
+        <li>Notizzettel und Stift</li>
+      </ul>
+    </div>
+    <div>
+      <h3>In jedem Laden</h3>
+      <ul class="check">
+        <li>Nicht zur Stoßzeit</li>
+        <li>Nach dem Inhaber gefragt</li>
+        <li>Echtes Kompliment gemacht</li>
+        <li>Demo in die Hand gegeben</li>
+        <li>Mindestens 2 Fragen gestellt</li>
+        <li>Ein Paket empfohlen, Preis genannt</li>
+        <li>Nächsten Schritt mit Datum vereinbart</li>
+        <li>Nummer notiert, Karte dagelassen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="page">
+  <div class="kicker">Kapitel 10</div>
+  <h2>Notizzettel pro Lokal</h2>
+  <p class="lead">Ausdrucken, mitnehmen, direkt nach jedem Besuch ausfüllen.</p>
+  <div class="box" style="background:#fff">
+    <div class="two">
+      <div><b>Lokal:</b><div class="line"></div></div>
+      <div><b>Adresse / Bezirk:</b><div class="line"></div></div>
+      <div><b>Ansprechpartner:</b><div class="line"></div></div>
+      <div><b>Telefon / WhatsApp:</b><div class="line"></div></div>
+      <div><b>Datum &amp; Uhrzeit Besuch:</b><div class="line"></div></div>
+      <div><b>Website jetzt:</b> &nbsp; keine &nbsp;☐ &nbsp; schlecht &nbsp;☐ &nbsp; nur Social Media &nbsp;☐<div class="line"></div></div>
+    </div>
+    <p style="margin-top:10px"><b>Interesse:</b> &nbsp; 1 ☐ &nbsp; 2 ☐ &nbsp; 3 ☐ &nbsp; 4 ☐ &nbsp; 5 ☐ &nbsp;&nbsp;&nbsp; <b>Paket:</b> &nbsp; Start ☐ &nbsp; Standard ☐ &nbsp; Premium ☐ &nbsp; Coaching ☐ &nbsp; Betreuung ☐</p>
+    <p><b>Was ihm / ihr wichtig ist:</b></p><div class="line"></div><div class="line"></div>
+    <p style="margin-top:8px"><b>Einwände:</b></p><div class="line"></div><div class="line"></div>
+    <p style="margin-top:8px"><b>Nächster Schritt &amp; Datum:</b></p><div class="line"></div>
+  </div>
+  <div class="box" style="background:#fff">
+    <div class="two">
+      <div><b>Lokal:</b><div class="line"></div></div>
+      <div><b>Adresse / Bezirk:</b><div class="line"></div></div>
+      <div><b>Ansprechpartner:</b><div class="line"></div></div>
+      <div><b>Telefon / WhatsApp:</b><div class="line"></div></div>
+    </div>
+    <p style="margin-top:10px"><b>Interesse:</b> &nbsp; 1 ☐ &nbsp; 2 ☐ &nbsp; 3 ☐ &nbsp; 4 ☐ &nbsp; 5 ☐ &nbsp;&nbsp;&nbsp; <b>Paket:</b> &nbsp; Start ☐ &nbsp; Standard ☐ &nbsp; Premium ☐ &nbsp; Coaching ☐ &nbsp; Betreuung ☐</p>
+    <p><b>Notizen &amp; nächster Schritt:</b></p><div class="line"></div><div class="line"></div><div class="line"></div>
+  </div>
+</section>
+
+</body>
+</html>

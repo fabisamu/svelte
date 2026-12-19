@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istanbul 1 – Döner & Dürüm in Klagenfurt</title>
+<meta name="description" content="Istanbul 1 in Klagenfurt: Döner, Dürüm im hausgemachten Fladenbrot, Lahmacun und mehr. Täglich geöffnet.">
+<style>
+  :root{
+    --bg:#fffaf3; --ink:#1d1a17; --muted:#6b6259; --red:#c8281e; --red-dark:#9e1d15;
+    --gold:#e9a23b; --card:#ffffff; --line:#eadfd2; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  .demo{background:#1d1a17;color:#f6e7cf;font-size:13px;text-align:center;padding:6px 12px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(255,250,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:22px;letter-spacing:-.5px;text-decoration:none}
+  .logo span{color:var(--red)}
+  nav a{text-decoration:none;margin-left:20px;font-weight:600;font-size:15px;color:var(--muted)}
+  nav a:hover{color:var(--red)}
+  @media(max-width:640px){nav{display:none}}
+
+  .hero{background:
+      radial-gradient(circle at 85% 20%,rgba(233,162,59,.35),transparent 45%),
+      radial-gradient(circle at 10% 90%,rgba(200,40,30,.25),transparent 50%),
+      linear-gradient(135deg,#2a1610,#4a1d12 55%,#7a2a14);
+    color:#fff;padding:72px 0 64px}
+  .hero h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-1.5px;font-weight:800;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:clamp(17px,2.4vw,20px);opacity:.9;margin:18px 0 28px;max-width:36ch}
+  .status{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:22px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+  .dot.closed{background:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.25)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-ghost{background:#fff;color:var(--ink)}
+
+  section{padding:64px 0}
+  h2{font-size:clamp(28px,4.5vw,38px);letter-spacing:-.8px;margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:32px;font-size:17px}
+
+  .usps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:-36px}
+  .usp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(60,30,10,.08)}
+  .usp b{display:block;font-size:17px;margin-bottom:4px}
+  .usp span{color:var(--muted);font-size:15px}
+  .usp .ic{font-size:26px;margin-bottom:8px;display:block}
+
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
+  .tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .item{display:flex;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .item h3{font-size:17px}
+  .item p{color:var(--muted);font-size:14px}
+  .price{font-weight:800;color:var(--red);white-space:nowrap;font-size:17px}
+  .tag{display:inline-block;background:#fdf0dc;color:#9a5b0a;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px;text-transform:uppercase;letter-spacing:.3px}
+  .note{font-size:13px;color:var(--muted);margin-top:16px}
+
+  .info{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  td{padding:11px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  tr.today td{font-weight:800;color:var(--red)}
+  .contact-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .contact-card p{margin-bottom:14px}
+  .contact-card .btns{margin-top:8px}
+  .map{display:flex;align-items:center;justify-content:center;height:170px;border-radius:12px;margin:16px 0;text-decoration:none;font-weight:700;
+       background:repeating-linear-gradient(45deg,#f3e8d9 0 14px,#efe1ce 14px 28px);color:var(--ink);border:1px solid var(--line)}
+
+  footer{padding:36px 0 110px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{margin-left:16px}
+
+  .callbar{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:20}
+  .callbar a{flex:1;justify-content:center}
+  @media(max-width:640px){.callbar{display:flex}}
+</style>
+</head>
+<body>
+
+<div class="demo">Entwurf · Speisekarte, Preise, Adresse und Telefonnummer sind Platzhalter</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">Istanbul <span>1</span></a>
+    <nav>
+      <a href="#karte">Speisekarte</a>
+      <a href="#zeiten">Öffnungszeiten</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="status"><span class="dot" id="dot"></span><span id="status">Öffnungszeiten werden geladen…</span></div>
+    <h1>Dürüm im <em>hausgemachten</em> Fladenbrot.</h1>
+    <p>Döner, Dürüm und Lahmacun mitten in Klagenfurt. Frisch, schnell und täglich geöffnet.</p>
+    <div class="btns">
+      <a href="#karte" class="btn btn-primary">Speisekarte ansehen</a>
+      <a href="tel:+43000000000" class="btn btn-ghost">📞 Anrufen</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="usps">
+    <div class="usp"><span class="ic">🫓</span><b>Brot aus eigener Herstellung</b><span>Unser Fladenbrot backen wir selbst.</span></div>
+    <div class="usp"><span class="ic">⏱️</span><b>Tipp für die Mittagspause</b><span>Zwischen 12 und 13 Uhr ist viel los. Ruf vorher an und bestell zum Abholen.</span></div>
+    <div class="usp"><span class="ic">📅</span><b>7 Tage die Woche</b><span>Mo–Sa ab 11 Uhr, So ab 12 Uhr, täglich bis 21 Uhr.</span></div>
+  </div>
+</div>
+
+<section id="karte">
+  <div class="wrap">
+    <h2>Speisekarte</h2>
+    <p class="lead">Alle Gerichte gibt es auch zum Mitnehmen.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="menu" id="menu"></div>
+    <p class="note">Beispielpreise · Allergeninformationen bekommst du bei unserem Personal.</p>
+  </div>
+</section>
+
+<section class="info" id="zeiten">
+  <div class="wrap grid2">
+    <div>
+      <h2>Öffnungszeiten</h2>
+      <p class="lead">Feiertage können abweichen.</p>
+      <table id="hours"></table>
+    </div>
+    <div id="kontakt">
+      <h2>So findest du uns</h2>
+      <p class="lead">Mitten in Klagenfurt am Wörthersee.</p>
+      <div class="contact-card">
+        <p><b>Istanbul 1</b><br>[Straße Hausnummer]<br>[PLZ] Klagenfurt am Wörthersee</p>
+        <p>Telefon: <a href="tel:+43000000000">[Telefonnummer]</a></p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Istanbul+1+Klagenfurt" target="_blank" rel="noopener">📍 In Google Maps öffnen</a>
+        <div class="btns">
+          <a href="tel:+43000000000" class="btn btn-primary">📞 Jetzt anrufen</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Istanbul+1+Klagenfurt" target="_blank" rel="noopener" class="btn btn-ghost" style="border:1px solid var(--line)">Route planen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Istanbul 1 · Klagenfurt</span>
+    <span><a href="#">Impressum</a><a href="#">Datenschutz</a></span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a href="tel:+43000000000" class="btn btn-primary">📞 Anrufen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Istanbul+1+Klagenfurt" target="_blank" rel="noopener" class="btn btn-ghost" style="box-shadow:0 6px 20px rgba(0,0,0,.18)">📍 Route</a>
+</div>
+
+<script>
+// Öffnungszeiten laut Google-Eintrag (0 = Sonntag)
+const HOURS = {1:[11,21],2:[11,21],3:[11,21],4:[11,21],5:[11,21],6:[11,21],0:[12,21]};
+const DAYS = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+
+// Platzhalter-Speisekarte: mit der echten Karte ersetzen
+const MENU = {
+  'Döner & Dürüm': [
+    ['Dürüm Kebap','Im hausgemachten Fladenbrot mit Salat, Tomaten, Zwiebeln und Sauce','7,50','Beliebt'],
+    ['Döner Kebap','Im Fladenbrot mit Salat, Tomaten, Zwiebeln und Sauce','7,00'],
+    ['Döner Box','Fleisch mit Pommes, Salat und Sauce','8,00'],
+    ['Döner Teller','Fleisch mit Reis oder Pommes, Salat und Sauce','11,50'],
+    ['Falafel Dürüm','Vegetarisch, mit Hummus und Salat','7,00','Veggie'],
+  ],
+  'Lahmacun & Pide': [
+    ['Lahmacun','Dünner Teigfladen mit Hackfleisch, dazu Salat und Zitrone','5,50'],
+    ['Lahmacun mit Döner','Gefüllt mit Dönerfleisch und Salat','8,00'],
+    ['Pide mit Käse','Aus dem Ofen','8,50','Veggie'],
+    ['Pide mit Sucuk und Ei','Aus dem Ofen','9,50'],
+  ],
+  'Beilagen': [
+    ['Pommes','Mit Ketchup oder Mayo','3,50'],
+    ['Gemischter Salat','Mit Hausdressing','4,50','Veggie'],
+    ['Hummus mit Brot','','4,50','Veggie'],
+  ],
+  'Getränke': [
+    ['Ayran','0,25 l','2,00'],
+    ['Softdrinks','0,33 l Dose','2,50'],
+    ['Türkischer Tee','','1,50'],
+    ['Mineralwasser','0,5 l','2,00'],
+  ],
+};
+
+const tabs = document.getElementById('tabs'), menu = document.getElementById('menu');
+function show(cat){
+  [...tabs.children].forEach(b => b.classList.toggle('active', b.textContent === cat));
+  menu.innerHTML = MENU[cat].map(([n,d,p,t]) =>
+    `<div class="item"><div><h3>${n}${t?`<span class="tag">${t}</span>`:''}</h3>${d?`<p>${d}</p>`:''}</div><div class="price">€ ${p}</div></div>`).join('');
+}
+Object.keys(MENU).forEach(cat => {
+  const b = document.createElement('button'); b.className='tab'; b.textContent=cat; b.onclick=()=>show(cat); tabs.appendChild(b);
+});
+show(Object.keys(MENU)[0]);
+
+// Zeit in Klagenfurt, egal wo der Besucher ist
+const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Vienna'}));
+const d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+const [o,c] = HOURS[d];
+const open = h >= o && h < c;
+document.getElementById('status').textContent = open
+  ? `Jetzt geöffnet · bis ${c}:00 Uhr`
+  : (h < o ? `Geschlossen · öffnet heute um ${o}:00 Uhr` : `Geschlossen · öffnet morgen um ${HOURS[(d+1)%7][0]}:00 Uhr`);
+if(!open) document.getElementById('dot').classList.add('closed');
+
+document.getElementById('hours').innerHTML = [1,2,3,4,5,6,0].map(i =>
+  `<tr class="${i===d?'today':''}"><td>${DAYS[i]}${i===d?' (heute)':''}</td><td>${HOURS[i][0]}:00 – ${HOURS[i][1]}:00</td></tr>`).join('');
+document.getElementById('year').textContent = now.getFullYear();
+</script>
+</body>
+</html>

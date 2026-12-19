@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitenkarten – Fabian Spenger &amp; Lukas Glawar-Barth</title>
+<style>
+/*FONTS*/
+:root { --ink: #1d1a17; --red: #c8281e; --hot: #ff6a55; --paper: #fffaf3; --line: #eadfd2; --muted: #6b5f55; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: InterV, system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- Editor (nur Bildschirm) ---------- */
+#ui { max-width: 1120px; margin: 0 auto; padding: 28px 22px 60px; }
+#ui h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px; line-height: 1; margin: 0 0 8px; }
+#ui h1 span { color: var(--red); }
+#ui .intro { color: var(--muted); max-width: 760px; margin: 0 0 22px; line-height: 1.5; }
+.form { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+fieldset { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 14px 16px 6px; margin: 0; }
+legend { font-weight: 800; padding: 0 6px; }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+label input { display: block; width: 100%; margin-top: 4px; font: inherit; font-weight: 400; font-size: 15px; padding: 9px 11px; border: 1px solid #d8cbbd; border-radius: 8px; background: #fff; }
+label input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 10px; }
+button { font: inherit; font-weight: 700; font-size: 15px; border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer; background: var(--ink); color: #fff; }
+button.red { background: var(--red); }
+button.ghost { background: transparent; color: var(--muted); border: 1px solid #d8cbbd; }
+.hint { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0 0 26px; }
+.hint b { color: var(--ink); }
+.preview { display: grid; grid-template-columns: repeat(2, max-content); gap: 26px 30px; justify-content: center; padding: 30px; background: #ece5dc; border-radius: 16px; }
+.preview .cap { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; letter-spacing: .04em; text-transform: uppercase; }
+.preview .zoom { zoom: 1.5; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+#saved { font-size: 13px; color: #2b7a4b; font-weight: 600; opacity: 0; transition: opacity .3s; align-self: center; }
+#saved.on { opacity: 1; }
+@media (max-width: 900px) { .form { grid-template-columns: 1fr; } .preview { grid-template-columns: 1fr; } .preview .zoom { zoom: 1.15; } }
+
+/* ---------- Karte ---------- */
+.card { --b: 0mm; width: calc(85mm + 2 * var(--b)); height: calc(55mm + 2 * var(--b)); position: relative; overflow: hidden; background: #fff; }
+.card .in { position: absolute; inset: var(--b); }
+.bleed .card { --b: 3mm; }
+.front .bar { position: absolute; left: 0; top: 0; bottom: 0; width: calc(3.2mm + var(--b)); background: var(--red); }
+.front .amp { position: absolute; right: calc(-3mm + var(--b)); bottom: calc(-13mm + var(--b)); font-family: Anton, Impact, sans-serif; font-size: 118pt; line-height: 1; color: #f6eee4; }
+.front .in { padding: 5.2mm 5mm 4.4mm 8.8mm; display: flex; flex-direction: column; }
+.front .tag { font-size: 5.6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); position: relative; }
+.front .name { font-weight: 800; font-size: 13.2pt; letter-spacing: -.012em; line-height: 1.05; margin-top: 3.2mm; position: relative; }
+.front .role { font-size: 7pt; color: var(--muted); margin-top: .9mm; position: relative; }
+.front .contact { margin-top: auto; font-size: 7.2pt; line-height: 1.6; position: relative; }
+.front .contact div { display: flex; align-items: center; gap: 1.8mm; white-space: nowrap; }
+.front .contact svg { width: 2.7mm; height: 2.7mm; flex: none; fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.front .contact .empty { display: inline-block; width: 34mm; border-bottom: .25mm dashed #c9bcae; height: 2.6mm; }
+.back { background: var(--ink); color: #fff; }
+.back .in { padding: 5mm 4.6mm 4.4mm 5.6mm; display: grid; grid-template-columns: 1fr 21.5mm; gap: 3.6mm; align-items: center; }
+.back .claim { font-family: Anton, Impact, sans-serif; font-size: 14.6pt; line-height: 1.04; text-transform: uppercase; letter-spacing: .005em; }
+.back .claim span { color: var(--hot); }
+.back ul { list-style: none; padding: 0; margin: 2.6mm 0 0; font-size: 6.4pt; line-height: 1.35; color: #eadfd2; }
+.back li { position: relative; padding-left: 2.8mm; margin: .7mm 0; }
+.back li::before { content: ""; position: absolute; left: 0; top: 1mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--hot); }
+.back .web { margin-top: 2.2mm; font-size: 6.6pt; font-weight: 700; color: #fff; letter-spacing: .02em; }
+.back .qr { background: #fff; border-radius: 1.6mm; padding: 1.3mm 1.3mm .9mm; }
+.back .qr svg { display: block; width: 100%; height: auto; }
+.back .qr small { display: block; text-align: center; font-size: 4.9pt; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); margin-top: .7mm; }
+.back .qr .ph { aspect-ratio: 1; border: .3mm dashed #b8aa9b; border-radius: 1mm; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 4.6pt; line-height: 1.3; color: var(--muted); padding: 1.2mm; }
+
+/* ---------- Druckseiten ---------- */
+#print { display: none; }
+.pg-a4 { width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff; }
+.pg-a4 .grid { position: absolute; left: 20mm; top: 11mm; display: grid; grid-template-columns: 85mm 85mm; grid-auto-rows: 55mm; }
+.pg-a4 .mk { position: absolute; background: #000; }
+.pg-a4 .lbl { position: absolute; left: 22mm; top: 4.6mm; font-size: 6.5pt; color: #777; }
+.pg-druck { width: 91mm; height: 61mm; overflow: hidden; break-after: page; }
+body.printing #ui, body.render #ui { display: none; }
+body.printing #print, body.render #print { display: block; }
+@media print { #ui { display: none !important; } #print { display: block !important; } }
+</style>
+</head>
+<body>
+<div id="ui">
+  <h1>Visitenkarten <span>Editor</span></h1>
+  <p class="intro">Daten eintragen, Vorschau prüfen, drucken. Alles bleibt nur hier in deinem Browser gespeichert und wird nirgends hochgeladen. Der QR-Code auf der Rückseite speichert den Kontakt direkt im Handy des Kunden.</p>
+  <div class="form">
+    <fieldset><legend>Fabian</legend>
+      <label>Name<input data-k="fabian.name" autocomplete="off"></label>
+      <label>Telefon / WhatsApp<input data-k="fabian.tel" placeholder="+43 660 1234567" inputmode="tel" autocomplete="off"></label>
+      <label>E-Mail<input data-k="fabian.mail" placeholder="name@beispiel.at" inputmode="email" autocomplete="off"></label>
+    </fieldset>
+    <fieldset><legend>Lukas</legend>
+      <label>Name<input data-k="lukas.name" autocomplete="off"></label>
+      <label>Telefon / WhatsApp<input data-k="lukas.tel" placeholder="+43 660 1234567" inputmode="tel" autocomplete="off"></label>
+      <label>E-Mail<input data-k="lukas.mail" placeholder="name@beispiel.at" inputmode="email" autocomplete="off"></label>
+    </fieldset>
+    <fieldset><legend>Für beide</legend>
+      <label>Website<input data-k="web" placeholder="www.eure-seite.at" autocomplete="off"></label>
+      <label>Region<input data-k="region" autocomplete="off"></label>
+      <label>Untertitel<input data-k="tagline" autocomplete="off"></label>
+    </fieldset>
+  </div>
+  <div class="btns">
+    <button class="red" data-print="a4">A4-Bogen drucken (10 Karten pro Seite)</button>
+    <button data-print="druck">Druckerei-PDF (91 × 61 mm mit Beschnitt)</button>
+    <button class="ghost" id="reset">Alles zurücksetzen</button>
+    <span id="saved">Gespeichert</span>
+  </div>
+  <p class="hint"><b>Zu Hause:</b> „A4-Bogen drucken“, im Druckdialog <b>Skalierung 100 %</b> (nicht „An Seite anpassen“), <b>Ränder: keine</b>, <b>Hintergrundgrafiken an</b>. Doppelseitig über die lange Kante, auf dickem Papier (250–300 g). Dann an den Schnittmarken schneiden.<br><b>Druckerei</b> (z. B. Flyeralarm, Vistaprint, Copyshop): „Druckerei-PDF“, im Druckdialog als Ziel <b>„Als PDF speichern“</b>. Ergibt 4 Seiten: Fabian vorne, Fabian hinten, Lukas vorne, Lukas hinten. Format 85 × 55 mm, 3 mm Beschnitt, 300 g matt.</p>
+  <div class="preview" id="preview"></div>
+</div>
+<div id="print"></div>
+
+<script>
+/*QR*/
+</script>
+<script>
+(function () {
+  const KEY = 'lokal-kontakt-v1';
+  const DEF = {
+    fabian: { name: 'Fabian Spenger', tel: '', mail: '' },
+    lukas: { name: 'Lukas Glawar-Barth', tel: '', mail: '' },
+    web: '', region: 'Graz & Umgebung', tagline: 'Websites & Coaching für Lokale',
+  };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  function load() {
+    const d = clone(DEF);
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s) for (const k of Object.keys(d)) {
+        if (typeof d[k] === 'object') Object.assign(d[k], s[k] || {});
+        else if (typeof s[k] === 'string') d[k] = s[k];
+      }
+    } catch (e) {}
+    return d;
+  }
+  let D = load();
+  const get = (path) => path.split('.').reduce((o, k) => o[k], D);
+  const set = (path, v) => { const ks = path.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], D)[last] = v; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const webShow = (w) => w.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const webUrl = (w) => (/^https?:\/\//i.test(w) ? w : 'https://' + w);
+
+  const ICON = {
+    tel: '<svg viewBox="0 0 24 24"><path d="M5 3h3.5l1.6 4.4-2.2 1.4a11.5 11.5 0 0 0 7.3 7.3l1.4-2.2L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  };
+
+  function vcard(p) {
+    if (!p.tel && !p.mail) return '';
+    const parts = p.name.trim().split(/\s+/);
+    const first = parts.shift() || '';
+    const last = parts.join(' ');
+    const L = ['BEGIN:VCARD', 'VERSION:3.0', `N:${last};${first};;;`, `FN:${p.name.trim()}`, 'TITLE:Websites & Coaching'];
+    if (p.tel) L.push('TEL;TYPE=CELL:' + p.tel.replace(/[^\d+]/g, ''));
+    if (p.mail) L.push('EMAIL:' + p.mail.trim());
+    if (D.web) L.push('URL:' + webUrl(D.web.trim()));
+    L.push('END:VCARD');
+    return L.join('\n');
+  }
+  function qrSvg(text) {
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const qr = qrcode(0, 'M');
+    qr.addData(text, 'Byte');
+    qr.make();
+    const n = qr.getModuleCount();
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#1d1a17"/></svg>`;
+  }
+
+  function front(p) {
+    const line = (icon, v) => `<div>${ICON[icon]}${v ? esc(v) : '<span class="empty"></span>'}</div>`;
+    return `<div class="card front"><div class="bar"></div><div class="amp">&amp;</div><div class="in">
+      <div class="tag">${esc(D.tagline)}</div>
+      <div class="name">${esc(p.name)}</div>
+      <div class="role">Websites · Google-Profil · Coaching</div>
+      <div class="contact">${line('tel', p.tel)}${line('mail', p.mail)}${D.web ? line('web', webShow(D.web)) : ''}${D.region ? line('pin', D.region) : ''}</div>
+    </div></div>`;
+  }
+  function back(p) {
+    const vc = vcard(p);
+    const qr = vc ? qrSvg(vc) : '<div class="ph">QR-Code erscheint, sobald Telefon oder E-Mail eingetragen ist</div>';
+    return `<div class="card back"><div class="in">
+      <div><div class="claim">Mehr Gäste über<br><span>Google &amp; Handy.</span></div>
+        <ul><li>Websites für Lokale, in 7 Tagen online</li><li>Google-Profil, Fotos &amp; Bewertungen</li><li>Coaching: selbst aktuell bleiben</li></ul>
+        ${D.web ? `<div class="web">${esc(webShow(D.web))}</div>` : ''}</div>
+      <div class="qr">${qr}<small>Kontakt speichern</small></div>
+    </div></div>`;
+  }
+
+  const people = () => [D.fabian, D.lukas];
+
+  function renderPreview() {
+    const el = document.getElementById('preview');
+    el.innerHTML = people().map((p) =>
+      `<div><div class="cap">${esc(p.name)} · Vorderseite</div><div class="zoom">${front(p)}</div></div>` +
+      `<div><div class="cap">${esc(p.name)} · Rückseite</div><div class="zoom">${back(p)}</div></div>`).join('');
+  }
+
+  function marks() {
+    const m = [];
+    const xs = [20, 105, 190], ys = [11, 66, 121, 176, 231, 286];
+    for (const x of xs) {
+      m.push(`<div class="mk" style="left:${x - 0.1}mm;top:5mm;width:.2mm;height:5mm"></div>`);
+      m.push(`<div class="mk" style="left:${x - 0.1}mm;top:287mm;width:.2mm;height:5mm"></div>`);
+    }
+    for (const y of ys) {
+      m.push(`<div class="mk" style="top:${y - 0.1}mm;left:13mm;width:5mm;height:.2mm"></div>`);
+      m.push(`<div class="mk" style="top:${y - 0.1}mm;left:192mm;width:5mm;height:.2mm"></div>`);
+    }
+    return m.join('');
+  }
+
+  function buildPrint(mode) {
+    const out = document.getElementById('print');
+    out.className = mode === 'druck' ? 'bleed' : '';
+    let html = '';
+    for (const p of people()) {
+      for (const [side, fn] of [['Vorderseite', front], ['Rückseite', back]]) {
+        if (mode === 'druck') {
+          html += `<div class="pg-druck">${fn(p)}</div>`;
+        } else {
+          const card = fn(p);
+          html += `<div class="pg-a4"><div class="lbl">${esc(p.name)} · ${side}${side === 'Rückseite' ? ' · auf die Rückseite des vorigen Blatts drucken (lange Kante)' : ''}</div>${marks()}<div class="grid">${card.repeat(10)}</div></div>`;
+        }
+      }
+    }
+    out.innerHTML = html;
+    let st = document.getElementById('pagesize');
+    if (!st) { st = document.createElement('style'); st.id = 'pagesize'; document.head.appendChild(st); }
+    st.textContent = mode === 'druck' ? '@page { size: 91mm 61mm; margin: 0; }' : '@page { size: A4; margin: 0; }';
+  }
+
+  // Formular
+  const savedEl = document.getElementById('saved');
+  let t;
+  document.querySelectorAll('input[data-k]').forEach((inp) => {
+    inp.value = get(inp.dataset.k);
+    inp.addEventListener('input', () => {
+      set(inp.dataset.k, inp.value);
+      try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {}
+      savedEl.classList.add('on'); clearTimeout(t); t = setTimeout(() => savedEl.classList.remove('on'), 1200);
+      renderPreview();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('Alle Eingaben löschen?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    D = clone(DEF);
+    document.querySelectorAll('input[data-k]').forEach((inp) => (inp.value = get(inp.dataset.k)));
+    renderPreview();
+  });
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
+    buildPrint(b.dataset.print);
+    document.body.classList.add('printing');
+    setTimeout(() => { window.print(); document.body.classList.remove('printing'); }, 60);
+  }));
+
+  renderPreview();
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'a4' || mode === 'druck') { buildPrint(mode); document.body.classList.add('render'); }
+})();
+</script>
+</body>
+</html>
