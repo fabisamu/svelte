@@ -3,6 +3,9 @@ export const W = 780, H = 1688, BAR = 172;
 const DISPLAY = 'Gabarito, sans-serif', TEXT = 'Figtree, sans-serif';
 const INK = '#1b1b22', MUTE = '#6a6a76', PAPER = '#ffffff';
 
+// Ältere iPhones (vor iOS 16) kennen roundRect noch nicht
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 export function fit(g, text, max, size, weight, family) {
   do { g.font = `${weight} ${size}px ${family}`; if (g.measureText(text).width <= max) break; size -= 2; } while (size > 14);

@@ -10,7 +10,7 @@ export const POSE = {
   heroSchmal: { t: [1.75, 2.85, 1], yaw: .42, pitch: .17, w: 9.9, h: 9 },
   tour: { t: [3.95, 3, 2.35], yaw: -.2, pitch: .015, w: 4.1, h: 6.7 },
   planer: { t: [1.05, 3.45, .9], yaw: .24, pitch: .17, w: 13, h: 11.4 },
-  planerSchmal: { t: [1.55, 3.4, 1], yaw: .34, pitch: .16, w: 11.6, h: 11 },
+  planerSchmal: { t: [1.4, 3.85, 1], yaw: .3, pitch: .16, w: 12.2, h: 11.5 },
 };
 
 export function createScene(cv, { small = false, still = false, dpr } = {}) {
@@ -95,5 +95,5 @@ export function createScene(cv, { small = false, still = false, dpr } = {}) {
     if (dirty || (spot && puls > 0 && !still)) { compose(sg, page, { scroll, farbe: akt.f, spot: spot && { x: spot.x, y: spot.y }, puls, welle: .5 + .5 * Math.sin(t * 4.5), uhr }); st.needsUpdate = true; dirty = false; }
   }
   const pv = new THREE.Vector3(); function project(k) { const q = ANKER[k]; if (!q || F[k].userData.s < .55) return null; pv.set(...q).project(cam); return { x: (pv.x * .5 + .5) * vw, y: (-pv.y * .5 + .5) * vh }; }
-  return { R, S, cam, u, foods, photos, portraet, setLokal, setDpr: (d) => { dpr = d; }, setFeatures, setSpot, setEvening, view, resize, step, project, render: () => R.render(S, cam), redraw: () => { const a2 = akt; akt = {}; setLokal({ name: a2.n, typ: a2.typ, farbe: a2.f }); } };
+  return { R, S, cam, u, foods, photos, wolken: (an) => clouds.forEach((c) => (c.visible = an)), portraet, setLokal, setDpr: (d) => { dpr = d; }, setFeatures, setSpot, setEvening, view, resize, step, project, render: () => R.render(S, cam), redraw: () => { const a2 = akt; akt = {}; setLokal({ name: a2.n, typ: a2.typ, farbe: a2.f }); } };
 }

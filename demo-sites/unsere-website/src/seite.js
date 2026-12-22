@@ -20,7 +20,7 @@ const paketKarte = (p) => `<article class="paket${p.tipp ? ' paket-tipp' : ''}" 
 
 const wahl = (art, name, o) => `<label class="wahl">
   <input type="${art}" name="${name}" value="${o.id}" id="${name}-${o.id}"${o.an ? ' checked' : ''}>
-  <span class="wahl-text"><b>${o.name}</b>${o.satz ? `<small>${o.satz}</small>` : ''}</span>
+  <span class="wahl-text"><b>${o.name}${o.marke ? ` <em>${o.marke}</em>` : ''}</b>${o.satz ? `<small>${o.satz}</small>` : ''}</span>
   <span class="wahl-preis">${o.preisText}</span></label>`;
 
 const schritte = [
@@ -62,6 +62,7 @@ export const body = () => `
 
 <main>
 <section class="buehne" id="start">
+  <div class="rahmen">
   <div class="stage" id="stage-hero">
     <div class="slot slot-hero" data-slot="hero"></div><div class="slot slot-tour" data-slot="tour"></div>
     <img class="poster" src="%%POSTER%%" alt="3D-Modell: ein Café mit rot-weißer Markise, davor ein großes Handy mit der Website des Cafés">
@@ -69,7 +70,7 @@ export const body = () => `
   <div class="hero">
     <div class="hero-text">
       <h1>Ihre Website. In&nbsp;7&nbsp;Tagen online.</h1>
-      <p>Für Lokale, Cafés und kleine Restaurants in ${esc(KONTAKT.region)}: am Handy schön, mit Speisekarte, Öffnungszeiten und Anruf-Button. Und bei Google gut zu finden.</p>
+      <p>Für Lokale, Cafés und kleine Restaurants in ${esc(KONTAKT.region)}<span class="lang">: am Handy schön, mit Speisekarte, Öffnungszeiten und Anruf-Button. Und bei Google gut zu finden</span>.</p>
       <div class="hero-knoepfe"><a class="knopf knopf-haupt" href="#planer">Preis berechnen</a><a class="knopf knopf-hell" href="#pakete">Pakete ansehen</a></div>
       <p class="sicher">${haken}<span>Sie zahlen erst, wenn Ihnen der Entwurf gefällt.</span></p>
     </div>
@@ -82,7 +83,9 @@ export const body = () => `
   </div>
   <div class="tour">
     <h2>Vier Fragen, die Ihre Gäste am Handy haben</h2>
-    ${tour.map(([k, f, t]) => `<div class="tour-schritt" data-spot="${k}"><div><h3>${f}</h3><p>${t}</p></div></div>`).join('')}
+    <ul class="tour-karten">${tour.map(([k, f, t], i) => `<li class="tour-schritt${i ? '' : ' an'}" data-spot="${k}"><h3>${f}</h3><p>${t}</p></li>`).join('')}</ul>
+    <div class="tour-punkte">${tour.map(([, f], i) => `<button type="button" data-tour="${i}" aria-label="Frage ${i + 1}: ${f}"></button>`).join('')}</div>
+  </div>
   </div>
 </section>
 
@@ -95,29 +98,31 @@ export const body = () => `
 </div></section>
 
 <section class="planer" id="planer">
+  <div class="planer-kopf"><h2>Stellen Sie Ihr Paket zusammen</h2><p>Was Sie auswählen, erscheint sofort im Modell und im Preis.</p></div>
   <div class="stage" id="stage-planer"><div class="slot slot-planer" data-slot="planer"></div><img class="poster" src="%%POSTER%%" alt=""><div class="schilder" id="schilder" aria-hidden="true"></div></div>
   <form class="regler" id="regler" autocomplete="off">
-    <h2>Stellen Sie Ihr Paket zusammen</h2>
-    <p>Was Sie auswählen, erscheint sofort im Modell und im Preis.</p>
-    <fieldset><legend>Website</legend>
-      ${PAKETE.map((p) => wahl('radio', 'paket', { ...p, an: p.id === 'standard', satz: p.tipp ? `${p.tipp}. ${p.satz}` : p.satz, preisText: nb(p.preis) })).join('')}
+    <div class="reiter" id="reiter" role="group" aria-label="Schritte im Preisrechner">${[['paket', 'Website'], ['betreuung', 'Betreuung'], ['extra', 'Extras'], ['coaching', 'Coaching'], ['uebersicht', 'Übersicht']].map(([k, n]) => `<button type="button" data-gehe="${k}">${n}</button>`).join('')}</div>
+    <div class="felder">
+    <fieldset data-schritt="paket"><legend>Welche Website passt zu Ihnen?</legend>
+      ${PAKETE.map((p) => wahl('radio', 'paket', { ...p, an: p.id === 'standard', marke: p.tipp ? 'Empfehlung' : '', preisText: nb(p.preis) })).join('')}
       ${wahl('radio', 'paket', { id: 'keine', name: 'Nur Coaching', satz: 'Auch ohne Website von uns buchbar.', preisText: '' })}
     </fieldset>
-    <fieldset data-nur-website><legend>Betreuung</legend>
+    <fieldset data-schritt="betreuung"><legend>Wer betreut die Seite danach?</legend>
       ${BETREUUNG.map((b, i) => wahl('radio', 'betreuung', { ...b, an: !i, preisText: `${nb(b.preis)}<small>pro Monat</small>` })).join('')}
       <p class="hinweis">Mindestlaufzeit 6 Monate, danach monatlich kündbar.</p>
     </fieldset>
-    <fieldset data-nur-website><legend>Extras</legend>
+    <fieldset data-schritt="extra"><legend>Möchten Sie Extras dazu?</legend>
       ${EXTRAS.map((e) => wahl('checkbox', 'extra', { ...e, preisText: `${e.ab ? 'ab ' : ''}${nb(e.preis)}` })).join('')}
-      <p class="hinweis" data-ab-standard>Eine QR-Speisekarte und Fotos vor Ort sind in Ihrem Paket schon dabei. Aufsteller und neue Fotos kommen zusätzlich dazu.</p>
+      <p class="hinweis" data-ab-standard>QR-Speisekarte und Fotos vor Ort sind in Ihrem Paket schon dabei. Aufsteller und neue Fotos kommen zusätzlich dazu.</p>
     </fieldset>
-    <fieldset><legend>Coaching</legend>
+    <fieldset data-schritt="coaching"><legend>Welches Coaching passt zu Ihnen?</legend>
       ${wahl('radio', 'coaching', { id: 'kein', name: 'Kein zusätzliches Coaching', satz: '<span id="coaching-hinweis">1 Stunde ist in Ihrem Paket schon dabei.</span>', preisText: '', an: true })}
       ${COACHING.map((c) => wahl('radio', 'coaching', { ...c, preisText: nb(c.preis) })).join('')}
     </fieldset>
-    <div class="auswahl"><h3>Ihre Auswahl</h3><dl id="auswahl-liste"></dl><p id="auswahl-text"></p></div>
+    <div class="auswahl" data-schritt="uebersicht"><h3>Ihre Auswahl</h3><dl id="auswahl-liste"></dl><p id="auswahl-text"></p></div>
+    </div>
     <div class="summe"><div class="summe-zahlen" aria-live="polite"><p><span>Einmalig</span><strong id="summe-einmalig">690&nbsp;€</strong></p><p id="summe-monat-zeile"><span>Pro Monat</span><strong id="summe-monat">29&nbsp;€</strong></p></div>
-      <a class="knopf knopf-haupt" href="#kontakt">Anfragen</a></div>
+      <button class="knopf knopf-haupt" type="button" id="weiter" hidden>Weiter</button><a class="knopf knopf-haupt" id="anfragen" href="#anfrage">Anfragen</a></div>
   </form>
 </section>
 
@@ -149,7 +154,7 @@ export const body = () => `
 
 <section class="wir" id="wir"><div class="breit wir-innen">
   <div class="figuren"><img src="%%PORTRAET0%%" width="300" height="300" alt=""><img src="%%PORTRAET1%%" width="300" height="300" alt=""></div>
-  <div><h2>Zwei Studenten, zwei Ansprechpartner</h2><p>Wir sind Fabian Spenger und Lukas Glawar-Barth und machen Websites und Online-Auftritte für Lokale. Persönlich, aus der Gegend und mit festen Preisen. Sie haben immer mit uns beiden zu tun, nie mit einem Callcenter.</p></div>
+  <div><h2>Zwei Studenten, zwei Ansprechpartner</h2><p>Wir sind Fabian Spenger und Lukas <span class="ganz">Glawar-Barth</span> und machen Websites und Online-Auftritte für Lokale. Persönlich, aus der Gegend und mit festen Preisen. Sie haben immer mit uns beiden zu tun, nie mit einem Callcenter.</p></div>
 </div></section>
 
 <section class="fragen" id="fragen"><div class="breit fragen-innen">
@@ -161,7 +166,7 @@ export const body = () => `
   <div><h2>Reden wir über Ihr Lokal</h2><p>Rufen Sie uns an oder schreiben Sie uns. Das Kennenlernen und der Entwurf kosten Sie nichts, solange Sie ihn nicht freigeben.</p>
     <ul class="personen">${KONTAKT.personen.map(person).join('')}</ul>
     <p class="mail">E-Mail: ${KONTAKT.mail ? `<a href="mailto:${esc(KONTAKT.mail)}">${esc(KONTAKT.mail)}</a>` : offen('', 'Adresse')}</p></div>
-  <div class="brief"><label for="nachricht">Ihre Nachricht, aus dem Preisrechner vorbereitet</label>
+  <div class="brief" id="anfrage"><label for="nachricht">Ihre Nachricht, aus dem Preisrechner vorbereitet</label>
     <textarea id="nachricht" name="nachricht" rows="13"></textarea>
     <div class="brief-knoepfe">${KONTAKT.whatsapp ? '<a class="knopf knopf-haupt" id="per-whatsapp" target="_blank" rel="noopener" href="#kontakt">In WhatsApp öffnen</a>' : ''}${KONTAKT.mail ? '<a class="knopf knopf-rand" id="per-mail" href="#kontakt">Als E-Mail öffnen</a>' : ''}<button class="knopf ${KONTAKT.whatsapp ? 'knopf-rand' : 'knopf-haupt'}" type="button" id="kopieren">Text kopieren</button><button class="knopf knopf-text" type="button" id="neu-fuellen" hidden>Wieder aus dem Preisrechner füllen</button></div>
     <p class="hinweis" id="kopiert" role="status">Der Text wird nicht automatisch verschickt. Sie senden ihn selbst.</p></div>
@@ -179,7 +184,7 @@ export const body = () => `
     <p>Verantwortlich: ${offen(IMPRESSUM.inhaber, 'Name')}. Hosting: ${offen(IMPRESSUM.hosting, 'Anbieter')}. Der Hosting-Anbieter verarbeitet beim Aufruf technisch notwendige Daten wie die IP-Adresse.</p>
     <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Beschwerden nimmt die Österreichische Datenschutzbehörde entgegen.</p></details>
   <p class="klein">Das Lokal im 3D-Modell ist ein erfundenes Beispiel. Kein Versprechen für bestimmte Plätze bei Google oder bestimmte Umsätze.</p>
-  <p class="klein">Spenger &amp; Glawar-Barth, Websites &amp; Coaching für Lokale${LIVE ? '' : ' <span class="fehlt">Entwurf: Kontaktdaten und Impressum fehlen noch</span>'}</p>
+  <p class="klein">Spenger &amp; <span class="ganz">Glawar-Barth</span>, Websites &amp; Coaching für Lokale${LIVE ? '' : ' <span class="fehlt">Entwurf: Kontaktdaten und Impressum fehlen noch</span>'}</p>
 </div></footer>`;
 
 export const head = () => `<title>Websites für Lokale</title>
