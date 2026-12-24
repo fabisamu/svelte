@@ -519,7 +519,7 @@
     h += '</select></span><span>' + esc(L.q3) + '</span><span class="measure" aria-hidden="true"></span></h1>';
     h += '<p class="hint">' + esc(L.hint) + '</p>';
 
-    h += '<div class="genres" role="group" aria-label="' + esc(L.genreLabel) + '">';
+    h += '<div class="genres" data-city="' + esc(state.city) + '" role="group" aria-label="' + esc(L.genreLabel) + '">';
     h += '<button type="button" class="gchip" id="g-all" data-action="genre" data-genre="all" aria-pressed="' + (state.genre === 'all') + '">' + esc(L.all) + '</button>';
     cityGenres().forEach(function (g) {
       h += '<button type="button" class="gchip" id="g-' + g + '" style="--g:var(--g-' + g + ')" data-action="genre" data-genre="' + g + '" aria-pressed="' + (state.genre === g) + '"><i></i>' + esc(L.genres[g]) + '</button>';
@@ -749,7 +749,7 @@
     h += '<h2 id="dlg-title">' + esc(L.authTitle[d.reason]) + '</h2><p>' + esc(L.authText[d.reason]) + '</p>';
     h += '<form id="authForm" novalidate>' +
       '<div class="field"><label for="auth-email">' + esc(L.emailLabel) + '</label>' +
-      '<input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" value="' + esc(d.email || '') + '" aria-describedby="auth-email-err"' + (d.errEmail ? ' aria-invalid="true"' : '') + '>' +
+      '<input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="' + esc(d.email || '') + '" aria-describedby="auth-email-err"' + (d.errEmail ? ' aria-invalid="true"' : '') + '>' +
       '<p class="err" id="auth-email-err">' + (d.errEmail ? esc(L.errEmail) : '') + '</p></div>' +
       '<div class="field"><label for="auth-birth">' + esc(L.birthLabel) + '</label>' +
       '<input class="input" id="auth-birth" name="birthdate" type="date" autocomplete="bday" min="1900-01-01" max="' + esc(DATA.today) + '" value="' + esc(d.birth || '') + '" aria-describedby="auth-birth-help auth-birth-err"' + (d.errBirth ? ' aria-invalid="true"' : '') + '>' +
@@ -791,7 +791,7 @@
       }).join('') + '</div>';
     }
     h += '<form class="chatform" id="chatForm"><label class="sr" for="chat-input">' + esc(L.aiPlaceholder) + '</label>' +
-      '<input class="input" id="chat-input" maxlength="1000" autocomplete="off" placeholder="' + esc(L.aiPlaceholder) + '" value="' + esc(a.draft) + '">' +
+      '<input class="input" id="chat-input" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="' + esc(L.aiPlaceholder) + '" value="' + esc(a.draft) + '">' +
       '<button type="submit" class="primary hot" id="chat-send"' + (a.busy ? ' disabled' : '') + '>' + esc(L.aiSend) + '</button></form>';
     h += '<p class="fine" style="margin:.5rem 0 0">' + esc(L.aiFine) + (a.left !== null ? ' ' + esc(L.aiLeft(a.left)) + '.' : '') + '</p>';
     h += '<div class="chatfine"><button type="button" class="linkbtn" data-action="ai-clear">' + esc(L.aiClear) + '</button>' +
@@ -905,6 +905,7 @@
   }
   function render() {
     var v = state.view, keep = document.activeElement && document.activeElement.id;
+    var strip = app.querySelector('.genres'), stripX = strip && strip.getAttribute('data-city') === state.city ? strip.scrollLeft : 0;
     renderChrome();
     if (!DATA) {
       app.innerHTML = state.loadError
@@ -920,7 +921,7 @@
     else if (v.type === 'premium') app.innerHTML = viewPremium();
     else if (v.type === 'account') app.innerHTML = viewAccount();
     else if (v.type === 'legal') app.innerHTML = viewLegal(v.page);
-    else { state.view = { type: 'list' }; app.innerHTML = viewList(); fitPicks(); }
+    else { state.view = { type: 'list' }; app.innerHTML = viewList(); fitPicks(); app.querySelector('.genres').scrollLeft = stripX; }
     state.just = null;
     renderLayer();
     if (keep && !state.dialog && !gateShown()) focusId(keep);
@@ -1082,6 +1083,8 @@
   }
 
   /* ---------- Ereignisse ---------- */
+  // iOS Safari wendet :active erst an, wenn die Seite auf touchstart hört
+  document.addEventListener('touchstart', function () {}, { passive: true });
   document.addEventListener('click', function (evt) {
     var el = evt.target.closest ? evt.target.closest('[data-action]') : null;
     if (!el) return;
