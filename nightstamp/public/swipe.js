@@ -24,7 +24,8 @@
 
   /* opts.list()        → Karten in Reihenfolge: [{id, html, tilt}]
      opts.commit(id,d)  ← gewischt: 1 rechts, -1 links
-     opts.changed()     ← oberste Karte ist eine andere */
+     opts.changed()     ← oberste Karte ist eine andere
+     opts.plain         → ohne Stempel, beide Richtungen sind gleich (Spielkarten) */
   function deck(el, opts) {
     var DEPTH = 4, k = 0, stopK = null, drag = null, busy = false;
 
@@ -81,7 +82,7 @@
       card.setAttribute('inert', '');
       card.style.zIndex = 20;
       if (calm.matches) { card.remove(); return; }
-      var stamped = dir > 0, hold = stamped ? 260 : 0, far = dir * (w * 0.5 + el.clientWidth * 0.75);
+      var stamped = dir > 0 && !opts.plain, hold = stamped ? 260 : 0, far = dir * (w * 0.5 + el.clientWidth * 0.75);
       var T = function (a, b, c) { return 'translate3d(' + a + 'px,' + b + 'px,0) rotate(' + c + 'deg)'; };
       // Der Stempel sitzt kurz, bevor das Plakat verschwindet
       var frames = stamped
@@ -95,7 +96,7 @@
       var card = top();
       if (!card || busy) return false;
       var id = card.getAttribute('data-id');
-      if (dir > 0) {
+      if (dir > 0 && !opts.plain) {
         card.style.setProperty('--yes', 1);
         card.classList.add('stamped');
         buzz(18);
@@ -165,7 +166,7 @@
       place(drag.card, dx, dy * 0.45, drag.side * dx / w * 16);
       setK(Math.min(1, Math.abs(dx) / (w * 0.55)));
       var past = dx > w * 0.3 ? 1 : dx < -w * 0.3 ? -1 : 0;
-      if (past !== drag.past) { if (past) buzz(8); drag.past = past; }
+      if (past !== drag.past) { if (past && !opts.plain) buzz(8); drag.past = past; }
     });
     function release(evt, cancelled) {
       if (!drag || evt.pointerId !== drag.id) return;

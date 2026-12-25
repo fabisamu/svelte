@@ -1,6 +1,6 @@
 // Nightstamp – Server
-// Liefert die Website aus und stellt die API bereit: Konten (E-Mail-Link, Alterspruefung),
-// Zusagen, Live-Meldungen, Erinnerungen, KI-Assistent (Claude) und Zahlung (Stripe Checkout).
+// Liefert die Website aus und stellt die API bereit: Konten (E-Mail-Link, Alterspruefung, Name und
+// Geschlecht), Freunde, Zusagen, Live-Meldungen, Erinnerungen, KI-Assistent (Claude) und Zahlung (Stripe Checkout).
 // Geheimnisse (API-Schluessel) bleiben hier am Server und erreichen nie den Browser.
 
 import http from 'node:http';
@@ -86,6 +86,7 @@ function readJson(file) {
 }
 const VENUE_DATA = readJson('venues.json');
 const EVENT_DATA = readJson('events.json');
+const GAMES = readJson('games.json').games;
 const VENUES = new Map(VENUE_DATA.venues.map((v) => [v.id, v]));
 const EVENTS = new Map(EVENT_DATA.events.filter((e) => VENUES.has(e.venue)).map((e) => [e.id, e]));
 
@@ -129,6 +130,31 @@ function save() {
 }
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const newToken = () => crypto.randomBytes(32).toString('base64url');
+
+/* ---------- Profil: Name, Geschlecht, Freundescode ---------- */
+// Andere Mitglieder sehen von einer Person nur Name und Geschlecht. E-Mail-Adresse, Alter und
+// alles andere bleiben privat. Zusagen sehen nur bestaetigte Freunde, und nur wenn die Person das erlaubt.
+const GENDERS = { m: 'Mann', w: 'Frau', d: 'Divers' };
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const CODE_RE = /^(?=.*[2-9])(?=.*[A-Z])[A-HJ-NP-Z2-9]{6}$/;
+function newCode() {
+	for (;;) {
+		let c = '';
+		for (const b of crypto.randomBytes(6)) c += CODE_CHARS[b % CODE_CHARS.length];
+		if (CODE_RE.test(c) && !Object.values(db.users).some((u) => u.code === c)) return c;
+	}
+}
+function ensureSocial(u) {
+	u.friends ||= {};
+	u.reqIn ||= {};
+	u.reqOut ||= {};
+	u.blocked ||= {};
+	if (!u.code) u.code = newCode();
+	if (typeof u.findable !== 'boolean') u.findable = false;
+	if (typeof u.shareGoing !== 'boolean') u.shareGoing = true;
+	return u;
+}
+for (const u of Object.values(db.users)) ensureSocial(u);
 
 function userByEmail(email) {
 	return Object.values(db.users).find((u) => u.email === email) || null;
@@ -234,6 +260,25 @@ function ageOn(birth) {
 	const [ty, tm, td] = today().split('-').map(Number);
 	return ty - y - (tm < m || (tm === m && td < d) ? 1 : 0);
 }
+/** Vor- oder Spitzname: 2 bis 24 Zeichen, beginnt mit einem Buchstaben; Ziffern, Leerzeichen, Punkt, Bindestrich, Apostroph erlaubt. */
+function cleanName(raw) {
+	const s = String(raw || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+	if (s.length < 2 || s.length > 24 || !/^\p{L}[\p{L}\p{M}\p{N} .'’-]*$/u.test(s)) throw new HttpError(400, 'bad_name');
+	return s;
+}
+function cleanGender(g) {
+	if (!Object.hasOwn(GENDERS, g)) throw new HttpError(400, 'bad_gender');
+	return g;
+}
+/** Fuer die Suche: Kleinbuchstaben, ohne Akzente (Zoe findet Zoë). */
+function fold(s) {
+	return String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+function needProfile(req) {
+	const u = needUser(req);
+	if (!u.name || !u.gender) throw new HttpError(409, 'profile_required');
+	return u;
+}
 
 /* ---------- Live-Andrang ---------- */
 const LEVELS = ['quiet', 'good', 'full', 'queue'];
@@ -260,6 +305,12 @@ function publicUser(u) {
 	}
 	return {
 		email: u.email,
+		name: u.name || '',
+		gender: u.gender || null,
+		needsProfile: !u.name || !u.gender,
+		code: u.code,
+		findable: !!u.findable,
+		shareGoing: !!u.shareGoing,
 		adult: !!u.adult,
 		studentEligible: isStudentEmail(u.email),
 		premium: isPremium(u) ? { plan: u.premium.plan, until: u.premium.until, renews: !!u.premium.renews } : null,
@@ -269,21 +320,46 @@ function publicUser(u) {
 		reports: mine
 	};
 }
+/** Was andere ueber eine Person erfahren: nur Name und Geschlecht (die ID ist zufaellig und sagt nichts). */
+function person(x) {
+	return { id: x.id, name: x.name, gender: x.gender };
+}
+function byName(a, b) {
+	return a.name.localeCompare(b.name, 'de');
+}
+/** Freunde, Anfragen und Blockierungen der Person, die gerade angemeldet ist. */
+function socialFor(u) {
+	if (!u) return null;
+	const going = {};
+	for (const [eid, list] of Object.entries(db.going)) for (const id of list) (going[id] ||= []).push(eid);
+	const people = (map) => Object.keys(map).map((id) => db.users[id]).filter((x) => x && x.name);
+	return {
+		friends: people(u.friends)
+			.map((x) => ({ ...person(x), going: x.shareGoing ? going[x.id] || [] : [] }))
+			.sort(byName),
+		incoming: people(u.reqIn).map(person),
+		outgoing: people(u.reqOut).map(person),
+		blocked: people(u.blocked).map(person)
+	};
+}
 function dataPayload(u) {
 	const prem = isPremium(u);
+	const events = upcomingEvents();
 	return {
 		today: today(),
 		updated: EVENT_DATA.updated,
 		cities: VENUE_DATA.cities,
 		venues: VENUE_DATA.venues,
-		events: upcomingEvents().map((e) => {
+		events: events.map((e) => {
 			const lv = liveFor(e);
 			return { ...e, going: goingCount(e.id), liveNight: !!lv, live: lv && prem ? lv : null };
 		}),
+		stats: { events: events.length, clubs: VENUES.size, cities: VENUE_DATA.cities.length, members: Object.keys(db.users).length },
 		features: { ai: !!anthropic, pay: !!stripe, aiFree: AI_FREE_PER_DAY, aiPremium: AI_PREMIUM_PER_DAY },
 		prices: Object.fromEntries(Object.entries(PLANS).map(([k, p]) => [k, { cents: p.cents, student: p.student }])),
 		operator: OPERATOR,
-		me: publicUser(u)
+		me: publicUser(u),
+		social: socialFor(u)
 	};
 }
 
@@ -295,32 +371,58 @@ async function sendMail(to, subject, text) {
 }
 
 /* ---------- Konto ---------- */
+/**
+ * Registrieren (mode "register": Name, Geschlecht, E-Mail, Geburtsdatum) oder Anmelden (mode "login": nur E-Mail).
+ * In beiden Faellen kommt ein Link per E-Mail; erst er legt das Konto an bzw. meldet an.
+ */
 async function authStart(req, res) {
 	const b = await readJsonBody(req);
+	const login = b.mode === 'login';
 	const email = String(b.email || '').trim().toLowerCase();
-	const birth = String(b.birthdate || '');
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) throw new HttpError(400, 'bad_email');
-	if (!/^\d{4}-\d{2}-\d{2}$/.test(birth) || Number.isNaN(Date.parse(birth))) throw new HttpError(400, 'bad_birthdate');
-	if (b.privacy !== true) throw new HttpError(400, 'privacy_required');
-	const age = ageOn(birth);
-	if (age < MIN_AGE || age > 120) throw new HttpError(403, 'too_young');
+	let profile = null;
+	let adult = false;
+	if (!login) {
+		const birth = String(b.birthdate || '');
+		profile = { name: cleanName(b.name), gender: cleanGender(b.gender), findable: b.findable === true };
+		if (!/^\d{4}-\d{2}-\d{2}$/.test(birth) || Number.isNaN(Date.parse(birth))) throw new HttpError(400, 'bad_birthdate');
+		if (b.privacy !== true) throw new HttpError(400, 'privacy_required');
+		const age = ageOn(birth);
+		if (age < MIN_AGE || age > 120) throw new HttpError(403, 'too_young');
+		// Das Geburtsdatum wird nicht gespeichert, nur ob die Person volljaehrig ist.
+		adult = age >= 18;
+	}
 	if (limited('auth:' + clientIp(req), 8, 10 * 60000) || limited('auth:' + email, 4, 10 * 60000)) {
 		throw new HttpError(429, 'slow_down');
 	}
 	if (!mailer && PROD) throw new HttpError(503, 'mail_not_configured');
+	const en = b.lang === 'en';
+
+	if (login && !userByEmail(email)) {
+		// Ohne Konto gibt es keinen Anmeldelink. Die Antwort ist dieselbe, damit niemand
+		// herausfinden kann, welche Adressen ein Konto haben; die Person bekommt einen Hinweis per E-Mail.
+		const sent = await sendMail(
+			email,
+			en ? 'Nightstamp: no account yet' : 'Nightstamp: Noch kein Konto',
+			en
+				? `Hi!\n\nSomeone (hopefully you) wanted to sign in to Nightstamp with this email address. There is no account for it yet.\n\nCreating one takes a minute: ${BASE_URL}\n\nIf this wasn't you, ignore this email.`
+				: `Hallo!\n\nJemand (hoffentlich du) wollte sich mit dieser E-Mail-Adresse bei Nightstamp anmelden. Dazu gibt es aber noch kein Konto.\n\nEins anzulegen dauert eine Minute: ${BASE_URL}\n\nWenn du das nicht warst, ignoriere diese E-Mail.`
+		);
+		if (!sent) console.log('[dev] Kein Konto für ' + email + '. Im Betrieb ginge jetzt ein Hinweis per E-Mail raus.');
+		return send(res, 200, { ok: true, devNoAccount: sent ? undefined : true });
+	}
 
 	const token = newToken();
-	// Das Geburtsdatum wird nicht gespeichert, nur ob die Person volljaehrig ist.
-	db.magic[sha(token)] = { email, adult: age >= 18, exp: Date.now() + 30 * 60000 };
+	db.magic[sha(token)] = { email, adult, profile, exp: Date.now() + 30 * 60000 };
 	save();
 	const link = `${BASE_URL}/?confirm=${token}`;
-	const en = b.lang === 'en';
+	const hi = profile ? (en ? `Hi ${profile.name}!` : `Hallo ${profile.name}!`) : en ? 'Hi!' : 'Hallo!';
 	const sent = await sendMail(
 		email,
-		en ? 'Your Nightstamp sign-in link' : 'Dein Anmeldelink für Nightstamp',
+		en ? (login ? 'Your Nightstamp sign-in link' : 'Confirm your Nightstamp account') : login ? 'Dein Anmeldelink für Nightstamp' : 'Bestätige dein Nightstamp-Konto',
 		en
-			? `Hi!\n\nOpen this link to confirm your email address and sign in to Nightstamp. It is valid for 30 minutes and works once:\n\n${link}\n\nIf you did not ask for this, ignore this email. Nothing will happen.`
-			: `Hallo!\n\nMit diesem Link bestätigst du deine E-Mail-Adresse und meldest dich bei Nightstamp an. Er gilt 30 Minuten und funktioniert einmal:\n\n${link}\n\nWenn du das nicht warst, ignoriere diese E-Mail. Es passiert dann nichts.`
+			? `${hi}\n\nOpen this link to confirm your email address and ${login ? 'sign in to' : 'finish creating your account on'} Nightstamp. It is valid for 30 minutes and works once:\n\n${link}\n\nIf you did not ask for this, ignore this email. Nothing will happen.`
+			: `${hi}\n\nMit diesem Link bestätigst du deine E-Mail-Adresse und ${login ? 'meldest dich bei Nightstamp an' : 'schließt die Anmeldung bei Nightstamp ab'}. Er gilt 30 Minuten und funktioniert einmal:\n\n${link}\n\nWenn du das nicht warst, ignoriere diese E-Mail. Es passiert dann nichts.`
 	);
 	if (!sent) console.log('[dev] Kein SMTP eingerichtet. Anmeldelink für ' + email + ': ' + link);
 	send(res, 200, { ok: true, devLink: sent ? undefined : link });
@@ -336,16 +438,29 @@ async function authConfirm(req, res) {
 		throw new HttpError(400, 'link_invalid');
 	}
 	let u = userByEmail(m.email);
+	const created = !u;
 	if (!u) {
+		if (!m.profile) {
+			save();
+			throw new HttpError(400, 'link_invalid');
+		}
 		u = { id: crypto.randomUUID(), email: m.email, adult: m.adult, createdAt: Date.now(), privacyAt: Date.now(), reminders: {} };
 		db.users[u.id] = u;
+		ensureSocial(u);
 	} else if (m.adult) {
 		u.adult = true;
+	}
+	// Ein bestehendes Profil wird durch eine neue Registrierung nicht ueberschrieben, nur ergaenzt.
+	if (m.profile && (!u.name || !u.gender)) {
+		u.name = m.profile.name;
+		u.gender = m.profile.gender;
+		u.findable = m.profile.findable && !!u.adult;
+		u.privacyAt = Date.now();
 	}
 	const sid = newToken();
 	db.sessions[sha(sid)] = { uid: u.id, exp: Date.now() + 30 * 86400000 };
 	save();
-	send(res, 200, { ok: true, me: publicUser(u) }, { 'Set-Cookie': sessionCookie(sid, 30 * 86400) });
+	send(res, 200, { ok: true, created, me: publicUser(u) }, { 'Set-Cookie': sessionCookie(sid, 30 * 86400) });
 }
 
 async function logout(req, res) {
@@ -358,9 +473,25 @@ async function logout(req, res) {
 
 function exportData(req, res) {
 	const u = needUser(req);
+	const names = (map) =>
+		Object.entries(map || {})
+			.filter(([id]) => db.users[id])
+			.map(([id, at]) => ({ name: db.users[id].name || null, geschlecht: GENDERS[db.users[id].gender] || null, seit: new Date(at).toISOString() }));
 	const out = {
 		hinweis: 'Auskunft nach Art. 15 und 20 DSGVO: alle Daten, die Nightstamp zu deinem Konto gespeichert hat.',
 		konto: { email: u.email, volljaehrig: !!u.adult, erstellt: new Date(u.createdAt).toISOString(), datenschutz_akzeptiert: new Date(u.privacyAt).toISOString() },
+		profil: {
+			name: u.name || null,
+			geschlecht: GENDERS[u.gender] || null,
+			freundescode: u.code,
+			in_suche_auffindbar: !!u.findable,
+			freunde_sehen_meine_zusagen: !!u.shareGoing,
+			fuer_andere_sichtbar: 'Name und Geschlecht'
+		},
+		freunde: names(u.friends),
+		anfragen_erhalten: names(u.reqIn),
+		anfragen_gesendet: names(u.reqOut),
+		blockiert: names(u.blocked),
 		premium: u.premium ? { plan: u.premium.plan, bis: new Date(u.premium.until).toISOString(), verlaengert_sich: !!u.premium.renews } : null,
 		stripe_kundennummer: u.stripeCustomer || null,
 		zusagen: Object.keys(db.going).filter((id) => db.going[id].includes(u.id)),
@@ -391,10 +522,186 @@ async function deleteAccount(req, res) {
 	for (const id of Object.keys(db.going)) db.going[id] = db.going[id].filter((x) => x !== u.id);
 	for (const id of Object.keys(db.reports)) db.reports[id] = db.reports[id].filter((r) => r.uid !== u.id);
 	for (const [k, s] of Object.entries(db.sessions)) if (s.uid === u.id) delete db.sessions[k];
+	for (const x of Object.values(db.users)) {
+		delete x.friends?.[u.id];
+		delete x.reqIn?.[u.id];
+		delete x.reqOut?.[u.id];
+		delete x.blocked?.[u.id];
+	}
 	delete db.usage['u:' + u.id];
 	delete db.users[u.id];
 	save();
 	send(res, 200, { ok: true }, { 'Set-Cookie': sessionCookie('', 0) });
+}
+
+/* ---------- Profil und Freunde ---------- */
+function socialReply(res, u) {
+	send(res, 200, { ok: true, me: publicUser(u), social: socialFor(u) });
+}
+async function setProfile(req, res) {
+	const b = await readJsonBody(req);
+	const u = needUser(req);
+	if (limited('profile:' + u.id, 30, 3600000)) throw new HttpError(429, 'slow_down');
+	if ('name' in b || !u.name) u.name = cleanName(b.name);
+	if ('gender' in b || !u.gender) u.gender = cleanGender(b.gender);
+	// In der Suche erscheinen nur Volljaehrige. Unter 18 geht es nur ueber den Einladungslink.
+	if (typeof b.findable === 'boolean') u.findable = b.findable && !!u.adult;
+	if (typeof b.shareGoing === 'boolean') u.shareGoing = b.shareGoing;
+	if (b.newCode === true) u.code = newCode();
+	save();
+	socialReply(res, u);
+}
+function otherUser(u, id) {
+	const x = db.users[String(id || '')];
+	if (!x || x.id === u.id || !x.name) throw new HttpError(404, 'no_person');
+	return x;
+}
+function byCode(raw) {
+	const code = String(raw || '').toUpperCase().replace(/^NS-?/, '').replace(/[^A-Z0-9]/g, '');
+	if (!CODE_RE.test(code)) return null;
+	return Object.values(db.users).find((x) => x.code === code && x.name) || null;
+}
+function relation(u, x) {
+	if (u.friends[x.id]) return 'friend';
+	if (u.reqOut[x.id]) return 'out';
+	if (u.reqIn[x.id]) return 'in';
+	return 'none';
+}
+function makeFriends(a, b) {
+	const now = Date.now();
+	delete a.reqIn[b.id];
+	delete a.reqOut[b.id];
+	delete b.reqIn[a.id];
+	delete b.reqOut[a.id];
+	a.friends[b.id] = now;
+	b.friends[a.id] = now;
+}
+function cutTies(a, b) {
+	for (const [x, y] of [[a, b], [b, a]]) {
+		delete x.friends[y.id];
+		delete x.reqIn[y.id];
+		delete x.reqOut[y.id];
+	}
+}
+
+/** Suche nach Name (nur wer das erlaubt hat und volljaehrig ist) oder nach Freundescode. */
+async function friendSearch(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	if (limited('search:' + u.id, 30, 60000)) throw new HttpError(429, 'slow_down');
+	const raw = String(b.q || '').slice(0, 40);
+	const q = fold(raw.replace(/\s+/g, ' ').trim());
+	const hide = (x) => x.id === u.id || !x.name || x.blocked[u.id] || u.blocked[x.id];
+	const found = [];
+	const coded = byCode(raw);
+	if (coded && !hide(coded)) found.push(coded);
+	if (q.length >= 2) {
+		const scored = [];
+		for (const x of Object.values(db.users)) {
+			if (hide(x) || !x.findable || !x.adult || found.includes(x)) continue;
+			const n = fold(x.name);
+			const i = n.indexOf(q);
+			if (i === -1) continue;
+			scored.push([i === 0 ? 0 : n[i - 1] === ' ' ? 1 : 2, n, x]);
+		}
+		scored.sort((p, r) => p[0] - r[0] || p[1].localeCompare(r[1]));
+		for (const s of scored.slice(0, 20)) found.push(s[2]);
+	}
+	send(res, 200, { results: found.map((x) => ({ ...person(x), rel: relation(u, x) })) });
+}
+/** Einladungslink oeffnen: zeigt Name und Geschlecht der Person, die eingeladen hat. */
+async function friendByCode(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	if (limited('search:' + u.id, 30, 60000)) throw new HttpError(429, 'slow_down');
+	const x = byCode(b.code);
+	if (!x || x.blocked[u.id] || u.blocked[x.id]) throw new HttpError(404, 'no_code');
+	if (x.id === u.id) throw new HttpError(409, 'own_code');
+	send(res, 200, { person: { ...person(x), rel: relation(u, x) } });
+}
+async function friendRequest(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	const x = otherUser(u, b.id);
+	if (u.blocked[x.id]) throw new HttpError(409, 'blocked');
+	// Wer einen Einladungslink teilt, hat damit schon zugestimmt: dann seid ihr sofort befreundet.
+	const invited = b.code && byCode(b.code) === x && !x.blocked[u.id];
+	if (!u.friends[x.id] && (!u.reqOut[x.id] || invited)) {
+		if (u.reqIn[x.id] || invited) {
+			makeFriends(u, x);
+		} else {
+			if (Object.keys(u.reqOut).length >= 200) throw new HttpError(429, 'too_many_requests');
+			if (limited('friendreq:' + u.id, 40, 86400000)) throw new HttpError(429, 'slow_down');
+			u.reqOut[x.id] = Date.now();
+			// Wer blockiert wurde, merkt davon nichts: die Anfrage kommt einfach nie an.
+			if (!x.blocked[u.id]) x.reqIn[u.id] = Date.now();
+		}
+		save();
+	}
+	socialReply(res, u);
+}
+async function friendRespond(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	const x = otherUser(u, b.id);
+	if (u.reqIn[x.id]) {
+		if (b.accept === true) makeFriends(u, x);
+		// Abgelehnt: die Anfrage verschwindet hier. Bei der anderen Person bleibt sie als gesendet stehen,
+		// damit sie nicht immer wieder neu anfragen kann. Sie erfaehrt nichts von der Ablehnung.
+		else delete u.reqIn[x.id];
+		save();
+	}
+	socialReply(res, u);
+}
+async function friendRemove(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	const x = otherUser(u, b.id);
+	if (u.friends[x.id]) {
+		delete u.friends[x.id];
+		delete x.friends[u.id];
+	}
+	if (u.reqOut[x.id]) {
+		delete u.reqOut[x.id];
+		delete x.reqIn[u.id];
+	}
+	save();
+	socialReply(res, u);
+}
+async function friendBlock(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	const x = otherUser(u, b.id);
+	if (b.on === false) delete u.blocked[x.id];
+	else {
+		cutTies(u, x);
+		u.blocked[x.id] = Date.now();
+	}
+	save();
+	socialReply(res, u);
+}
+
+/* ---------- Trinkspiele ---------- */
+/**
+ * Karten eines Spiels. Alle Spiele sind ab 18. Das Gratis-Spiel bekommt jedes Konto ab 18,
+ * die Premium-Spiele ohne Premium nur ein paar Probekarten. Was und wie oft jemand spielt, speichern wir nicht.
+ */
+async function gameDeck(req, res) {
+	const b = await readJsonBody(req);
+	const u = needProfile(req);
+	if (!u.adult) throw new HttpError(403, 'adults_only');
+	if (limited('games:' + u.id, 60, 3600000)) throw new HttpError(429, 'slow_down');
+	const id = String(b.game || '');
+	const g = Object.hasOwn(GAMES, id) ? GAMES[id] : null;
+	if (!g) throw new HttpError(404, 'no_game');
+	const full = !g.premium || isPremium(u);
+	send(res, 200, {
+		game: id,
+		premium: !!g.premium,
+		preview: !full,
+		total: g.cards.length,
+		cards: full ? g.cards : g.cards.slice(0, g.preview || 3)
+	});
 }
 
 /* ---------- Zusagen, Meldungen, Erinnerungen ---------- */
@@ -548,7 +855,7 @@ async function chat(req, res) {
 	});
 	if (messages[messages.length - 1].role !== 'user') throw new HttpError(400, 'bad_messages');
 
-	const u = currentUser(req);
+	const u = needUser(req);
 	if (limited('chat:' + clientIp(req), 6, 60000)) throw new HttpError(429, 'slow_down');
 	const q = aiQuota(req, u);
 	if (q.all.n >= AI_GLOBAL_PER_DAY) throw new HttpError(429, 'ai_busy');
@@ -749,6 +1056,8 @@ function serveStatic(req, res, pathname) {
 	fs.readFile(file, (err, data) => {
 		if (err) return send(res, 404, 'Nicht gefunden');
 		const ext = path.extname(file);
+		// Vorschaukarten (WhatsApp, Instagram, Messenger) brauchen absolute Adressen
+		if (ext === '.html') data = Buffer.from(data.toString('utf8').replaceAll('%BASE_URL%', BASE_URL));
 		res.writeHead(200, {
 			'Content-Type': TYPES[ext] || 'application/octet-stream',
 			'Cache-Control': ext === '.woff2' ? 'public, max-age=31536000, immutable' : 'no-cache',
@@ -770,6 +1079,14 @@ const ROUTES = {
 	'POST /api/going': setGoing,
 	'POST /api/report': setReport,
 	'POST /api/reminder': setReminder,
+	'POST /api/profile': setProfile,
+	'POST /api/friends/search': friendSearch,
+	'POST /api/friends/code': friendByCode,
+	'POST /api/friends/request': friendRequest,
+	'POST /api/friends/respond': friendRespond,
+	'POST /api/friends/remove': friendRemove,
+	'POST /api/friends/block': friendBlock,
+	'POST /api/games/deck': gameDeck,
 	'POST /api/chat': chat,
 	'POST /api/checkout': checkout,
 	'POST /api/billing': billingPortal,

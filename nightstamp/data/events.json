@@ -39,18 +39,6 @@
       "source": "Stadtwerkstatt"
     },
     {
-      "id": "wien-sass-2026-12-26",
-      "venue": "sass",
-      "date": "2026-12-26",
-      "time": "23:00",
-      "title": "Stefanitanz",
-      "genre": "house",
-      "price": null,
-      "age": null,
-      "url": "https://www.meinbezirk.at/innere-stadt/c-lokales/tanzend-durch-die-feiertage-in-der-inneren-stadt_a9073870",
-      "source": "meinbezirk.at"
-    },
-    {
       "id": "wien-daswerk-2026-12-26",
       "venue": "daswerk",
       "date": "2026-12-26",
@@ -61,6 +49,18 @@
       "age": null,
       "url": "https://www.daswerk.org/",
       "source": "Resident Advisor"
+    },
+    {
+      "id": "wien-sass-2026-12-26",
+      "venue": "sass",
+      "date": "2026-12-26",
+      "time": "23:00",
+      "title": "Stefanitanz",
+      "genre": "house",
+      "price": null,
+      "age": null,
+      "url": "https://www.meinbezirk.at/innere-stadt/c-lokales/tanzend-durch-die-feiertage-in-der-inneren-stadt_a9073870",
+      "source": "meinbezirk.at"
     },
     {
       "id": "graz-postgarage-2026-12-30",
@@ -99,6 +99,18 @@
       "source": "events.at"
     },
     {
+      "id": "salzburg-citybeats-2026-12-31",
+      "venue": "citybeats",
+      "date": "2026-12-31",
+      "time": "22:00",
+      "title": "NYE im City Beats",
+      "genre": "party",
+      "price": null,
+      "age": 18,
+      "url": "https://www.szene1.at/event/nye-silvester-im-city-beats-salzburg-city-beats-salzburg-31-12-2026-eid486981",
+      "source": "szene1.at"
+    },
+    {
       "id": "graz-ppc-2026-12-31",
       "venue": "ppc",
       "date": "2026-12-31",
@@ -123,18 +135,6 @@
       "source": "U4"
     },
     {
-      "id": "salzburg-citybeats-2026-12-31",
-      "venue": "citybeats",
-      "date": "2026-12-31",
-      "time": "22:00",
-      "title": "NYE im City Beats",
-      "genre": "party",
-      "price": null,
-      "age": 18,
-      "url": "https://www.szene1.at/event/nye-silvester-im-city-beats-salzburg-city-beats-salzburg-31-12-2026-eid486981",
-      "source": "szene1.at"
-    },
-    {
       "id": "wien-flex-2026-12-31",
       "venue": "flex",
       "date": "2026-12-31",
@@ -147,18 +147,6 @@
       "source": "Falter"
     },
     {
-      "id": "wien-volksgarten-2026-12-31",
-      "venue": "volksgarten",
-      "date": "2026-12-31",
-      "time": "23:00",
-      "title": "Silvester im Volksgarten",
-      "genre": "party",
-      "price": 45,
-      "age": 21,
-      "url": "https://www.wien.info/en/now-on/christmas/new-years-eve-parties-354288",
-      "source": "wien.info"
-    },
-    {
       "id": "wien-sass-2026-12-31",
       "venue": "sass",
       "date": "2026-12-31",
@@ -169,6 +157,18 @@
       "age": null,
       "url": "https://oazis.app/en/event/nye-gala",
       "source": "Oazis"
+    },
+    {
+      "id": "wien-volksgarten-2026-12-31",
+      "venue": "volksgarten",
+      "date": "2026-12-31",
+      "time": "23:00",
+      "title": "Silvester im Volksgarten",
+      "genre": "party",
+      "price": 45,
+      "age": 21,
+      "url": "https://www.wien.info/en/now-on/christmas/new-years-eve-parties-354288",
+      "source": "wien.info"
     },
     {
       "id": "graz-postgarage-2026-12-31",
@@ -495,16 +495,16 @@
       "source": "eventfinder.at"
     },
     {
-      "id": "linz-stwst-2027-01-21",
-      "venue": "stwst",
-      "date": "2027-01-21",
+      "id": "graz-orpheum-2027-01-20",
+      "venue": "orpheum",
+      "date": "2027-01-20",
       "time": "20:00",
-      "title": "Meduxa Soli Party",
-      "genre": "party",
-      "price": null,
+      "title": "Hannes Ringlstetter",
+      "genre": "pop",
+      "price": 45,
       "age": null,
-      "url": "https://club.stwst.at/",
-      "source": "Stadtwerkstatt"
+      "url": "https://songkick.com/concerts/42889516-hannes-ringlstetter-at-orpheum",
+      "source": "Songkick"
     },
     {
       "id": "salzburg-rockhouse-2027-01-21",
@@ -517,6 +517,18 @@
       "age": null,
       "url": "https://stagediveapp.com/konzerte/Salzburg/januar-2027",
       "source": "stagediveapp.com"
+    },
+    {
+      "id": "linz-stwst-2027-01-21",
+      "venue": "stwst",
+      "date": "2027-01-21",
+      "time": "20:00",
+      "title": "Meduxa Soli Party",
+      "genre": "party",
+      "price": null,
+      "age": null,
+      "url": "https://club.stwst.at/",
+      "source": "Stadtwerkstatt"
     },
     {
       "id": "graz-explosiv-2027-01-22",
@@ -579,6 +591,18 @@
       "source": "Rockhouse Salzburg"
     },
     {
+      "id": "linz-posthof-2027-01-28",
+      "venue": "posthof",
+      "date": "2027-01-28",
+      "time": "19:30",
+      "title": "Lennart Schilgen",
+      "genre": "pop",
+      "price": null,
+      "age": null,
+      "url": "https://www.mvp.de/bayern/veranstaltungen/lennart-schilgen-posthof-grosser-saal-linz/",
+      "source": "mvp.de"
+    },
+    {
       "id": "graz-domimberg-2027-01-28",
       "venue": "domimberg",
       "date": "2027-01-28",
@@ -615,18 +639,6 @@
       "source": "Eventim"
     },
     {
-      "id": "graz-ppc-2027-01-29",
-      "venue": "ppc",
-      "date": "2027-01-29",
-      "time": "20:00",
-      "title": "Delinquent Habits",
-      "genre": "hiphop",
-      "price": 41.75,
-      "age": null,
-      "url": "https://www.eventim.de/event/delinquent-habits-ppc-21283878/",
-      "source": "Eventim"
-    },
-    {
       "id": "linz-posthof-2027-01-29",
       "venue": "posthof",
       "date": "2027-01-29",
@@ -637,6 +649,18 @@
       "age": null,
       "url": "https://www.posthof.at/",
       "source": "kulturpur.de"
+    },
+    {
+      "id": "graz-ppc-2027-01-29",
+      "venue": "ppc",
+      "date": "2027-01-29",
+      "time": "20:00",
+      "title": "Delinquent Habits",
+      "genre": "hiphop",
+      "price": 41.75,
+      "age": null,
+      "url": "https://www.eventim.de/event/delinquent-habits-ppc-21283878/",
+      "source": "Eventim"
     },
     {
       "id": "salzburg-rockhouse-2027-01-29",
@@ -723,18 +747,6 @@
       "source": "Kupfticket"
     },
     {
-      "id": "graz-postgarage-2027-01-30",
-      "venue": "postgarage",
-      "date": "2027-01-30",
-      "time": "23:00",
-      "title": "Groove Matters",
-      "genre": "techno",
-      "price": null,
-      "age": null,
-      "url": "https://electronicdancemusic.at/kalender/",
-      "source": "electronicdancemusic.at"
-    },
-    {
       "id": "wien-grelleforelle-2027-01-30",
       "venue": "grelleforelle",
       "date": "2027-01-30",
@@ -747,6 +759,18 @@
       "source": "Oazis"
     },
     {
+      "id": "graz-postgarage-2027-01-30",
+      "venue": "postgarage",
+      "date": "2027-01-30",
+      "time": "23:00",
+      "title": "Groove Matters",
+      "genre": "techno",
+      "price": null,
+      "age": null,
+      "url": "https://electronicdancemusic.at/kalender/",
+      "source": "electronicdancemusic.at"
+    },
+    {
       "id": "innsbruck-musichall-2027-02-03",
       "venue": "musichall",
       "date": "2027-02-03",
@@ -757,6 +781,18 @@
       "age": null,
       "url": "https://music-hall.at/",
       "source": "eventfinder.at"
+    },
+    {
+      "id": "salzburg-rockhouse-2027-02-03",
+      "venue": "rockhouse",
+      "date": "2027-02-03",
+      "time": null,
+      "title": "Kytes – Indie Rave Tour 2027",
+      "genre": "pop",
+      "price": 37.5,
+      "age": null,
+      "url": "https://www.mvp.de/bayern/veranstaltungen/kytes-indie-rave-tour-2027-salzburg-rockhouse-salzburg/",
+      "source": "mvp.de"
     },
     {
       "id": "linz-posthof-2027-02-04",
@@ -867,6 +903,18 @@
       "source": "oeticket"
     },
     {
+      "id": "salzburg-rockhouse-2027-02-22",
+      "venue": "rockhouse",
+      "date": "2027-02-22",
+      "time": null,
+      "title": "Davy Knowles",
+      "genre": "rock",
+      "price": null,
+      "age": null,
+      "url": "https://www.regioactive.de/konzert/davy-knowles-salzburg-rockhouse-2027-02-22-tickets-HL1VnKHRt7",
+      "source": "regioactive.de"
+    },
+    {
       "id": "graz-orpheum-2027-02-24",
       "venue": "orpheum",
       "date": "2027-02-24",
@@ -877,6 +925,18 @@
       "age": null,
       "url": "https://spielstaetten.buehnen-graz.com/",
       "source": "Bühnen Graz"
+    },
+    {
+      "id": "salzburg-rockhouse-2027-02-24",
+      "venue": "rockhouse",
+      "date": "2027-02-24",
+      "time": null,
+      "title": "Thundermother – Mothers of Thunder Tour 2027",
+      "genre": "rock",
+      "price": 46.3,
+      "age": null,
+      "url": "https://www.mvp.de/bayern/veranstaltungen/thundermother-mothers-of-thunder-tour-2027-salzburg/",
+      "source": "mvp.de"
     },
     {
       "id": "graz-ppc-2027-02-26",
@@ -903,6 +963,18 @@
       "source": "oeticket / Concert Archives"
     },
     {
+      "id": "salzburg-rockhouse-2027-02-27",
+      "venue": "rockhouse",
+      "date": "2027-02-27",
+      "time": null,
+      "title": "Fischer-Z",
+      "genre": "rock",
+      "price": 46,
+      "age": null,
+      "url": "https://songkick.com/concerts/43145036-fischerz-at-rockhouse-salzburg",
+      "source": "Songkick"
+    },
+    {
       "id": "linz-posthof-2027-02-28",
       "venue": "posthof",
       "date": "2027-02-28",
@@ -913,6 +985,90 @@
       "age": null,
       "url": "https://www.volume.at/events/h-blockx-2027-02-28/",
       "source": "volume.at"
+    },
+    {
+      "id": "graz-ppc-2027-03-03",
+      "venue": "ppc",
+      "date": "2027-03-03",
+      "time": null,
+      "title": "Kakkmaddafakka",
+      "genre": "pop",
+      "price": null,
+      "age": null,
+      "url": "https://www.regioactive.de/konzert/kakkmaddafakka-graz-p-c-2027-03-03-H4CJ92dzwd",
+      "source": "regioactive.de"
+    },
+    {
+      "id": "innsbruck-musichall-2027-03-04",
+      "venue": "musichall",
+      "date": "2027-03-04",
+      "time": null,
+      "title": "Dicht & Ergreifend – Zweiländerdreieck Tour",
+      "genre": "hiphop",
+      "price": null,
+      "age": null,
+      "url": "https://www.mvp.de/bayern/veranstaltungen/dicht-ergreifend-zweilaenderdreieck-tour-2026-2027-music-hall-innsbruck/",
+      "source": "mvp.de"
+    },
+    {
+      "id": "salzburg-rockhouse-2027-03-05",
+      "venue": "rockhouse",
+      "date": "2027-03-05",
+      "time": null,
+      "title": "dicht & ergreifend",
+      "genre": "hiphop",
+      "price": 47,
+      "age": null,
+      "url": "https://songkick.com/concerts/42858361-dicht-and-ergreifend-at-salzburg-rockhouse",
+      "source": "Songkick"
+    },
+    {
+      "id": "innsbruck-musichall-2027-03-12",
+      "venue": "musichall",
+      "date": "2027-03-12",
+      "time": null,
+      "title": "Thorsteinn Einarsson – Solstice Tour 2027",
+      "genre": "pop",
+      "price": null,
+      "age": null,
+      "url": "https://www.regioactive.de/sonstige/thorsteinn-einarsson-solstice-tour-2027-innsbruck-music-hall-2027-03-12-YjMZ5KL5Pr",
+      "source": "regioactive.de"
+    },
+    {
+      "id": "wien-grelleforelle-2027-03-18",
+      "venue": "grelleforelle",
+      "date": "2027-03-18",
+      "time": null,
+      "title": "Lance Butters",
+      "genre": "hiphop",
+      "price": null,
+      "age": null,
+      "url": "https://songkick.com/concerts/43151172-lance-butters-at-grelle-forelle",
+      "source": "Songkick"
+    },
+    {
+      "id": "graz-explosiv-2027-04-03",
+      "venue": "explosiv",
+      "date": "2027-04-03",
+      "time": null,
+      "title": "Acht Eimer Hühnerherzen",
+      "genre": "rock",
+      "price": null,
+      "age": null,
+      "url": "https://www.songkick.com/de/concerts/43328744-acht-eimer-huhnerherzen-at-juz-explosiv",
+      "source": "Songkick"
+    },
+    {
+      "id": "innsbruck-baeckerei-2027-04-09",
+      "venue": "baeckerei",
+      "date": "2027-04-09",
+      "time": "20:00",
+      "title": "JUSE JU – In jenen Tagen Tour",
+      "genre": "hiphop",
+      "price": null,
+      "age": null,
+      "url": "https://krasserstoff.com/en/events/juse-ju-in-jenen-tagen-tour-die-baeckerei-kulturbackstube",
+      "source": "krasserstoff.com"
     }
   ]
 }

@@ -182,15 +182,15 @@
     return 6;
   }
 
-  /* p: {id, genre, date, time, title, venue, foot:[…]}, ratio: Höhe / Breite */
+  /* p: {id, genre, date, time, title, venue, foot:[…], friends?: fertiges HTML}, ratio: Höhe / Breite */
   function poster(p, ratio) {
-    var seed = hash(p.id), v = seed % 3, r = ratio || 1.3;
+    var seed = hash(p.id), r = ratio || 1.3, v = r < 0.86 ? 2 : seed % 3; // auf flachen Karten bliebe vom Motiv sonst nur ein Streifen
     var room = v === 2 ? Math.max(30, 100 * r - 52) : Math.max(22, 100 * r * 0.36);
     var size = titleSize(p.title, room, v === 2 ? 27 : 22);
     var head = '<p class="p-when"><span>' + p.date + '</span><span>' + p.time + '</span></p>';
     var title = '<p class="p-title" style="font-size:' + size + 'cqw">' + safe(p.title).replace(/\S+-\S+/g, function (w) { return w.length > 14 ? w : '<span class="nb">' + w + '</span>'; }) + '</p>';
     var where = '<p class="p-venue">' + p.venue + '</p>';
-    var foot = '<p class="p-foot">' + p.foot.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>';
+    var foot = '<p class="p-foot">' + p.foot.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>' + (p.friends ? '<p class="p-friends">' + p.friends + '</p>' : '');
     var pic = '<div class="p-art">' + art(p.genre, p.id) + '</div>';
     var inner = v === 0 ? head + pic + title + where + foot
       : v === 1 ? head + title + where + pic + foot
@@ -198,5 +198,5 @@
     return '<div class="poster v' + v + '" style="--g:var(--g-' + p.genre + ')"><div class="p-in">' + inner + '</div></div>';
   }
 
-  window.NS_POSTER = { art: art, poster: poster, hash: hash };
+  window.NS_POSTER = { art: art, poster: poster, hash: hash, fit: titleSize };
 })();

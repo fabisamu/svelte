@@ -16,8 +16,13 @@
     person: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     ext: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     check: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     bell: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    cards: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="6.5" width="11" height="15" rx="2" transform="rotate(-10 8.5 14)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="3" width="11" height="15" rx="2" transform="rotate(8 15.5 10.5)" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    users: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.7.7 2.9 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    share: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     spark: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></svg>'
   };
   var LEVELS = ['quiet', 'good', 'full', 'queue'];
@@ -43,16 +48,16 @@
       again: function (n) { return n === 1 ? 'Das weggewischte Plakat zurückholen' : 'Alle ' + n + ' weggewischten zurückholen'; },
       toNights: 'Meine Nächte ansehen', fromStart: 'Ab heute anzeigen',
       listTitle: function (c) { return 'Alle Termine in ' + c; },
-      saved: 'Gemerkt. Zählt, sobald du angemeldet bist.',
+      saved: 'Nur gemerkt, zählt noch nicht.',
       nights: 'Meine Nächte',
       nightsNone: 'Hier landet alles, wo du hingehst. Wische im Stapel nach rechts oder tippe auf „Ich gehe hin“.',
       toDeck: 'Zum Stapel',
       nightsWait: function (n) { return n === 1 ? 'Ein Event ist nur in diesem Browser gemerkt.' : n + ' Events sind nur in diesem Browser gemerkt.'; },
-      nightsWaitText: 'Melde dich an, damit deine Zusagen zählen und du sie auf jedem Gerät siehst.',
-      nightsCta: 'Anmelden und zusagen', nightsRetry: 'Jetzt zusagen',
+      nightsWaitText: 'Sie zählen erst, wenn du sie zusagst.',
+      nightsRetry: 'Jetzt zusagen',
       remove: 'Entfernen', removeLabel: function (x) { return x + ' entfernen'; },
       music: 'Musik', musicAll: 'Alle Musik', musicTitle: 'Welche Musik?', musicText: function (c) { return 'Der Stapel zeigt dann nur diese Richtung in ' + c + '.'; },
-      nextAt: 'Als Nächstes', gateStamp: 'Ab 16',
+      nextAt: 'Als Nächstes',
       all: 'Alle',
       genres: { techno: 'Techno', rave: 'Rave', dnb: 'Drum & Bass', hiphop: 'HipHop', house: 'House', latin: 'Latin', rock: 'Rock', pop: 'Pop & Indie', party: 'Party', festival: 'Festival', student: 'Studentenparty' },
       clubs: 'Clubs', premium: 'Premium', discover: 'Entdecken', signin: 'Anmelden', account: 'Konto',
@@ -74,7 +79,7 @@
       sourceLine: function (s, d) { return s + ', Stand ' + d; },
       remOff: 'Erinnerung am Eventtag', remOn: 'Erinnerung ist an',
       remSet: 'Erinnerung an. Du bekommst am Eventtag eine E-Mail.', remUnset: 'Erinnerung aus.',
-      voteRule: 'Zählt nur mit bestätigtem Konto, eine Stimme pro Konto. Öffentlich ist nur die Zahl, nie dein Name.',
+      voteRule: 'Eine Stimme pro Konto. Alle anderen sehen nur die Zahl. Deine Freunde sehen deinen Namen, außer du schaltest das unter „Freunde“ ab.',
       liveTitle: 'Wie voll ist es?', liveAsk: 'Bist du schon dort? Wie voll ist es?',
       lv: { quiet: 'Ruhig', good: 'Gut besucht', full: 'Voll', queue: 'Lange Schlange' },
       liveMeta: function (m, n) { return 'Letzte Meldung vor ' + m + ' Min., ' + n + (n === 1 ? ' Meldung' : ' Meldungen') + ' in der letzten Stunde'; },
@@ -101,46 +106,58 @@
         clubs: ['Alle Clubs gibt es mit Premium', 'Kostenlos siehst du drei Clubs jeder Stadt. Mit Premium siehst du alle, mit Website, Programm und Live-Andrang.']
       },
       upPrice: 'Ab 4,99 € pro Woche, für Studierende ab 3,99 €.',
-      authTitle: { vote: 'Melde dich an, um zuzusagen', buy: 'Melde dich an, um Premium zu holen', account: 'Anmelden', reminder: 'Melde dich an für Erinnerungen' },
-      authText: {
-        vote: 'Zusagen zählen nur mit bestätigtem Konto, eine Stimme pro Konto. So kann niemand die Zahlen mit Bots aufblähen.',
-        buy: 'Dein Pass gehört zu deinem Konto und gilt auf jedem Gerät.',
-        account: 'Mit einem Konto kannst du zusagen, melden, wie voll es ist, und Premium nutzen.',
-        reminder: 'Die Erinnerung schicken wir an die E-Mail-Adresse deines Kontos.'
+      authHead: { register: 'Konto erstellen', login: 'Willkommen zurück' },
+      authLead: {
+        register: 'Dauert eine Minute. Kein Passwort: Du bekommst einen Bestätigungslink per E-Mail.',
+        login: 'Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Anmeldelink.'
       },
+      newHere: 'Neu hier', haveAccount: 'Ich habe ein Konto',
+      nameLabel: 'Vorname oder Spitzname', nameHelp: 'So sehen dich deine Freunde.',
+      genderLabel: 'Geschlecht', genders: { m: 'Mann', w: 'Frau', d: 'Divers' },
+      findLabel: 'Andere dürfen mich in „Freunde finden“ suchen. Sie sehen nur meinen Namen und mein Geschlecht.',
+      findMinor: 'In der Suche erscheinen nur Leute ab 18. Bis dahin finden dich Freunde über deinen Einladungslink.',
+      errName: 'Gib 2 bis 24 Zeichen ein: Buchstaben, Ziffern, Leerzeichen oder Bindestrich.',
+      errGender: 'Bitte wähle eins aus.',
+      authSubmitReg: 'Konto erstellen', authSubmitLogin: 'Anmeldelink schicken',
       emailLabel: 'E-Mail-Adresse', birthLabel: 'Geburtsdatum',
-      birthHelp: 'Wir prüfen damit nur dein Alter. Gespeichert wird lediglich, ob du volljährig bist.',
-      privacyLabel1: 'Ich habe die ', privacyName: 'Datenschutzerklärung', privacyLabel2: ' gelesen und bin einverstanden, dass mein Konto angelegt wird.',
-      authSubmit: 'Anmeldelink schicken',
+      birthHelp: 'Nightstamp ist ab 16. Wir prüfen damit nur dein Alter und speichern lediglich, ob du volljährig bist.',
+      privacyLabel1: 'Ich habe die ', privacyLabel2: ' gelesen und bin einverstanden, dass mein Konto angelegt wird.',
       errEmail: 'Gib eine E-Mail-Adresse ein, zum Beispiel name@beispiel.at.',
       errBirth: 'Gib dein Geburtsdatum ein.',
       errPrivacy: 'Bitte bestätige die Datenschutzerklärung.',
-      authFine: 'Kein Passwort nötig. Du bekommst einen Link per E-Mail, der 30 Minuten gilt.',
+      authFine: 'Andere sehen von dir nur Name und Geschlecht. E-Mail-Adresse und Alter sieht niemand.',
       sentTitle: 'Schau in dein Postfach',
-      sentText: function (e) { return 'Wir haben einen Anmeldelink an ' + e + ' geschickt. Öffne ihn auf diesem Gerät. Er gilt 30 Minuten.'; },
+      sentText: function (e) { return 'Wir haben dir eine E-Mail an ' + e + ' geschickt. Öffne den Link darin auf diesem Gerät. Er gilt 30 Minuten. Nichts da? Schau auch im Spam-Ordner nach.'; },
       sentDev: 'Entwicklungsmodus: Es ist kein E-Mail-Versand eingerichtet. Der Link steht auch im Server-Log.',
+      sentDevNone: 'Entwicklungsmodus: Zu dieser Adresse gibt es kein Konto. Im Betrieb bekäme die Person einen Hinweis per E-Mail.',
       sentDevBtn: 'Anmeldelink jetzt öffnen',
       signedIn: 'Angemeldet.', signedVote: function (n) { return n === 1 ? 'Angemeldet. Deine Zusage zählt.' : 'Angemeldet. Deine ' + n + ' Zusagen zählen.'; },
       pickLeft: function (n) { return (n === 1 ? 'Eine Zusage' : n + ' Zusagen') + ' ging nicht: Dort ist der Einlass erst ab 18.'; },
-      accTitle: 'Dein Konto', accConfirmed: function (e) { return e + ', bestätigt'; },
+      welcomeTitle: function (n) { return 'Du bist dabei, ' + n + '!'; },
+      welcomeText: 'Tipp: Lade gleich deine Leute ein. Sobald jemand annimmt, seht ihr gegenseitig, wo ihr hingeht.',
+      welcomeGo: 'Events ansehen',
+      profTitle: 'Dein Profil', profNeedTitle: 'Fast fertig', profNeedText: 'Wie sollen dich deine Freunde sehen? Andere sehen nur Name und Geschlecht.',
+      profSave: 'Speichern', profEdit: 'Profil bearbeiten', profSaved: 'Gespeichert.',
+      accTitle: 'Dein Konto',
+      accPrivate: function (e) { return 'E-Mail ' + e + ' (siehst nur du)'; },
       plan: 'Dein Plan', planFree: 'Kostenlos',
       planNames: { week: 'Wochenpass', month: 'Monatsabo', year: 'Jahresabo' },
       planUntil: function (n, d, renews) { return 'Premium, ' + n + '. ' + (renews ? 'Verlängert sich am ' + d + '.' : 'Läuft bis ' + d + ' und endet dann von selbst.'); },
       manage: 'Abo und Rechnungen verwalten',
-      myGoing: 'Deine Zusagen', myNone: 'Noch keine Zusagen. Wische im Stapel nach rechts oder tippe auf „Ich gehe hin“.',
       myReminders: 'Deine Erinnerungen',
       myData: 'Deine Daten',
-      myDataText: 'Öffentlich ist nur die Anzahl der Zusagen, nie dein Name. Du kannst alles, was wir zu deinem Konto speichern, als Datei herunterladen oder dein Konto samt Daten sofort löschen.',
+      myDataText: 'Andere sehen von dir nur Name und Geschlecht. Bei Events ist für alle nur die Anzahl der Zusagen sichtbar; deine Freunde sehen deinen Namen, wenn du das erlaubst. Du kannst alles, was wir zu deinem Konto speichern, als Datei herunterladen oder dein Konto samt Daten sofort löschen.',
       exportBtn: 'Meine Daten herunterladen',
       logout: 'Abmelden', del: 'Konto löschen', delConfirm: 'Konto und alle Daten löschen',
-      delAsk: 'Dein Konto, deine Zusagen, Erinnerungen und Meldungen werden sofort gelöscht. Ein laufendes Abo wird beendet. Das lässt sich nicht rückgängig machen.',
+      delAsk: 'Dein Konto, dein Profil, deine Freundesliste, Zusagen, Erinnerungen und Meldungen werden sofort gelöscht. Ein laufendes Abo wird beendet. Das lässt sich nicht rückgängig machen.',
       loggedOut: 'Abgemeldet.', deleted: 'Konto gelöscht. Deine Daten sind entfernt.',
       premiumLead: 'Events, Zusagen und Ticketlinks bleiben kostenlos. Premium zeigt dir mehr, bevor du losgehst.',
       reasons: [
         ['Alle Clubs der Stadt', 'Kostenlos siehst du drei pro Stadt.'],
         ['Live sehen, wie voll es ist', 'Vor dem Losgehen, nicht erst vor der Tür.'],
         ['Kein Event vergessen', 'Erinnerung per E-Mail am Eventtag.'],
-        ['Mehr Fragen an die KI', 'Bis zu 50 Fragen pro Tag an den Ausgeh-Assistenten.']
+        ['Mehr Fragen an die KI', 'Bis zu 50 Fragen pro Tag an den Ausgeh-Assistenten.'],
+        ['Zwei Trinkspiele mehr', '„Wer würde eher …“ und die Stempelrunde für den Vorabend. Ab 18.']
       ],
       priceLabel: 'Preis', normal: 'Normalpreis', studentL: 'Studierende',
       studentOk: 'Dein Konto läuft auf eine Hochschul-Adresse. Der Studierendenpreis gilt.',
@@ -167,19 +184,110 @@
         return [
           ['Alle Events und Ticketlinks', 1, 1],
           ['„Ich gehe hin“', 1, 1],
+          ['Freunde finden und sehen, wer mitgeht', 1, 1],
           ['Clubs', FREE_CLUBS + ' je Stadt', 'Alle'],
           ['Live: Wie voll ist es?', 'Nur melden', 1],
           ['Erinnerung am Eventtag', 0, 1],
-          ['KI-Assistent', f.aiFree + ' Fragen pro Tag', f.aiPremium + ' pro Tag']
+          ['KI-Assistent', f.aiFree + ' Fragen pro Tag', f.aiPremium + ' pro Tag'],
+          ['Trinkspiele (ab 18)', '1 Spiel', 'Alle 3']
         ];
       },
-      gateTitle: 'Bist du mindestens 16 Jahre alt?',
-      gateText: 'Auf Nightstamp geht es um Clubs und Nachtleben. Die Seite ist für Leute ab 16.',
-      gateFine: 'Deine Antwort wird nur in diesem Browser gespeichert.',
-      gateYes: 'Ja, ich bin 16 oder älter', gateNo: 'Nein',
-      gateDenied: 'Dann musst du noch etwas warten.', gateDeniedText: 'Nightstamp ist erst ab 16. Schau wieder vorbei, wenn es so weit ist.',
-      gateRetry: 'Ich habe mich vertippt',
-      aiBtn: 'KI fragen', aiTitle: 'Ausgeh-Assistent', aiTag: 'KI, kann sich irren',
+      friends: 'Freunde',
+      frLead: 'Sieh, wer mitgeht, und verabredet euch. Andere sehen von dir nur Name und Geschlecht.',
+      frCodeLabel: 'Dein Freundescode',
+      frInvite: 'Freunde einladen', frCopyCode: 'Code kopieren', frNewCode: 'Neuen Code erstellen',
+      frInviteText: function (n) { return n + ' ist auf Nightstamp. Schau, was in deiner Stadt geht, und wer von uns hingeht:'; },
+      frInviteCopied: 'Einladungslink kopiert. Schick ihn per WhatsApp, Instagram oder SMS.',
+      frCodeCopied: 'Code kopiert.', frNewCodeDone: 'Neuer Code erstellt. Alte Einladungslinks gelten nicht mehr.',
+      frFind: 'Freunde finden', frSearchLabel: 'Name oder Freundescode', frSearchBtn: 'Suchen',
+      frSearchFine: 'Über den Namen findest du Leute ab 18, die das erlaubt haben. Über den Freundescode findest du alle, die ihn dir geben. Du siehst nur Name und Geschlecht.',
+      frShort: 'Gib mindestens 2 Zeichen ein.',
+      frNoResults: 'Niemand gefunden. Frag nach dem Freundescode oder schick deinen Einladungslink.',
+      frAdd: 'Anfrage senden', frAccept: 'Annehmen', frDecline: 'Ablehnen', frIsFriend: 'Befreundet',
+      frWithdraw: 'Zurückziehen', frRemove: 'Entfernen', frBlock: 'Blockieren', frUnblock: 'Freigeben', frMore: 'Mehr',
+      frRequests: 'Anfragen an dich', frOutgoing: 'Von dir angefragt', frList: 'Deine Freunde', frBlocked: 'Blockiert',
+      frNone: 'Noch keine Freunde. Schick deinen Einladungslink: Sobald jemand annimmt, seht ihr gegenseitig, wo ihr hingeht.',
+      frPlans: 'Wo deine Freunde hingehen', frPlansNone: 'Deine Freunde haben gerade nichts zugesagt. Sei die erste Person und setz deinen Stempel.',
+      frNext: function (title, day, rel) { return 'geht ' + (rel ? rel.toLowerCase() : 'am ' + day) + ' zu ' + title; }, frNoPlan: 'gerade keine Zusage',
+      frSettings: 'Sichtbarkeit',
+      frFindable: 'In „Freunde finden“ auffindbar sein (nur Name und Geschlecht)',
+      frShare: 'Freunde sehen, zu welchen Events ich gehe',
+      frReqSent: 'Anfrage gesendet.', frNowFriends: function (n) { return 'Du und ' + n + ' seid jetzt Freunde.'; },
+      frDeclined: 'Anfrage abgelehnt.', frRemoved: 'Entfernt.', frWithdrawn: 'Anfrage zurückgezogen.',
+      frBlockedDone: 'Blockiert. Diese Person kann dich nicht mehr finden oder anfragen.', frUnblocked: 'Freigegeben.',
+      frBlockTitle: function (n) { return n + ' blockieren?'; },
+      frBlockText: function (n) { return 'Ihr seid dann nicht mehr befreundet und ' + n + ' kann dich weder finden noch anfragen. ' + n + ' erfährt davon nichts. Du kannst das jederzeit wieder aufheben.'; },
+      inviteTitle: 'Einladung', inviteText: function (n, g) { return n + ' (' + g + ') möchte mit dir auf Nightstamp befreundet sein.'; },
+      inviteAdd: 'Hinzufügen', inviteNo: 'Nicht jetzt', inviteSelf: 'Das ist dein eigener Einladungslink. Schick ihn deinen Freunden.',
+      inviteBad: 'Dieser Einladungslink gilt nicht mehr. Frag nach dem neuen.',
+      fGoing: function (names, more) { return names.join(names.length === 2 && !more ? ' und ' : ', ') + (more ? ' und ' + more + ' weitere' : '') + (names.length + more === 1 ? ' geht hin' : ' gehen hin'); },
+      fGoingHead: 'Von deinen Freunden gehen hin',
+      games: 'Spiele',
+      gamesTitle: 'Trinkspiele',
+      gamesLead: 'Drei Spiele für den Vorabend oder die Hausparty. Ein Handy reicht für die ganze Runde. Eines ist gratis, zwei gibt es mit Premium.',
+      gamesAdult: 'Die Trinkspiele gibt es erst ab 18. Bis dahin: Schau, was in deiner Stadt los ist, und setz deinen Stempel.',
+      gameList: {
+        nie: ['Ich hab noch nie …', 'Der Klassiker mit 64 Karten rund ums Fortgehen. Wer es schon gemacht hat, trinkt.'],
+        eher: ['Wer würde eher …', 'Auf drei zeigen alle auf eine Person. 50 Karten über eure Ausgeh-Macken.'],
+        runde: ['Stempelrunde', 'Aufgaben, Duelle, Regeln und Abstimmungen mit euren Namen. 63 Karten, jede Runde anders.']
+      },
+      gameFree: 'Gratis', gamePremium: 'Premium', gamePlay: 'Spielen', gameTry: '3 Karten testen',
+      gameRules: {
+        nie: 'Lest die Karte laut vor. Alle, die das schon einmal gemacht haben, trinken einen Schluck. Dann gebt das Handy weiter.',
+        eher: 'Lest die Karte laut vor. Auf drei zeigen alle gleichzeitig auf eine Person. Wer die meisten Stimmen hat, trinkt zwei Schlucke.',
+        runde: 'Gebt eure Namen ein und legt das Handy in die Mitte. Jede Karte sagt, wer dran ist und was passiert. Eine neue Regel gilt, bis die nächste kommt.'
+      },
+      gameTryNote: 'Ohne Premium spielt ihr die ersten 3 Karten zum Ausprobieren.',
+      fairTitle: 'Fair spielen',
+      fair: [
+        'Jeder Schluck darf Wasser, Limo oder etwas Alkoholfreies sein.',
+        'Niemand muss trinken. Kein Exen, keine Shots auf Kommando.',
+        'Wer fährt, trinkt nichts.',
+        'Achtet aufeinander und hört rechtzeitig auf.'
+      ],
+      gamePlayers: 'Wer spielt mit?', gamePlayer: function (n) { return 'Person ' + n; },
+      gameAddPlayer: 'Person hinzufügen', gameDelPlayer: function (n) { return 'Person ' + n + ' entfernen'; },
+      gamePlayersFine: 'Die Namen bleiben auf diesem Handy und werden nirgends gespeichert.',
+      gameNeedPlayers: 'Gebt mindestens zwei Namen ein.',
+      gameStart: 'Los geht’s', gameNext: 'Weiter', gameBack: 'Zurück', gameQuit: 'Spiel beenden', gameAgain: 'Neu mischen', gameAll: 'Alle Spiele',
+      gameTap: 'Wischen oder antippen für die nächste Karte.', gameCount: function (i, n) { return 'Karte ' + i + ' von ' + n; },
+      gameNie: 'Ich hab noch nie …', gameEher: 'Wer würde eher …',
+      gameTypes: { task: 'Aufgabe', duel: 'Duell', cat: 'Kategorie', vote: 'Abstimmung', truth: 'Wahrheit oder Schluck', rule: 'Neue Regel', all: 'Alle', water: 'Wasserpause' },
+      gameWater: 'Alle trinken einen Schluck Wasser. Kurz durchatmen, dann geht’s weiter.',
+      gameRuleOn: 'Gilt gerade:',
+      gameOverTitle: 'Runde vorbei',
+      gameOverText: 'Gut gespielt! Trinkt ein Glas Wasser, bevor ihr losgeht, und schaut, wer heute wo hingeht.',
+      gameOverInvite: 'Runde auf Nightstamp einladen',
+      gamePaywallTitle: 'Das waren die Probekarten',
+      gamePaywall: function (n) { return 'Mit Premium spielt ihr alle ' + n + ' Karten, dazu das zweite Premium-Spiel, alle Clubs, Live-Andrang und Erinnerungen.'; },
+      gamePaywallBtn: 'Premium ansehen',
+      heroTitle: 'Wo gehst du heute hin, und wer kommt mit?',
+      heroLead: 'Echte Clubnächte und Konzerte, von heute bis zum Frühling. Wisch dich durch, setz deinen Stempel und sieh, welche Freunde auch dort sind.',
+      heroCta: function (n) { return n ? 'Konto erstellen (' + n + ' gemerkt)' : 'Kostenlos Konto erstellen'; }, heroLogin: 'Ich habe schon ein Konto',
+      heroFine: 'Ab 16. Kein Passwort, keine Werbung, kein Tracking.',
+      statLine: function (s) { return s.events + ' Termine und ' + s.clubs + ' Clubs in Graz, Wien, Linz, Salzburg und Innsbruck.'; },
+      howtoGuest: 'Rechts wischen: merken. Links: weiter.',
+      guestEnd: function (n) { return 'Das war der Anfang. Es warten noch ' + n + ' Termine.'; }, guestEndText: 'Mit Konto siehst du alle, dazu Clubs, Live-Andrang und deine Freunde.',
+      guestWhy: 'Details, Tickets und wer hingeht siehst du mit einem Konto.', guestPicks: function (n) { return n === 1 ? 'Dein gemerkter Abend wird danach gleich zugesagt.' : 'Deine ' + n + ' gemerkten Abende werden danach gleich zugesagt.'; },
+      langLabel: 'Sprache', langName: 'English',
+      howTitle: 'So funktioniert’s',
+      how: [
+        ['Konto in einer Minute', 'Name, Geschlecht, E-Mail. Kein Passwort: Du meldest dich per Link an.'],
+        ['Stempel setzen', 'Wisch das Plakat nach rechts oder tipp auf „Ich gehe hin“.'],
+        ['Sehen, wer mitgeht', 'Deine Freunde sehen, wo du hingehst, und du siehst, wo sie hingehen.']
+      ],
+      featsTitle: 'Was du bekommst',
+      feats: [
+        ['Echte Termine', 'Aus öffentlichen Veranstaltungskalendern, mit Quelle und Ticketlink direkt zum Veranstalter. Ohne Aufschlag.'],
+        ['Freunde finden', 'Über Name, Code oder Einladungslink. Sichtbar sind nur Name und Geschlecht.'],
+        ['Wie voll ist es?', 'Live-Meldungen von Leuten, die schon dort sind. Bevor du losgehst, nicht erst vor der Tür.'],
+        ['Vorglühen', 'Drei Trinkspiele für den Abend davor, eines davon gratis. Ab 18, und jeder Schluck darf alkoholfrei sein.'],
+        ['Ausgeh-Assistent', 'Frag die KI nach dem passenden Abend, auf Deutsch oder Englisch.', 'ai']
+      ],
+      promiseTitle: 'Deine Daten bleiben deine',
+      promise: 'Andere sehen von dir nur Name und Geschlecht. Deine E-Mail-Adresse und dein Alter sieht niemand. Keine Werbung, kein Tracking, kein Verkauf von Daten. Du kannst dein Konto jederzeit mit einem Tipp löschen.',
+      landingInvite: 'Du wurdest zu Nightstamp eingeladen. Erstell dein Konto, danach nimmst du die Einladung mit einem Tipp an.',
+      aiBtn: 'KI fragen', aiShort: 'KI', aiTitle: 'Ausgeh-Assistent', aiTag: 'KI, kann sich irren',
       aiHello: 'Hi! Sag mir Stadt, Tag oder Musik und ich suche dir aus unseren Terminen etwas Passendes.',
       aiSugg: function (c) { return ['Was geht am Wochenende in ' + c + '?', 'Welche Clubs in ' + c + ' spielen Techno?', 'Ich mag Indie und Rock. Was passt in den nächsten Wochen?']; },
       aiPlaceholder: 'Deine Frage …', aiSend: 'Senden', aiClear: 'Verlauf löschen', aiRevoke: 'Einwilligung widerrufen',
@@ -199,12 +307,16 @@
       footNote: function (d) { return 'Stand der Eventdaten: ' + d + '. Alle Angaben ohne Gewähr. Nightstamp ist nicht Veranstalter und verkauft keine Tickets. Keine Werbung, kein Tracking.'; },
       loadFail: 'Die Daten konnten nicht geladen werden.', retry: 'Nochmal versuchen',
       err: {
+        bad_name: 'Gib 2 bis 24 Zeichen ein: Buchstaben, Ziffern, Leerzeichen oder Bindestrich.', bad_gender: 'Bitte wähle dein Geschlecht.',
+        profile_required: 'Bitte vervollständige zuerst dein Profil.', no_person: 'Diese Person gibt es nicht mehr.', no_code: 'Zu diesem Code gibt es niemanden.',
+        own_code: 'Das ist dein eigener Code.', blocked: 'Du hast diese Person blockiert. Gib sie zuerst unter „Blockiert“ frei.', too_many_requests: 'Du hast sehr viele offene Anfragen. Warte, bis welche angenommen werden.',
+        privacy_required: 'Bitte bestätige die Datenschutzerklärung.',
         too_young: 'Nightstamp ist erst ab 16 Jahren.', bad_email: 'Diese E-Mail-Adresse sieht nicht richtig aus.', bad_birthdate: 'Dieses Geburtsdatum sieht nicht richtig aus.',
         slow_down: 'Das war etwas schnell. Warte kurz und versuch es nochmal.', mail_not_configured: 'Der E-Mail-Versand ist noch nicht eingerichtet. Anmelden geht gerade nicht.',
         link_invalid: 'Dieser Anmeldelink ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.',
         login_required: 'Bitte melde dich zuerst an.', adults_only: 'Das geht erst ab 18.', not_going: 'Melden kann, wer zugesagt hat.', not_tonight: 'Melden geht nur am Abend des Events.',
         premium_required: 'Das gibt es mit Premium.', pay_not_configured: 'Die Zahlung ist noch nicht eingerichtet.', not_student: 'Der Studierendenpreis gilt nur mit Hochschul-E-Mail-Adresse.',
-        already_premium: 'Du hast schon ein laufendes Abo.', no_event: 'Dieses Event gibt es nicht mehr.', cancel_failed: 'Dein Abo konnte nicht beendet werden. Versuch es später nochmal oder schreib uns.',
+        already_premium: 'Du hast schon ein laufendes Abo.', no_event: 'Dieses Event gibt es nicht mehr.', no_game: 'Dieses Spiel gibt es nicht.', cancel_failed: 'Dein Abo konnte nicht beendet werden. Versuch es später nochmal oder schreib uns.',
         ai_not_configured: 'Der KI-Assistent ist noch nicht eingerichtet.', ai_busy: 'Der Assistent ist gerade überlastet. Versuch es gleich nochmal.',
         ai_limit_free: 'Du hast dein Tageslimit erreicht. Mit Premium kannst du mehr fragen.', ai_limit_premium: 'Du hast dein Tageslimit erreicht. Morgen geht es weiter.',
         ai_refused: 'Dabei kann ich nicht helfen.', ai_error: 'Da ist etwas schiefgegangen. Versuch es nochmal.',
@@ -228,16 +340,16 @@
       again: function (n) { return n === 1 ? 'Bring back the one you skipped' : 'Bring back all ' + n + ' you skipped'; },
       toNights: 'See my nights', fromStart: 'Show from today',
       listTitle: function (c) { return 'All dates in ' + c; },
-      saved: 'Saved. Counts once you sign in.',
+      saved: 'Only saved, it doesn’t count yet.',
       nights: 'My nights',
       nightsNone: 'Everything you’re going to lands here. Swipe right in the stack or tap “I’m going”.',
       toDeck: 'Go to the stack',
       nightsWait: function (n) { return n === 1 ? 'One event is saved only in this browser.' : n + ' events are saved only in this browser.'; },
-      nightsWaitText: 'Sign in so your votes count and you see them on every device.',
-      nightsCta: 'Sign in and confirm', nightsRetry: 'Confirm now',
+      nightsWaitText: 'They only count once you confirm them.',
+      nightsRetry: 'Confirm now',
       remove: 'Remove', removeLabel: function (x) { return 'Remove ' + x; },
       music: 'Music', musicAll: 'All music', musicTitle: 'What kind of music?', musicText: function (c) { return 'The stack then shows only this style in ' + c + '.'; },
-      nextAt: 'Coming up', gateStamp: '16+',
+      nextAt: 'Coming up',
       all: 'All',
       genres: { techno: 'Techno', rave: 'Rave', dnb: 'Drum & bass', hiphop: 'Hip hop', house: 'House', latin: 'Latin', rock: 'Rock', pop: 'Pop & indie', party: 'Party', festival: 'Festival', student: 'Student party' },
       clubs: 'Clubs', premium: 'Premium', discover: 'Discover', signin: 'Sign in', account: 'Account',
@@ -259,7 +371,7 @@
       sourceLine: function (s, d) { return s + ', as of ' + d; },
       remOff: 'Reminder on the day', remOn: 'Reminder is on',
       remSet: 'Reminder on. We’ll email you on the day.', remUnset: 'Reminder off.',
-      voteRule: 'Counts only with a confirmed account, one vote per account. Only the number is public, never your name.',
+      voteRule: 'One vote per account. Everyone else sees only the number. Your friends see your name unless you turn that off under “Friends”.',
       liveTitle: 'How full is it?', liveAsk: 'Already there? How full is it?',
       lv: { quiet: 'Quiet', good: 'Lively', full: 'Packed', queue: 'Long queue' },
       liveMeta: function (m, n) { return 'Last report ' + m + ' min ago, ' + n + (n === 1 ? ' report' : ' reports') + ' in the past hour'; },
@@ -286,46 +398,58 @@
         clubs: ['All clubs come with Premium', 'Free shows three clubs in each city. Premium shows all of them, with website, programme and live crowd level.']
       },
       upPrice: 'From €4.99 a week, students from €3.99.',
-      authTitle: { vote: 'Sign in to say you’re going', buy: 'Sign in to get Premium', account: 'Sign in', reminder: 'Sign in for reminders' },
-      authText: {
-        vote: 'Votes count only with a confirmed account, one vote per account. That keeps bots from inflating the numbers.',
-        buy: 'Your pass belongs to your account and works on every device.',
-        account: 'With an account you can say you’re going, report how full it is and use Premium.',
-        reminder: 'We send the reminder to your account’s email address.'
+      authHead: { register: 'Create account', login: 'Welcome back' },
+      authLead: {
+        register: 'Takes a minute. No password: we email you a confirmation link.',
+        login: 'Enter your account’s email address and we’ll send you a sign-in link.'
       },
+      newHere: 'New here', haveAccount: 'I have an account',
+      nameLabel: 'First name or nickname', nameHelp: 'This is how your friends see you.',
+      genderLabel: 'Gender', genders: { m: 'Man', w: 'Woman', d: 'Non-binary' },
+      findLabel: 'Others may find me in “Find friends”. They only see my name and gender.',
+      findMinor: 'Search only shows people aged 18 and over. Until then, friends can add you through your invite link.',
+      errName: 'Enter 2 to 24 characters: letters, digits, spaces or hyphens.',
+      errGender: 'Please pick one.',
+      authSubmitReg: 'Create account', authSubmitLogin: 'Send sign-in link',
       emailLabel: 'Email address', birthLabel: 'Date of birth',
-      birthHelp: 'We only use it to check your age. We store nothing but whether you are 18 or over.',
-      privacyLabel1: 'I have read the ', privacyName: 'privacy policy', privacyLabel2: ' and agree to my account being created.',
-      authSubmit: 'Send sign-in link',
+      birthHelp: 'Nightstamp is 16+. We only use it to check your age and store nothing but whether you are 18 or over.',
+      privacyLabel1: 'I have read the ', privacyLabel2: ' and agree to my account being created.',
       errEmail: 'Enter an email address, for example name@example.com.',
       errBirth: 'Enter your date of birth.',
       errPrivacy: 'Please confirm the privacy policy.',
-      authFine: 'No password needed. We email you a link that is valid for 30 minutes.',
+      authFine: 'Others only see your name and gender. Nobody sees your email address or age.',
       sentTitle: 'Check your inbox',
-      sentText: function (e) { return 'We sent a sign-in link to ' + e + '. Open it on this device. It is valid for 30 minutes.'; },
+      sentText: function (e) { return 'We sent an email to ' + e + '. Open the link in it on this device. It is valid for 30 minutes. Nothing there? Check your spam folder too.'; },
       sentDev: 'Development mode: no email service is set up. The link is also in the server log.',
+      sentDevNone: 'Development mode: there is no account for this address. In production the person would get a note by email.',
       sentDevBtn: 'Open sign-in link now',
       signedIn: 'Signed in.', signedVote: function (n) { return n === 1 ? 'Signed in. Your vote counts.' : 'Signed in. Your ' + n + ' votes count.'; },
       pickLeft: function (n) { return (n === 1 ? 'One vote' : n + ' votes') + ' didn’t go through: entry there is 18+.'; },
-      accTitle: 'Your account', accConfirmed: function (e) { return e + ', confirmed'; },
+      welcomeTitle: function (n) { return 'You’re in, ' + n + '!'; },
+      welcomeText: 'Tip: invite your people right away. As soon as someone accepts, you see where each other is going.',
+      welcomeGo: 'See events',
+      profTitle: 'Your profile', profNeedTitle: 'Almost done', profNeedText: 'How should your friends see you? Others only see your name and gender.',
+      profSave: 'Save', profEdit: 'Edit profile', profSaved: 'Saved.',
+      accTitle: 'Your account',
+      accPrivate: function (e) { return 'Email ' + e + ' (only you see it)'; },
       plan: 'Your plan', planFree: 'Free',
       planNames: { week: 'Week pass', month: 'Monthly', year: 'Yearly' },
       planUntil: function (n, d, renews) { return 'Premium, ' + n + '. ' + (renews ? 'Renews on ' + d + '.' : 'Runs until ' + d + ' and then ends by itself.'); },
       manage: 'Manage subscription and invoices',
-      myGoing: 'Events you’re going to', myNone: 'Nothing yet. Swipe right in the stack or tap “I’m going”.',
       myReminders: 'Your reminders',
       myData: 'Your data',
-      myDataText: 'Only the number of people going is public, never your name. You can download everything we store for your account, or delete your account and data right away.',
+      myDataText: 'Others only see your name and gender. On events, everyone sees only the number of people going; your friends see your name if you allow it. You can download everything we store for your account, or delete your account and data right away.',
       exportBtn: 'Download my data',
       logout: 'Sign out', del: 'Delete account', delConfirm: 'Delete account and all data',
-      delAsk: 'Your account, votes, reminders and reports are deleted right away. A running subscription ends. This can’t be undone.',
+      delAsk: 'Your account, profile, friends list, votes, reminders and reports are deleted right away. A running subscription ends. This can’t be undone.',
       loggedOut: 'Signed out.', deleted: 'Account deleted. Your data is gone.',
       premiumLead: 'Events, votes and ticket links stay free. Premium shows you more before you head out.',
       reasons: [
         ['Every club in town', 'Free shows three per city.'],
         ['See live how full it is', 'Before you leave, not at the door.'],
         ['Never forget an event', 'Email reminder on the day.'],
-        ['More questions for the AI', 'Up to 50 questions a day for the going-out assistant.']
+        ['More questions for the AI', 'Up to 50 questions a day for the going-out assistant.'],
+        ['Two more drinking games', '“Who’s most likely to …” and Stamp Round for pre-drinks. 18+.']
       ],
       priceLabel: 'Price', normal: 'Standard', studentL: 'Students',
       studentOk: 'Your account uses a university address. The student price applies.',
@@ -352,19 +476,110 @@
         return [
           ['All events and ticket links', 1, 1],
           ['“I’m going”', 1, 1],
+          ['Find friends and see who’s going', 1, 1],
           ['Clubs', FREE_CLUBS + ' per city', 'All'],
           ['Live: how full is it?', 'Report only', 1],
           ['Reminder on the day', 0, 1],
-          ['AI assistant', f.aiFree + ' questions a day', f.aiPremium + ' a day']
+          ['AI assistant', f.aiFree + ' questions a day', f.aiPremium + ' a day'],
+          ['Drinking games (18+)', '1 game', 'All 3']
         ];
       },
-      gateTitle: 'Are you at least 16 years old?',
-      gateText: 'Nightstamp is about clubs and nightlife. The site is for people aged 16 and over.',
-      gateFine: 'Your answer is stored only in this browser.',
-      gateYes: 'Yes, I’m 16 or older', gateNo: 'No',
-      gateDenied: 'Then you’ll have to wait a little.', gateDeniedText: 'Nightstamp is for ages 16 and over. Come back when it’s time.',
-      gateRetry: 'I tapped the wrong button',
-      aiBtn: 'Ask AI', aiTitle: 'Going-out assistant', aiTag: 'AI, can be wrong',
+      friends: 'Friends',
+      frLead: 'See who’s going and make plans. Others only see your name and gender.',
+      frCodeLabel: 'Your friend code',
+      frInvite: 'Invite friends', frCopyCode: 'Copy code', frNewCode: 'Make a new code',
+      frInviteText: function (n) { return n + ' is on Nightstamp. See what’s on in your city and who of us is going:'; },
+      frInviteCopied: 'Invite link copied. Send it via WhatsApp, Instagram or text.',
+      frCodeCopied: 'Code copied.', frNewCodeDone: 'New code made. Old invite links no longer work.',
+      frFind: 'Find friends', frSearchLabel: 'Name or friend code', frSearchBtn: 'Search',
+      frSearchFine: 'By name you find people aged 18+ who allow it. By friend code you find anyone who gives it to you. You only see name and gender.',
+      frShort: 'Enter at least 2 characters.',
+      frNoResults: 'Nobody found. Ask for their friend code or send your invite link.',
+      frAdd: 'Send request', frAccept: 'Accept', frDecline: 'Decline', frIsFriend: 'Friends',
+      frWithdraw: 'Withdraw', frRemove: 'Remove', frBlock: 'Block', frUnblock: 'Unblock', frMore: 'More',
+      frRequests: 'Requests for you', frOutgoing: 'Requested by you', frList: 'Your friends', frBlocked: 'Blocked',
+      frNone: 'No friends yet. Send your invite link: as soon as someone accepts, you see where each other is going.',
+      frPlans: 'Where your friends are going', frPlansNone: 'Your friends haven’t picked anything yet. Be the first and set your stamp.',
+      frNext: function (title, day, rel) { return 'going to ' + title + (rel ? ' ' + rel.toLowerCase() : ' on ' + day); }, frNoPlan: 'no plans right now',
+      frSettings: 'Visibility',
+      frFindable: 'Let people find me in “Find friends” (name and gender only)',
+      frShare: 'Friends can see which events I’m going to',
+      frReqSent: 'Request sent.', frNowFriends: function (n) { return 'You and ' + n + ' are now friends.'; },
+      frDeclined: 'Request declined.', frRemoved: 'Removed.', frWithdrawn: 'Request withdrawn.',
+      frBlockedDone: 'Blocked. This person can no longer find or request you.', frUnblocked: 'Unblocked.',
+      frBlockTitle: function (n) { return 'Block ' + n + '?'; },
+      frBlockText: function (n) { return 'You will no longer be friends and ' + n + ' can neither find nor request you. ' + n + ' won’t be told. You can undo this any time.'; },
+      inviteTitle: 'Invitation', inviteText: function (n, g) { return n + ' (' + g + ') wants to be friends with you on Nightstamp.'; },
+      inviteAdd: 'Add', inviteNo: 'Not now', inviteSelf: 'That’s your own invite link. Send it to your friends.',
+      inviteBad: 'This invite link no longer works. Ask for the new one.',
+      fGoing: function (names, more) { return names.join(names.length === 2 && !more ? ' and ' : ', ') + (more ? ' and ' + more + ' more' : '') + (names.length + more === 1 ? ' is going' : ' are going'); },
+      fGoingHead: 'Friends who are going',
+      games: 'Games',
+      gamesTitle: 'Drinking games',
+      gamesLead: 'Three games for pre-drinks or a house party. One phone is enough for the whole group. One is free, two come with Premium.',
+      gamesAdult: 'The drinking games are 18+. Until then: see what’s on in your city and set your stamp.',
+      gameList: {
+        nie: ['Never have I ever …', 'The classic, with 64 cards about going out. If you’ve done it, you drink.'],
+        eher: ['Who’s most likely to …', 'On three, everyone points at someone. 50 cards about your going-out quirks.'],
+        runde: ['Stamp Round', 'Tasks, duels, rules and votes with your names. 63 cards, different every round.']
+      },
+      gameFree: 'Free', gamePremium: 'Premium', gamePlay: 'Play', gameTry: 'Try 3 cards',
+      gameRules: {
+        nie: 'Read the card out loud. Everyone who has done it takes a sip. Then pass the phone on.',
+        eher: 'Read the card out loud. On three, everyone points at one person at the same time. Whoever gets the most votes takes two sips.',
+        runde: 'Enter your names and put the phone in the middle. Each card says whose turn it is and what happens. A new rule stays until the next one.'
+      },
+      gameTryNote: 'Without Premium you play the first 3 cards to try it out.',
+      fairTitle: 'Play fair',
+      fair: [
+        'Any sip can be water, soda or something alcohol-free.',
+        'Nobody has to drink. No chugging, no shots on command.',
+        'Whoever is driving doesn’t drink.',
+        'Look out for each other and stop in time.'
+      ],
+      gamePlayers: 'Who’s playing?', gamePlayer: function (n) { return 'Player ' + n; },
+      gameAddPlayer: 'Add player', gameDelPlayer: function (n) { return 'Remove player ' + n; },
+      gamePlayersFine: 'The names stay on this phone and aren’t saved anywhere.',
+      gameNeedPlayers: 'Enter at least two names.',
+      gameStart: 'Let’s go', gameNext: 'Next', gameBack: 'Back', gameQuit: 'End game', gameAgain: 'Shuffle again', gameAll: 'All games',
+      gameTap: 'Swipe or tap for the next card.', gameCount: function (i, n) { return 'Card ' + i + ' of ' + n; },
+      gameNie: 'Never have I ever …', gameEher: 'Who’s most likely to …',
+      gameTypes: { task: 'Task', duel: 'Duel', cat: 'Category', vote: 'Vote', truth: 'Truth or sip', rule: 'New rule', all: 'Everyone', water: 'Water break' },
+      gameWater: 'Everyone has a sip of water. Take a breath, then carry on.',
+      gameRuleOn: 'Current rule:',
+      gameOverTitle: 'Round over',
+      gameOverText: 'Well played! Have a glass of water before you head out, and see who’s going where tonight.',
+      gameOverInvite: 'Invite the group to Nightstamp',
+      gamePaywallTitle: 'Those were the sample cards',
+      gamePaywall: function (n) { return 'With Premium you play all ' + n + ' cards, plus the second Premium game, every club, live crowd levels and reminders.'; },
+      gamePaywallBtn: 'See Premium',
+      heroTitle: 'Where are you going tonight, and who’s coming?',
+      heroLead: 'Real club nights and gigs, from today into spring. Swipe through, set your stamp and see which friends will be there too.',
+      heroCta: function (n) { return n ? 'Create account (' + n + ' saved)' : 'Create a free account'; }, heroLogin: 'I already have an account',
+      heroFine: '16+. No password, no ads, no tracking.',
+      statLine: function (s) { return s.events + ' events and ' + s.clubs + ' clubs in Graz, Vienna, Linz, Salzburg and Innsbruck.'; },
+      howtoGuest: 'Swipe right to save, left to pass.',
+      guestEnd: function (n) { return 'That was just the start. ' + n + ' more events are waiting.'; }, guestEndText: 'With an account you see all of them, plus clubs, live crowd levels and your friends.',
+      guestWhy: 'You see details, tickets and who’s going with an account.', guestPicks: function (n) { return n === 1 ? 'The night you saved will count as “I’m going” right after.' : 'The ' + n + ' nights you saved will count as “I’m going” right after.'; },
+      langLabel: 'Language', langName: 'Deutsch',
+      howTitle: 'How it works',
+      how: [
+        ['Account in a minute', 'Name, gender, email. No password: you sign in by link.'],
+        ['Set your stamp', 'Swipe the poster to the right or tap “I’m going”.'],
+        ['See who’s coming', 'Your friends see where you’re going, and you see where they’re going.']
+      ],
+      featsTitle: 'What you get',
+      feats: [
+        ['Real dates', 'From public event calendars, with source and a ticket link straight to the organiser. No fees.'],
+        ['Find friends', 'By name, code or invite link. Only name and gender are visible.'],
+        ['How full is it?', 'Live reports from people already there. Before you leave, not at the door.'],
+        ['Pre-drinks', 'Three drinking games for the night before, one of them free. 18+, and every sip can be alcohol-free.'],
+        ['Going-out assistant', 'Ask the AI for the right night out, in English or German.', 'ai']
+      ],
+      promiseTitle: 'Your data stays yours',
+      promise: 'Others only see your name and gender. Nobody sees your email address or age. No ads, no tracking, no selling of data. You can delete your account with one tap at any time.',
+      landingInvite: 'You’ve been invited to Nightstamp. Create your account, then accept the invitation with one tap.',
+      aiBtn: 'Ask AI', aiShort: 'AI', aiTitle: 'Going-out assistant', aiTag: 'AI, can be wrong',
       aiHello: 'Hi! Tell me a city, a day or the music you like and I’ll find something from our listings.',
       aiSugg: function (c) { return ['What’s on in ' + c + ' this weekend?', 'Which clubs in ' + c + ' play techno?', 'I like indie and rock. What fits in the next weeks?']; },
       aiPlaceholder: 'Your question …', aiSend: 'Send', aiClear: 'Clear chat', aiRevoke: 'Withdraw consent',
@@ -384,12 +599,16 @@
       footNote: function (d) { return 'Event data as of ' + d + '. No guarantee for any details. Nightstamp is not an organiser and sells no tickets. No ads, no tracking.'; },
       loadFail: 'The data could not be loaded.', retry: 'Try again',
       err: {
+        bad_name: 'Enter 2 to 24 characters: letters, digits, spaces or hyphens.', bad_gender: 'Please pick your gender.',
+        profile_required: 'Please complete your profile first.', no_person: 'This person no longer exists.', no_code: 'Nobody has this code.',
+        own_code: 'That’s your own code.', blocked: 'You blocked this person. Unblock them under “Blocked” first.', too_many_requests: 'You have a lot of open requests. Wait until some are accepted.',
+        privacy_required: 'Please confirm the privacy policy.',
         too_young: 'Nightstamp is for ages 16 and over.', bad_email: 'That email address doesn’t look right.', bad_birthdate: 'That date of birth doesn’t look right.',
         slow_down: 'That was a bit fast. Wait a moment and try again.', mail_not_configured: 'Email isn’t set up yet, so signing in doesn’t work right now.',
         link_invalid: 'This sign-in link has expired or was already used. Request a new one.',
         login_required: 'Please sign in first.', adults_only: 'That’s for ages 18 and over.', not_going: 'Only people who said they’re going can report.', not_tonight: 'Reports only work on the night of the event.',
         premium_required: 'That comes with Premium.', pay_not_configured: 'Payment isn’t set up yet.', not_student: 'The student price needs a university email address.',
-        already_premium: 'You already have a running subscription.', no_event: 'This event no longer exists.', cancel_failed: 'We couldn’t end your subscription. Try again later or write to us.',
+        already_premium: 'You already have a running subscription.', no_event: 'This event no longer exists.', no_game: 'This game doesn’t exist.', cancel_failed: 'We couldn’t end your subscription. Try again later or write to us.',
         ai_not_configured: 'The AI assistant isn’t set up yet.', ai_busy: 'The assistant is busy right now. Try again in a moment.',
         ai_limit_free: 'You’ve reached today’s limit. Premium lets you ask more.', ai_limit_premium: 'You’ve reached today’s limit. More tomorrow.',
         ai_refused: 'I can’t help with that.', ai_error: 'Something went wrong. Try again.',
@@ -398,7 +617,7 @@
     }
   };
 
-  /* ---------- Speicher im Browser (Sprache, Stadt, Altersbestätigung, KI-Einwilligung, gemerkte Events) ---------- */
+  /* ---------- Speicher im Browser (Sprache, Stadt, KI-Einwilligung, gemerkte Events, offene Einladung) ---------- */
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (err) { return null; } }
   function lsSet(k, v) { try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); } catch (err) { /* privater Modus */ } }
   function readPicks() { try { var p = JSON.parse(lsGet('ns_picks') || '[]'); return Array.isArray(p) ? p.filter(function (x) { return typeof x === 'string'; }) : []; } catch (err) { return []; } }
@@ -422,16 +641,18 @@
     skips: [],            // weggewischt, nur bis zum Neuladen
     sending: {},          // Zusage ist unterwegs zum Server
     trail: [],            // für „Zurückholen“
-    toldSaved: false, nudged: false,
-    gate: lsGet('ns_age16') === '1' ? 'ok' : 'ask',
+    nudged: false,
     dialog: null, returnFocus: null,
+    fr: { q: '', results: null, busy: false, short: false },
+    game: null, gamePlayers: ['', ''],
     pass: 'week', student: false, confirmDelete: false, buyErr: false,
     ai: { consent: lsGet('ns_ai_consent') === '1', msgs: [], busy: false, left: null, draft: '' },
     loadError: false
   };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width:60rem)');
-  var DECK = null, STRIP = null;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)');
+  var DECK = null, STRIP = null, GAME = null, GUEST = [];
 
   function t() { return T[state.lang]; }
   function me() { return DATA && DATA.me; }
@@ -475,11 +696,52 @@
       return Object.assign({}, e, { venue: v, city: v.city, off: Math.max(0, dayDiff(e.date, d.today)) });
     }).sort(function (a, b) { return a.off - b.off || ((a.time || '99') < (b.time || '99') ? -1 : 1); });
     if (!d.cities.some(function (c) { return c.id === state.city; })) state.city = d.cities[0].id;
+    GUEST = guestPick();
     // Vorbei ist vorbei: Gemerktes, das es nicht mehr gibt, fällt weg
     var alive = state.picks.filter(eventById);
     if (alive.length !== state.picks.length) { state.picks = alive; savePicks(); }
   }
   function setMe(m) { if (DATA) DATA.me = m; }
+  function setSocial(r) { if (DATA) { if (r.me) DATA.me = r.me; if (r.social) DATA.social = r.social; } }
+
+  /* ---------- Freunde ---------- */
+  var AV = ['--g-techno', '--g-rave', '--g-hiphop', '--g-house', '--g-latin', '--g-dnb', '--g-festival', '--g-pop', '--g-student'];
+  function social() { return (DATA && DATA.social) || { friends: [], incoming: [], outgoing: [], blocked: [] }; }
+  function friendsAt(e) { return social().friends.filter(function (f) { return f.going.indexOf(e.id) !== -1; }); }
+  function genderName(g) { return t().genders[g] || ''; }
+  function relOf(id) {
+    var s = social(), has = function (list) { return list.some(function (p) { return p.id === id; }); };
+    return has(s.friends) ? 'friend' : (has(s.outgoing) ? 'out' : (has(s.incoming) ? 'in' : (has(s.blocked) ? 'blocked' : 'none')));
+  }
+  function personById(id) {
+    var s = social(), all = s.friends.concat(s.incoming, s.outgoing, s.blocked, state.fr.results || []);
+    if (state.dialog && state.dialog.person) all.push(state.dialog.person);
+    for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; }
+    return null;
+  }
+  function initials(name) {
+    var parts = String(name || '?').trim().split(/\s+/);
+    var a = Array.from(parts[0])[0] || '?', b = parts.length > 1 ? (Array.from(parts[parts.length - 1])[0] || '') : '';
+    return (a + b).toUpperCase();
+  }
+  function avColor(p) {
+    var h = 0, id = String(p.id || p.name || '');
+    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    return AV[h % AV.length];
+  }
+  function avatar(p, size) {
+    return '<span class="av' + (size ? ' ' + size : '') + '" style="--av:var(' + avColor(p) + ')" aria-hidden="true">' + esc(initials(p.name)) + '</span>';
+  }
+  function meAsPerson() { var m = me(); return { id: m.code, name: m.name, gender: m.gender }; }
+  function friendLine(e) {
+    var fs = friendsAt(e);
+    return fs.length ? '<p class="fline">' + friendStack(fs) + '<span>' + esc(friendNames(fs)) + '</span></p>' : '';
+  }
+  function pendingInvite() {
+    try { var x = JSON.parse(lsGet('ns_invite') || 'null'); return x && Date.now() - x.at < 14 * 86400000 ? x.code : null; } catch (err) { return null; }
+  }
+  function inviteUrl() { return window.location.origin + '/?add=' + encodeURIComponent(me().code); }
+
 
   function cityClubs(cityId) { return DATA.venues.filter(function (v) { return v.city === cityId; }); }
   function clubLocked(v) { return !isPremium() && cityClubs(v.city).slice(0, FREE_CLUBS).indexOf(v) === -1; }
@@ -487,7 +749,16 @@
     return EVENTS.filter(function (e) { return e.city === state.city && (state.genre === 'all' || e.genre === state.genre); });
   }
   function fromEvents() { return filteredEvents().filter(function (e) { return e.off >= state.from; }); }
-  function deckEvents() { return fromEvents().filter(function (e) { return !isSkipped(e) && !isIn(e); }); }
+  /* Startseite: ein paar echte Termine, reihum aus allen Städten */
+  function guestPick() {
+    var out = [];
+    for (var k = 0; k < 2; k++) DATA.cities.forEach(function (c) {
+      var e = EVENTS.filter(function (x) { return x.city === c.id && out.indexOf(x) === -1; })[0];
+      if (e && out.length < 8) out.push(e);
+    });
+    return out.sort(function (a, b) { return a.off - b.off; });
+  }
+  function deckEvents() { return (me() ? fromEvents() : GUEST).filter(function (e) { return !isSkipped(e) && !isIn(e); }); }
   function nightEvents() { return EVENTS.filter(isIn); }
   function filteredClubs() {
     return cityClubs(state.city).filter(function (v) { return state.genre === 'all' || v.genres.indexOf(state.genre) !== -1; });
@@ -524,14 +795,20 @@
   function stampMark(e, on) {
     return '<div class="stampmark' + (on ? ' on' : '') + '" aria-hidden="true"><span>' + esc(me() ? t().stampGoing : t().stampSaved) + '</span></div>';
   }
-  function posterHtml(e, ratio) {
-    var L = t(), d = dayLabel(e), foot = [L.genres[e.genre] || e.genre];
+  function friendStack(fs) { return '<span class="fstack" aria-hidden="true">' + fs.slice(0, 3).map(function (f) { return avatar(f, 'sm'); }).join('') + '</span>'; }
+  function friendNames(fs) {
+    var names = fs.slice(0, fs.length > 3 ? 2 : 3).map(function (f) { return f.name; });
+    return t().fGoing(names, fs.length - names.length);
+  }
+  function posterHtml(e, ratio, small) {
+    var L = t(), d = dayLabel(e), foot = [L.genres[e.genre] || e.genre], fs = friendsAt(e);
     if (e.price === 0) foot.push(L.free); else if (e.price) foot.push(L.from(fmtPrice(e.price)));
     if (e.age) foot.push(e.age + '+');
     if (e.going) foot.push(L.going(e.going));
     return window.NS_POSTER.poster({
-      id: e.id, genre: e.genre, title: e.title, venue: esc(e.venue.name),
-      date: esc(d.rel && e.off < 2 ? d.rel : d.date), time: esc(e.time || ''), foot: foot.map(esc)
+      id: e.id, genre: e.genre, title: e.title, venue: esc(e.venue.name + (me() ? '' : ', ' + city(e.city)[state.lang])),
+      date: esc(d.rel && e.off < 2 ? d.rel : d.date), time: esc(e.time || ''), foot: foot.map(esc),
+      friends: fs.length && !small ? friendStack(fs) + '<span>' + esc(friendNames(fs)) + '</span>' : ''
     }, ratio);
   }
   function genreChip(g) { return '<span class="chip" style="--g:var(--g-' + g + ')"><i></i>' + esc(t().genres[g] || g) + '</span>'; }
@@ -558,7 +835,7 @@
       '<div class="body">' +
         '<h3><button type="button" class="linkbtn" id="' + prefix + 'ev-' + esc(e.id) + '" data-action="event" data-id="' + esc(e.id) + '">' + esc(e.title) + '</button></h3>' +
         '<p class="where"><b>' + esc((withDate ? (d.rel || d.date) + ', ' : '') + when) + '</b> ' + esc(e.venue.name) + '</p>' +
-        '<p class="meta"><span>' + esc(L.genres[e.genre] || e.genre) + '</span>' + ticketBit(e) + liveBit(e, prefix) + '</p>' +
+        '<p class="meta"><span>' + esc(L.genres[e.genre] || e.genre) + '</span>' + ticketBit(e) + liveBit(e, prefix) + '</p>' + friendLine(e) +
       '</div>' +
       '<div class="go">' + stampBtn(e) + (e.going ? '<span class="count">' + esc(L.going(e.going)) + '</span>' : '') + '</div>' +
     '</article>';
@@ -611,8 +888,25 @@
     });
     return h + '<p class="hint">' + esc(L.hint) + '</p>';
   }
+  function deckHtml(howto) {
+    var L = t();
+    return '<section class="deckcol" id="deckcol" aria-label="' + esc(L.deckLabel) + '">' +
+      '<div class="deck" id="deck"><div class="deckend" id="deckend"></div></div>' +
+      '<div class="deckctl">' +
+        '<button type="button" class="ctl undo" id="d-undo" data-action="undo" aria-label="' + esc(L.undo) + '">' + ICON.undo + '</button>' +
+        '<button type="button" class="ctl skip" id="d-skip" data-action="skip">' + ICON.cross + '<span>' + esc(L.skip) + '</span></button>' +
+        '<button type="button" class="ctl yes" id="d-yes" data-action="yes">' + ICON.stamp + '<span>' + esc(L.go) + '</span></button>' +
+      '</div>' +
+      '<p class="howto">' + esc(howto) + '<span class="keys"> ' + esc(L.howtoKeys) + '</span></p>' +
+      '<p class="sr" id="decknow" aria-live="polite"></p>' +
+    '</section>';
+  }
   function deckEndHtml() {
     var L = t(), c = city(state.city)[state.lang], all = fromEvents();
+    if (!me()) {
+      return '<p class="endt">' + esc(L.guestEnd(Math.max(0, EVENTS.length - GUEST.length))) + '</p><p>' + esc(L.guestEndText) + '</p>' +
+        '<button type="button" class="primary" id="end-signup" data-action="signup">' + esc(L.heroCta(state.picks.length)) + '</button>';
+    }
     var gone = all.filter(isSkipped).length, picked = nightEvents().length;
     if (!all.length) return '<p class="endt">' + esc(L.emptyEvents(c)) + '</p>' + (state.genre !== 'all' ? '<button type="button" class="primary" data-action="genre" data-genre="all">' + esc(L.showAll) + '</button>' : '');
     return '<p class="endt">' + esc(L.endTitle(c)) + '</p><p>' + esc(picked ? L.endPicked(picked) : L.endNone) + '</p>' +
@@ -624,16 +918,7 @@
     return '<h1 class="sr" id="view-title" tabindex="-1">' + esc(L.question(city(state.city)[state.lang])) + '</h1>' + stripHtml() +
       '<div class="ribbonrow">' + musicBtn() + '<div class="ribbon" id="ribbon" role="group" aria-label="' + esc(L.daysLabel) + '">' + ribbonHtml() + '</div></div>' +
       '<div class="discover">' +
-        '<section class="deckcol" id="deckcol" aria-label="' + esc(L.deckLabel) + '">' +
-          '<div class="deck" id="deck"><div class="deckend" id="deckend"></div></div>' +
-          '<div class="deckctl">' +
-            '<button type="button" class="ctl undo" id="d-undo" data-action="undo" aria-label="' + esc(L.undo) + '">' + ICON.undo + '</button>' +
-            '<button type="button" class="ctl skip" id="d-skip" data-action="skip">' + ICON.cross + '<span>' + esc(L.skip) + '</span></button>' +
-            '<button type="button" class="ctl yes" id="d-yes" data-action="yes">' + ICON.stamp + '<span>' + esc(L.go) + '</span></button>' +
-          '</div>' +
-          '<p class="howto">' + esc(L.howto) + '<span class="keys"> ' + esc(L.howtoKeys) + '</span></p>' +
-          '<p class="sr" id="decknow" aria-live="polite"></p>' +
-        '</section>' +
+        deckHtml(L.howto) +
         '<section class="listcol" id="listcol">' + listHtml() + '</section>' +
       '</div>';
   }
@@ -677,11 +962,12 @@
     if (!evs.length) return h + '<p class="lede">' + esc(L.nightsNone) + '</p><div class="acts"><button type="button" class="primary" id="n-deck" data-action="discover">' + esc(L.toDeck) + '</button></div>';
     if (wait) {
       h += '<div class="panel"><h2>' + esc(L.nightsWait(wait)) + '</h2><p>' + esc(L.nightsWaitText) + '</p>' +
-        '<button type="button" class="primary hot" id="n-confirm" data-action="confirm-picks">' + esc(me() ? L.nightsRetry : L.nightsCta) + '</button></div>';
+        '<button type="button" class="primary hot" id="n-confirm" data-action="confirm-picks">' + esc(L.nightsRetry) + '</button></div>';
     }
     return h + '<ul class="wall">' + evs.map(function (e) {
-      return '<li><div class="mini">' + posterHtml(e, 1.3) + stampMark(e, true) +
+      return '<li><div class="mini">' + posterHtml(e, 1.3, true) + stampMark(e, true) +
         '<button type="button" class="tap" id="nv-' + esc(e.id) + '" data-action="event" data-id="' + esc(e.id) + '" aria-label="' + esc(L.details(e.title + ', ' + whenText(e) + ', ' + e.venue.name)) + '"></button></div>' +
+        (friendsAt(e).length ? '<p class="who">' + esc(friendNames(friendsAt(e))) + '</p>' : '') +
         '<button type="button" class="linkbtn quiet" id="nr-' + esc(e.id) + '" data-action="go" data-id="' + esc(e.id) + '" aria-label="' + esc(L.removeLabel(e.title)) + '">' + esc(L.remove) + '</button></li>';
     }).join('') + '</ul>';
   }
@@ -725,8 +1011,14 @@
       '<p class="fine">' + esc(L.buyNote) + '</p></div>';
 
     h += '<div class="gobox">' + stampBtn(e) + '<span class="count">' + esc(L.going(e.going)) + '</span>' +
-      (saved ? '<p class="savednote">' + esc(L.saved) + ' <button type="button" class="linkbtn" id="ev-signin" data-action="confirm-picks">' + esc(me() ? L.nightsRetry : L.signin) + '</button></p>' : '') +
+      (saved ? '<p class="savednote">' + esc(L.saved) + ' <button type="button" class="linkbtn" id="ev-signin" data-action="confirm-picks">' + esc(L.nightsRetry) + '</button></p>' : '') +
       '<p class="fine">' + esc(L.voteRule) + '</p></div>';
+    var fs = friendsAt(e);
+    if (fs.length) {
+      h += '<section class="fgoing"><h2>' + esc(L.fGoingHead) + '</h2><ul>' + fs.map(function (f) {
+        return '<li>' + avatar(f) + '<b>' + esc(f.name) + '</b></li>';
+      }).join('') + '</ul></section>';
+    }
     h += '<dl class="facts top-rule">' +
       '<div><dt>' + esc(L.fWhen) + '</dt><dd>' + esc(whenText(e)) + '</dd></div>' +
       '<div><dt>' + esc(L.fWhere) + '</dt><dd>' +
@@ -819,10 +1111,12 @@
 
   function viewAccount() {
     var L = t(), m = me();
-    var mine = EVENTS.filter(isGoing);
     var rems = EVENTS.filter(hasReminder);
     var h = '<h1 class="title" id="view-title" tabindex="-1">' + esc(L.accTitle) + '</h1>';
-    h += '<p class="lede">' + esc(L.accConfirmed(m.email)) + '</p>';
+    h += '<div class="mecard">' + avatar(meAsPerson(), 'lg') + '<div class="pbody"><b>' + esc(m.name) + '</b><span>' + esc(genderName(m.gender)) + '</span><span class="fine">' + esc(L.accPrivate(m.email)) + '</span></div></div>';
+    h += '<div class="acts"><button type="button" class="ghost" id="acc-profile" data-action="profile">' + esc(L.profEdit) + '</button>' +
+      '<button type="button" class="ghost" id="acc-nights" data-action="nights">' + ICON.stamp + esc(L.nights) + '</button>' +
+      '<button type="button" class="ghost" id="acc-friends" data-action="friends">' + ICON.users + esc(L.friends) + '</button></div>';
     h += '<h2 class="sub">' + esc(L.plan) + '</h2>';
     if (isPremium()) h += '<p>' + esc(L.planUntil(L.planNames[m.premium.plan] || m.premium.plan, fmtTs(m.premium.until), m.premium.renews)) + '</p>';
     else h += '<p>' + esc(L.planFree) + '</p>';
@@ -830,12 +1124,10 @@
     if (!isPremium()) h += '<button type="button" class="primary" id="acc-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button>';
     if (m.billing) h += '<button type="button" class="ghost" id="manage" data-action="billing">' + esc(L.manage) + ICON.ext + '</button>';
     h += '</div>';
-    h += '<h2 class="sub">' + esc(L.myGoing) + '</h2>';
-    if (!mine.length) h += '<p class="fine">' + esc(L.myNone) + '</p>';
-    else h += '<div style="margin-top:.6rem">' + mine.map(function (e) { return eventRow(e, true, 'a'); }).join('') + '</div>';
     if (rems.length) {
       h += '<h2 class="sub">' + esc(L.myReminders) + '</h2><div style="margin-top:.6rem">' + rems.map(function (e) { return eventRow(e, true, 'm'); }).join('') + '</div>';
     }
+    h += '<h2 class="sub">' + esc(L.langLabel) + '</h2><div class="acts"><button type="button" class="ghost" id="acc-lang" data-action="lang" lang="' + (state.lang === 'de' ? 'en' : 'de') + '" aria-label="' + esc(L.langSwitch) + '">' + esc(L.langName) + '</button></div>';
     h += '<h2 class="sub">' + esc(L.myData) + '</h2><p class="fine">' + esc(L.myDataText) + '</p>';
     if (state.confirmDelete) {
       h += '<div class="panel"><p>' + esc(L.delAsk) + '</p><div class="acts">' +
@@ -849,6 +1141,119 @@
     return h;
   }
 
+  function relButtons(p, where) {
+    var L = t(), r = relOf(p.id), id = esc(p.id), x = where + '-' + id;
+    if (r === 'friend') return '<span class="relstate">' + ICON.check + esc(L.frIsFriend) + '</span>';
+    if (r === 'out') return '<button type="button" class="ghost slim" id="' + x + '-wd" data-action="fr-withdraw" data-id="' + id + '">' + esc(L.frWithdraw) + '</button>';
+    if (r === 'in') return '<button type="button" class="primary slim" id="' + x + '-ok" data-action="fr-accept" data-id="' + id + '">' + esc(L.frAccept) + '</button>';
+    if (r === 'blocked') return '<button type="button" class="ghost slim" id="' + x + '-ub" data-action="fr-unblock" data-id="' + id + '">' + esc(L.frUnblock) + '</button>';
+    return '<button type="button" class="primary slim" id="' + x + '-add" data-action="fr-add" data-id="' + id + '">' + ICON.plus + esc(L.frAdd) + '</button>';
+  }
+  function personRow(p, sub, acts) {
+    return '<li class="person">' + avatar(p) + '<div class="pbody"><b>' + esc(p.name) + '</b><span class="fine">' + esc(genderName(p.gender)) + '</span>' + (sub || '') + '</div>' +
+      '<div class="pacts">' + (acts || '') + '</div></li>';
+  }
+  function moreMenu(p) {
+    var L = t(), id = esc(p.id);
+    return '<details class="more"><summary aria-label="' + esc(L.frMore + ': ' + p.name) + '">⋯</summary><div class="menu">' +
+      '<button type="button" id="fm-rm-' + id + '" data-action="fr-remove" data-id="' + id + '">' + esc(L.frRemove) + '</button>' +
+      '<button type="button" id="fm-bl-' + id + '" data-action="fr-block" data-id="' + id + '">' + esc(L.frBlock) + '</button></div></details>';
+  }
+  function nextPlan(f) {
+    var L = t();
+    for (var i = 0; i < EVENTS.length; i++) {
+      var e = EVENTS[i];
+      if (f.going.indexOf(e.id) !== -1) {
+        var d = dayLabel(e);
+        return '<button type="button" class="linkbtn plan" id="fp-' + esc(f.id) + '" data-action="event" data-id="' + esc(e.id) + '">' + esc(L.frNext(e.title, d.date, d.rel)) + '</button>';
+      }
+    }
+    return '<span class="fine">' + esc(L.frNoPlan) + '</span>';
+  }
+
+  function viewFriends() {
+    var L = t(), m = me(), s = social(), f = state.fr, h = '', my = meAsPerson();
+    h += '<h1 class="title" id="view-title" tabindex="-1">' + esc(L.friends) + '</h1><p class="lede">' + esc(L.frLead) + '</p>';
+
+    if (s.incoming.length) {
+      h += '<h2 class="sub">' + esc(L.frRequests) + '</h2><ul class="people">' + s.incoming.map(function (p) {
+        var id = esc(p.id);
+        return personRow(p, '', '<button type="button" class="primary slim" id="in-ok-' + id + '" data-action="fr-accept" data-id="' + id + '">' + esc(L.frAccept) + '</button>' +
+          '<button type="button" class="ghost slim" id="in-no-' + id + '" data-action="fr-decline" data-id="' + id + '">' + esc(L.frDecline) + '</button>' +
+          '<button type="button" class="linkbtn quiet" id="in-bl-' + id + '" data-action="fr-block" data-id="' + id + '">' + esc(L.frBlock) + '</button>');
+      }).join('') + '</ul>';
+    }
+
+    if (s.friends.length) {
+      var plans = EVENTS.filter(function (e) { return friendsAt(e).length; }).slice(0, 12);
+      h += '<h2 class="sub">' + esc(L.frPlans) + '</h2>';
+      if (!plans.length) h += '<p class="fine">' + esc(L.frPlansNone) + '</p>';
+      else h += '<ul class="reel" tabindex="0" aria-label="' + esc(L.frPlans) + '">' + plans.map(function (e) {
+        return '<li><div class="mini">' + posterHtml(e, 1.3, true) + (isIn(e) ? stampMark(e, true) : '') +
+          '<button type="button" class="tap" id="fv-' + esc(e.id) + '" data-action="event" data-id="' + esc(e.id) + '" aria-label="' + esc(L.details(e.title + ', ' + whenText(e) + ', ' + e.venue.name)) + '"></button></div>' +
+          '<p>' + esc(friendNames(friendsAt(e))) + '</p></li>';
+      }).join('') + '</ul>';
+    }
+
+    h += '<h2 class="sub">' + esc(L.frInvite) + '</h2>' +
+      '<div class="fcard" style="--g:var(' + avColor(my) + ')"><div class="fc-top"><b>' + esc(m.name) + '</b><span>' + esc(genderName(m.gender)) + '</span></div>' +
+      '<div class="fc-code"><span>' + esc(L.frCodeLabel) + '</span><b class="code">' + esc(m.code) + '</b></div></div>' +
+      '<div class="acts"><button type="button" class="primary" id="fr-invite" data-action="fr-invite">' + ICON.share + esc(L.frInvite) + '</button>' +
+      '<button type="button" class="ghost" id="fr-copycode" data-action="fr-copycode">' + esc(L.frCopyCode) + '</button>' +
+      '<button type="button" class="linkbtn quiet" id="fr-newcode" data-action="fr-newcode">' + esc(L.frNewCode) + '</button></div>';
+
+    h += '<h2 class="sub" id="fr-find">' + esc(L.frFind) + '</h2>';
+    h += '<form class="searchform" id="friendForm" role="search" novalidate><label class="sr" for="fr-q">' + esc(L.frSearchLabel) + '</label>' +
+      '<input class="input" id="fr-q" name="q" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="search" placeholder="' + esc(L.frSearchLabel) + '" value="' + esc(f.q) + '">' +
+      '<button type="submit" class="primary" id="fr-go"' + (f.busy ? ' disabled' : '') + '>' + ICON.search + esc(L.frSearchBtn) + '</button></form>';
+    if (f.short) h += '<p class="err" role="alert">' + esc(L.frShort) + '</p>';
+    if (f.results) {
+      if (!f.results.length) h += '<p class="note" role="status">' + esc(L.frNoResults) + '</p>';
+      else h += '<ul class="people">' + f.results.map(function (p) { return personRow(p, '', relButtons(p, 'sr')); }).join('') + '</ul>';
+    }
+    h += '<p class="fine under">' + esc(L.frSearchFine) + '</p>';
+
+    h += '<h2 class="sub">' + esc(L.frList) + (s.friends.length ? ' (' + s.friends.length + ')' : '') + '</h2>';
+    if (!s.friends.length) h += '<p class="fine under">' + esc(L.frNone) + '</p>';
+    else h += '<ul class="people">' + s.friends.map(function (p) { return personRow(p, nextPlan(p), moreMenu(p)); }).join('') + '</ul>';
+
+    if (s.outgoing.length) {
+      h += '<h2 class="sub">' + esc(L.frOutgoing) + '</h2><ul class="people">' + s.outgoing.map(function (p) {
+        return personRow(p, '', '<button type="button" class="ghost slim" id="out-wd-' + esc(p.id) + '" data-action="fr-withdraw" data-id="' + esc(p.id) + '">' + esc(L.frWithdraw) + '</button>');
+      }).join('') + '</ul>';
+    }
+
+    h += '<h2 class="sub">' + esc(L.frSettings) + '</h2>';
+    h += '<div class="check"><input id="set-share" type="checkbox"' + (m.shareGoing ? ' checked' : '') + '><label for="set-share">' + esc(L.frShare) + '</label></div>';
+    h += '<div class="check"><input id="set-findable" type="checkbox"' + (m.findable ? ' checked' : '') + (m.adult ? '' : ' disabled') + '><label for="set-findable">' + esc(L.frFindable) + '</label></div>';
+    if (!m.adult) h += '<p class="fine under">' + esc(L.findMinor) + '</p>';
+
+    if (s.blocked.length) {
+      h += '<h2 class="sub">' + esc(L.frBlocked) + '</h2><ul class="people">' + s.blocked.map(function (p) {
+        return personRow(p, '', '<button type="button" class="ghost slim" id="bl-ub-' + esc(p.id) + '" data-action="fr-unblock" data-id="' + esc(p.id) + '">' + esc(L.frUnblock) + '</button>');
+      }).join('') + '</ul>';
+    }
+    return h;
+  }
+
+  /* Startseite für Leute ohne Konto: derselbe Stapel mit ein paar echten Terminen. Alles Weitere gibt es mit Konto. */
+  function viewWelcome() {
+    var L = t(), h = '';
+    if (pendingInvite()) h += '<p class="note invite">' + ICON.users + '<span>' + esc(L.landingInvite) + '</span></p>';
+    h += '<div class="hero"><h1 class="herotitle" id="view-title" tabindex="-1">' + esc(L.heroTitle) + '</h1>' + deckHtml(L.howtoGuest) +
+      '<div class="herotext"><p class="lede">' + esc(L.heroLead) + '</p>' +
+        '<div class="ctabar"><button type="button" class="primary" id="cta-signup" data-action="signup">' + esc(L.heroCta(state.picks.length)) + '</button></div>' +
+        '<button type="button" class="linkbtn quiet" id="cta-login" data-action="login">' + esc(L.heroLogin) + '</button>' +
+        '<p class="fine">' + esc(L.statLine(DATA.stats || { events: EVENTS.length, clubs: DATA.venues.length })) + ' ' + esc(L.heroFine) + '</p></div></div>';
+    h += '<section class="how"><h2 class="sub">' + esc(L.howTitle) + '</h2><ol>' + L.how.map(function (x) {
+      return '<li><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></li>';
+    }).join('') + '</ol></section>';
+    h += '<section class="feats"><h2 class="sub">' + esc(L.featsTitle) + '</h2><dl>' + L.feats.filter(function (x) { return x[2] !== 'ai' || DATA.features.ai; }).map(function (x) {
+      return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>';
+    }).join('') + '</dl></section>';
+    return h + '<section class="panel promise"><h2>' + esc(L.promiseTitle) + '</h2><p>' + esc(L.promise) + '</p></section>';
+  }
+
   function viewLegal(page) {
     var L = t();
     var h = '<button type="button" class="back" id="back" data-action="back">' + ICON.back + esc(L.back) + '</button>';
@@ -858,26 +1263,244 @@
     return h + '</article>';
   }
 
+  /* ---------- Trinkspiele ---------- */
+  var GAME_IDS = ['nie', 'eher', 'runde'];
+  var GAME_PREMIUM = { nie: false, eher: true, runde: true };
+  var GAME_ROUND = 40, GAME_WATER = 12, GAME_MAX_PLAYERS = 12;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  }
+  function gameFor(id) {
+    if (!state.game || state.game.id !== id) state.game = { id: id, phase: 'intro', deck: null, preview: false, total: 0, seq: [], i: 0, dirs: [], err: '', busy: false };
+    return state.game;
+  }
+  function gamePlayers() {
+    return state.gamePlayers.map(function (n) { return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 16); }).filter(Boolean);
+  }
+  /** Mischt eine Runde: höchstens 40 Karten, alle 12 Karten eine Wasserpause, in der Stempelrunde mit Namen. */
+  function dealGame(g) {
+    var players = gamePlayers(), n = players.length, turn = 0;
+    var cards = g.preview ? g.deck.slice() : shuffle(g.deck.slice()).slice(0, GAME_ROUND);
+    g.seq = [];
+    cards.forEach(function (c, k) {
+      if (!g.preview && k && k % GAME_WATER === 0) g.seq.push({ type: 'water' });
+      var x = { type: c.type || g.id, de: c.de, en: c.en };
+      if (g.id === 'runde' && n) {
+        var pi = turn++ % n, qi = (pi + 1 + Math.floor(Math.random() * (n - 1))) % n;
+        x.p = players[pi]; x.q = players[qi];
+      }
+      g.seq.push(x);
+    });
+    g.i = 0;
+    g.dirs = [];
+    g.phase = 'play';
+  }
+  function gameText(x) {
+    return String(x[state.lang] || x.de).replace(/\{p\}/g, x.p || '').replace(/\{q\}/g, x.q || '');
+  }
+  /* Farbe der Karte: in der Stempelrunde nach Art, sonst reihum durch die Druckfarben */
+  var GAME_COLORS = { duel: 'hiphop', cat: 'dnb', vote: 'rave', truth: 'latin', rule: 'festival', all: 'house', task: 'pop', water: 'techno' };
+  var GAME_TURNS = { nie: ['latin', 'pop', 'dnb', 'festival'], eher: ['rave', 'hiphop', 'house', 'pop'] };
+  var GAME_COVER = { nie: ['latin', 'latin'], eher: ['rave', 'party'], runde: ['house', 'festival'] };
+  function gameColor(g, x, i) { return GAME_COLORS[x.type] || GAME_TURNS[g.id][i % 4]; }
+  function fairPanel() {
+    var L = t();
+    return '<section class="panel fair"><h2>' + esc(L.fairTitle) + '</h2><ul>' + L.fair.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<p class="fine">' + link('youth', legalName('youth')) + '</p></section>';
+  }
+  function gameBadge(id) {
+    var L = t();
+    return '<span class="gbadge">' + (GAME_PREMIUM[id] ? ICON.star : '') + esc(GAME_PREMIUM[id] ? L.gamePremium : L.gameFree) + '</span>';
+  }
+  function gameArt(id) { return window.NS_POSTER.art(GAME_COVER[id][1], 'spiel-' + id); }
+  function viewGames() {
+    var L = t();
+    var h = '<h1 class="title" id="view-title" tabindex="-1">' + esc(L.gamesTitle) + '</h1>';
+    if (!me().adult) return h + '<p class="note">' + esc(L.gamesAdult) + '</p>';
+    h += '<p class="lede">' + esc(L.gamesLead) + '</p><ul class="reel covers">';
+    GAME_IDS.forEach(function (id) {
+      var info = L.gameList[id], locked = GAME_PREMIUM[id] && !isPremium();
+      h += '<li class="cover" style="--g:var(--g-' + GAME_COVER[id][0] + ')"><div class="coverart" aria-hidden="true">' + gameArt(id) + '</div><div class="coverin">' + gameBadge(id) +
+        '<h2>' + esc(info[0]) + '</h2><p>' + esc(info[1]) + '</p>' +
+        '<button type="button" class="inkbtn" id="play-' + id + '" data-action="game-open" data-id="' + id + '" aria-label="' + esc((locked ? L.gameTry : L.gamePlay) + ': ' + info[0]) + '">' + esc(locked ? L.gameTry : L.gamePlay) + '</button></div></li>';
+    });
+    return h + '</ul>' + fairPanel();
+  }
+  function cardParts(g, i) {
+    var L = t(), x = g.seq[i];
+    if (x.type === 'water') return [L.gameTypes.water, L.gameWater];
+    if (g.id === 'nie') return [L.gameNie, '… ' + gameText(x) + '.'];
+    if (g.id === 'eher') return [L.gameEher, '… ' + gameText(x) + '?'];
+    return [L.gameTypes[x.type] || '', gameText(x)];
+  }
+  function gameCardHtml(g, i, ratio) {
+    var c = cardParts(g, i), x = g.seq[i], size = window.NS_POSTER.fit(c[1], (100 * ratio - 34) / 1.1, 14);
+    return '<div class="poster gcard" style="--g:var(--g-' + gameColor(g, x, i) + ')"><div class="p-in"><p class="p-when"><span>' + esc(c[0]) + '</span></p>' +
+      '<p class="gtext" style="font-size:' + size + 'cqw">' + esc(c[1]) + '</p></div></div>' +
+      '<button type="button" class="tap" id="tap-' + i + '" data-action="game-next" aria-label="' + esc(c[0] + ' ' + c[1]) + '"></button>';
+  }
+  function ruleHtml(g) {
+    if (g.id !== 'runde') return '';
+    for (var k = g.i - 1; k >= 0; k--) if (g.seq[k].type === 'rule') return '<b>' + esc(t().gameRuleOn) + '</b> ' + esc(gameText(g.seq[k]));
+    return '';
+  }
+  function viewGame(id) {
+    var L = t(), g = gameFor(id), info = L.gameList[id];
+    if (!me().adult) return viewGames();
+    if (g.phase === 'play') {
+      return '<h1 class="sr" id="view-title" tabindex="-1">' + esc(info[0]) + '</h1>' +
+        '<div class="gtop"><button type="button" class="back" id="game-quit" data-action="game-quit">' + ICON.back + esc(L.gameQuit) + '</button><span id="gcount"></span></div>' +
+        '<div class="gprog" aria-hidden="true"><i id="gbar"></i></div>' +
+        '<section class="deckcol" id="deckcol" aria-label="' + esc(info[0]) + '"><div class="deck" id="deck"></div>' +
+        '<div class="deckctl two"><button type="button" class="ctl undo" id="game-back" data-action="game-back" aria-label="' + esc(L.gameBack) + '">' + ICON.undo + '</button>' +
+          '<button type="button" class="ctl next" id="game-next" data-action="game-next">' + esc(L.gameNext) + '</button></div>' +
+        '<p class="grule" id="grule"></p><p class="howto">' + esc(L.gameTap) + '</p><p class="sr" id="decknow" aria-live="polite"></p></section>';
+    }
+    var h = '<button type="button" class="back" id="back" data-action="games">' + ICON.back + esc(L.gameAll) + '</button>';
+    h += '<div class="gintro" style="--g:var(--g-' + GAME_COVER[id][0] + ')"><div class="coverart" aria-hidden="true">' + gameArt(id) + '</div>' +
+      '<div><h1 class="title" id="view-title" tabindex="-1">' + esc(g.phase === 'end' ? L.gameOverTitle : (g.phase === 'paywall' ? L.gamePaywallTitle : info[0])) + '</h1>';
+    if (g.phase === 'end') {
+      return h + '<p class="lede">' + esc(L.gameOverText) + '</p><div class="acts"><button type="button" class="primary" id="game-again" data-action="game-again">' + esc(L.gameAgain) + '</button>' +
+        '<button type="button" class="ghost" id="game-invite" data-action="fr-invite">' + ICON.share + esc(L.gameOverInvite) + '</button></div></div></div>';
+    }
+    if (g.phase === 'paywall') {
+      return h + '<p class="lede">' + esc(L.gamePaywall(g.total)) + '</p><div class="acts"><button type="button" class="primary" id="game-prem" data-action="premium">' + ICON.star + esc(L.gamePaywallBtn) + '</button></div></div></div>';
+    }
+    // Vor dem Spiel: Regeln, bei der Stempelrunde die Namen
+    h += '<p class="lede">' + esc(L.gameRules[id]) + '</p>';
+    if (GAME_PREMIUM[id] && !isPremium()) h += '<p class="note">' + esc(L.gameTryNote) + '</p>';
+    h += '<form id="gameForm" novalidate>';
+    if (id === 'runde') {
+      h += '<fieldset class="field gplayers"><legend>' + esc(L.gamePlayers) + '</legend>';
+      state.gamePlayers.forEach(function (name, i) {
+        h += '<div class="gp"><input class="input" id="game-p-' + i + '" data-i="' + i + '" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next" value="' + esc(name) + '" aria-label="' + esc(L.gamePlayer(i + 1)) + '" placeholder="' + esc(L.gamePlayer(i + 1)) + '">' +
+          (state.gamePlayers.length > 2 ? '<button type="button" class="xbtn" id="game-del-' + i + '" data-action="game-delp" data-i="' + i + '" aria-label="' + esc(L.gameDelPlayer(i + 1)) + '">×</button>' : '') + '</div>';
+      });
+      if (state.gamePlayers.length < GAME_MAX_PLAYERS) h += '<button type="button" class="linkbtn quiet" id="game-addp" data-action="game-addp">' + ICON.plus + ' ' + esc(L.gameAddPlayer) + '</button>';
+      h += '<p class="fine">' + esc(L.gamePlayersFine) + '</p></fieldset>';
+    }
+    h += '<p class="err" id="game-err" role="alert">' + esc(g.err) + '</p>';
+    h += '<button type="submit" class="primary wide" id="game-start"' + (g.busy ? ' disabled' : '') + '>' + esc(L.gameStart) + '</button></form></div></div>';
+    return h + fairPanel();
+  }
+  function startGame() {
+    var g = state.game, L = t();
+    if (!g || g.busy) return;
+    g.err = '';
+    if (g.id === 'runde' && gamePlayers().length < 2) { g.err = L.gameNeedPlayers; render(); focusId('game-p-0'); return; }
+    var ready = g.deck ? Promise.resolve() : api('/api/games/deck', { game: g.id }).then(function (r) {
+      g.deck = r.cards; g.preview = !!r.preview; g.total = r.total;
+    });
+    g.busy = true;
+    render();
+    ready.then(function () {
+      g.busy = false;
+      dealGame(g);
+      render();
+      window.scrollTo(0, 0);
+      focusId('tap-0');
+    }, function (err) {
+      g.busy = false;
+      g.err = errText(err);
+      render();
+    });
+  }
+  /* Die Karten liegen auf demselben Stapel wie die Plakate, nur ohne Stempel: beide Richtungen heißen „weiter“ */
+  function mountGame() {
+    var el = document.getElementById('deck'), g = state.game;
+    GAME = window.NS_SWIPE.deck(el, {
+      plain: true,
+      list: function () {
+        var ratio = el.clientHeight / Math.max(1, el.clientWidth), out = [];
+        for (var i = g.i; i < Math.min(g.seq.length, g.i + 4); i++) out.push({ id: i, tilt: ((i * 37) % 7 - 3) * 0.7, html: gameCardHtml(g, i, ratio) });
+        return out;
+      },
+      commit: function (id, dir) { g.dirs[g.i] = dir; g.i++; },
+      changed: function () { afterCard(true); }
+    });
+    afterCard(false);
+  }
+  function afterCard(moved) {
+    var g = state.game, n = g.seq.length, L = t();
+    if (g.i >= n) {
+      g.phase = g.preview ? 'paywall' : 'end';
+      setTimeout(function () { if (state.game !== g || state.view.type !== 'game') return; render(); window.scrollTo(0, 0); focusId('view-title'); }, calm.matches ? 0 : 340);
+      return;
+    }
+    document.getElementById('gcount').textContent = L.gameCount(g.i + 1, n);
+    document.getElementById('gbar').style.width = Math.round((g.i + 1) / n * 100) + '%';
+    document.getElementById('grule').innerHTML = ruleHtml(g);
+    document.getElementById('game-back').disabled = !g.i;
+    if (moved) document.getElementById('decknow').textContent = cardParts(g, g.i).join(' ');
+  }
+  function stepGame(d) {
+    var g = state.game, at = document.activeElement;
+    if (!g || g.phase !== 'play' || !GAME) return;
+    var onCard = at && at.classList.contains('tap');
+    if (d > 0) GAME.commit(1);
+    else if (g.i > 0) { g.i--; GAME.bring(g.dirs[g.i] || 1); }
+    if (onCard) focusId('tap-' + g.i);
+  }
+
   /* ---------- Dialoge ---------- */
-  function authDialog(d) {
+  function profileFields(d, x) {
     var L = t(), h = '';
-    h += '<h2 id="dlg-title">' + esc(L.authTitle[d.reason]) + '</h2><p>' + esc(L.authText[d.reason]) + '</p>';
-    h += '<form id="authForm" novalidate>' +
-      '<div class="field"><label for="auth-email">' + esc(L.emailLabel) + '</label>' +
-      '<input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" value="' + esc(d.email || '') + '" aria-describedby="auth-email-err"' + (d.errEmail ? ' aria-invalid="true"' : '') + '>' +
-      '<p class="err" id="auth-email-err">' + (d.errEmail ? esc(L.errEmail) : '') + '</p></div>' +
-      '<div class="field"><label for="auth-birth">' + esc(L.birthLabel) + '</label>' +
-      '<input class="input" id="auth-birth" name="birthdate" type="date" autocomplete="bday" min="1900-01-01" max="' + esc(DATA.today) + '" value="' + esc(d.birth || '') + '" aria-describedby="auth-birth-help auth-birth-err"' + (d.errBirth ? ' aria-invalid="true"' : '') + '>' +
-      '<p class="fine" id="auth-birth-help" style="margin:0">' + esc(L.birthHelp) + '</p>' +
-      '<p class="err" id="auth-birth-err">' + (d.errBirth ? esc(d.errBirth === true ? L.errBirth : d.errBirth) : '') + '</p></div>' +
-      '<div class="check"><input id="auth-privacy" name="privacy" type="checkbox"' + (d.privacy ? ' checked' : '') + ' aria-describedby="auth-privacy-err"' + (d.errPrivacy ? ' aria-invalid="true"' : '') + '>' +
-      '<label for="auth-privacy">' + esc(L.privacyLabel1) + link('privacy', L.privacyName) + esc(L.privacyLabel2) + '</label></div>' +
-      '<p class="err" id="auth-privacy-err">' + (d.errPrivacy ? esc(L.errPrivacy) : '') + '</p>' +
-      '<p class="err" id="auth-err" role="alert">' + (d.error ? esc(d.error) : '') + '</p>' +
-      '<button type="submit" class="primary hot wide" id="auth-submit"' + (d.busy ? ' disabled' : '') + '>' + esc(L.authSubmit) + '</button>' +
+    h += '<div class="field"><label for="' + x + '-name">' + esc(L.nameLabel) + '</label>' +
+      '<input class="input" id="' + x + '-name" name="name" maxlength="24" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" value="' + esc(d.name || '') + '" aria-describedby="' + x + '-name-help ' + x + '-name-err"' + (d.errName ? ' aria-invalid="true"' : '') + '>' +
+      '<p class="fine" id="' + x + '-name-help" style="margin:0">' + esc(L.nameHelp) + '</p>' +
+      '<p class="err" id="' + x + '-name-err">' + (d.errName ? esc(L.errName) : '') + '</p></div>';
+    h += '<fieldset class="field"><legend>' + esc(L.genderLabel) + '</legend><div class="gpick">';
+    ['m', 'w', 'd'].forEach(function (g) {
+      h += '<label class="gopt"><input type="radio" name="' + x + '-gender" id="' + x + '-g-' + g + '" value="' + g + '"' + (d.gender === g ? ' checked' : '') + '><span>' + esc(L.genders[g]) + '</span></label>';
+    });
+    h += '</div><p class="err" id="' + x + '-gender-err" role="alert">' + (d.errGender ? esc(L.errGender) : '') + '</p></fieldset>';
+    return h;
+  }
+  function findCheck(d, x, adult) {
+    var L = t();
+    if (adult === false) return '<p class="fine" style="margin:1rem 0 0">' + esc(L.findMinor) + '</p>';
+    return '<div class="check"><input id="' + x + '-find" name="findable" type="checkbox"' + (d.findable ? ' checked' : '') + '><label for="' + x + '-find">' + esc(L.findLabel) + '</label></div>';
+  }
+  function authDialog(d) {
+    var L = t(), reg = d.mode !== 'login', h = '';
+    h += '<div class="seg full authseg" role="group">' +
+      '<button type="button" id="mode-reg" data-action="auth-mode" data-mode="register" aria-pressed="' + reg + '">' + esc(L.newHere) + '</button>' +
+      '<button type="button" id="mode-login" data-action="auth-mode" data-mode="login" aria-pressed="' + !reg + '">' + esc(L.haveAccount) + '</button></div>';
+    h += '<h2 id="dlg-title" tabindex="-1">' + esc(L.authHead[reg ? 'register' : 'login']) + '</h2><p>' + esc(d.why === 'event' && reg ? L.guestWhy : L.authLead[reg ? 'register' : 'login']) + '</p>';
+    if (state.picks.length) h += '<p class="note">' + esc(L.guestPicks(state.picks.length)) + '</p>';
+    h += '<form id="authForm" novalidate>';
+    if (reg) h += profileFields(d, 'auth');
+    h += '<div class="field"><label for="auth-email">' + esc(L.emailLabel) + '</label>' +
+      '<input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="' + esc(d.email || '') + '" aria-describedby="auth-email-err"' + (d.errEmail ? ' aria-invalid="true"' : '') + '>' +
+      '<p class="err" id="auth-email-err">' + (d.errEmail ? esc(L.errEmail) : '') + '</p></div>';
+    if (reg) {
+      h += '<div class="field"><label for="auth-birth">' + esc(L.birthLabel) + '</label>' +
+        '<input class="input" id="auth-birth" name="birthdate" type="date" autocomplete="bday" min="1900-01-01" max="' + esc(DATA.today) + '" value="' + esc(d.birth || '') + '" aria-describedby="auth-birth-help auth-birth-err"' + (d.errBirth ? ' aria-invalid="true"' : '') + '>' +
+        '<p class="fine" id="auth-birth-help" style="margin:0">' + esc(L.birthHelp) + '</p>' +
+        '<p class="err" id="auth-birth-err">' + (d.errBirth ? esc(d.errBirth === true ? L.errBirth : d.errBirth) : '') + '</p></div>';
+      h += findCheck(d, 'auth');
+      h += '<div class="check"><input id="auth-privacy" name="privacy" type="checkbox"' + (d.privacy ? ' checked' : '') + ' aria-describedby="auth-privacy-err"' + (d.errPrivacy ? ' aria-invalid="true"' : '') + '>' +
+        '<label for="auth-privacy">' + esc(L.privacyLabel1) + link('privacy', legalName('privacy')) + esc(L.privacyLabel2) + '</label></div>' +
+        '<p class="err" id="auth-privacy-err">' + (d.errPrivacy ? esc(L.errPrivacy) : '') + '</p>';
+    }
+    h += '<p class="err" id="auth-err" role="alert">' + (d.error ? esc(d.error) : '') + '</p>' +
+      '<button type="submit" class="primary hot wide" id="auth-submit"' + (d.busy ? ' disabled' : '') + '>' + esc(reg ? L.authSubmitReg : L.authSubmitLogin) + '</button>' +
     '</form>';
     h += '<p class="fine" style="margin-top:1rem">' + esc(L.authFine) + '</p>';
     h += '<button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.cancel) + '</button>';
+    return h;
+  }
+  function profileDialog(d) {
+    var L = t(), m = me(), h = '';
+    h += '<h2 id="dlg-title" tabindex="-1">' + esc(d.locked ? L.profNeedTitle : L.profTitle) + '</h2>';
+    if (d.locked) h += '<p>' + esc(L.profNeedText) + '</p>';
+    h += '<form id="profileForm" novalidate>' + profileFields(d, 'prof') + findCheck(d, 'prof', m.adult) +
+      '<p class="err" id="prof-err" role="alert">' + (d.error ? esc(d.error) : '') + '</p>' +
+      '<button type="submit" class="primary hot wide" id="prof-submit"' + (d.busy ? ' disabled' : '') + '>' + esc(L.profSave) + '</button></form>';
+    if (!d.locked) h += '<div class="acts"><button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.cancel) + '</button></div>';
+    // Das Fenster ist Pflicht, aber niemand soll darin festsitzen
+    else h += '<div class="acts outs">' + link('privacy', legalName('privacy')) + '<button type="button" class="linkbtn quiet" id="prof-out" data-action="logout">' + esc(L.logout) + '</button></div>';
     return h;
   }
   function chatDialog() {
@@ -906,7 +1529,7 @@
       }).join('') + '</div>';
     }
     h += '<form class="chatform" id="chatForm"><label class="sr" for="chat-input">' + esc(L.aiPlaceholder) + '</label>' +
-      '<input class="input" id="chat-input" maxlength="1000" autocomplete="off" placeholder="' + esc(L.aiPlaceholder) + '" value="' + esc(a.draft) + '">' +
+      '<input class="input" id="chat-input" maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="' + esc(L.aiPlaceholder) + '" value="' + esc(a.draft) + '">' +
       '<button type="submit" class="primary hot" id="chat-send"' + (a.busy ? ' disabled' : '') + '>' + esc(L.aiSend) + '</button></form>';
     h += '<p class="fine" style="margin:.5rem 0 0">' + esc(L.aiFine) + (a.left !== null ? ' ' + esc(L.aiLeft(a.left)) + '.' : '') + '</p>';
     h += '<div class="chatfine"><button type="button" class="linkbtn" data-action="ai-clear">' + esc(L.aiClear) + '</button>' +
@@ -916,19 +1539,36 @@
   function dialogHtml(d) {
     var L = t(), h = '';
     if (d.type === 'auth') h = authDialog(d);
+    else if (d.type === 'profile') h = profileDialog(d);
     else if (d.type === 'music') h = musicDialog();
     else if (d.type === 'chat') h = chatDialog();
     else if (d.type === 'sent') {
       h += '<h2 id="dlg-title">' + esc(L.sentTitle) + '</h2><p>' + esc(L.sentText(d.email)) + '</p>';
-      if (d.devLink) h += '<p class="note">' + esc(L.sentDev) + '</p><div class="acts"><a class="primary hot" id="dlg-go" href="' + esc(d.devLink) + '">' + esc(L.sentDevBtn) + '</a></div>';
+      if (d.devLink) h += '<p class="note">' + esc(L.sentDev) + '</p><div class="acts"><button type="button" class="primary hot" id="dlg-go" data-action="devconfirm" data-link="' + esc(d.devLink) + '">' + esc(L.sentDevBtn) + '</button></div>';
+      if (d.devNoAccount) h += '<p class="note">' + esc(L.sentDevNone) + '</p>';
       h += '<div class="acts"><button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.close) + '</button></div>';
+    } else if (d.type === 'welcome') {
+      h += '<div class="stampmark on inline" aria-hidden="true"><span>' + esc(L.gone) + '</span></div>';
+      h += '<h2 id="dlg-title">' + esc(L.welcomeTitle(me().name)) + '</h2><p>' + esc(L.welcomeText) + '</p>';
+      h += '<div class="acts"><button type="button" class="primary" id="dlg-go" data-action="fr-invite">' + ICON.share + esc(L.frInvite) + '</button>' +
+        '<button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.welcomeGo) + '</button></div>';
+    } else if (d.type === 'invite') {
+      var p = d.person;
+      h += '<h2 id="dlg-title">' + esc(L.inviteTitle) + '</h2><div class="person solo">' + avatar(p, 'lg') + '<div class="pbody"><b>' + esc(p.name) + '</b><span class="fine">' + esc(genderName(p.gender)) + '</span></div></div>';
+      h += '<p>' + esc(L.inviteText(p.name, genderName(p.gender))) + '</p>';
+      h += '<div class="acts"><button type="button" class="primary" id="dlg-go" data-action="invite-yes" data-id="' + esc(p.id) + '">' + ICON.plus + esc(L.inviteAdd) + '</button>' +
+        '<button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.inviteNo) + '</button></div>';
+    } else if (d.type === 'block') {
+      h += '<h2 id="dlg-title">' + esc(L.frBlockTitle(d.person.name)) + '</h2><p>' + esc(L.frBlockText(d.person.name)) + '</p>';
+      h += '<div class="acts"><button type="button" class="primary hot" id="dlg-go" data-action="fr-block-yes" data-id="' + esc(d.person.id) + '">' + esc(L.frBlock) + '</button>' +
+        '<button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.cancel) + '</button></div>';
     } else if (d.type === 'upsell') {
       var u = L.up[d.feature];
       h += '<h2 id="dlg-title">' + esc(u[0]) + '</h2><p>' + esc(u[1]) + '</p><p class="fine">' + esc(L.upPrice) + '</p>';
       h += '<div class="acts"><button type="button" class="primary hot" id="dlg-go" data-action="to-premium">' + ICON.star + esc(L.seePremium) + '</button>' +
         '<button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.close) + '</button></div>';
     }
-    return '<div class="scrim" data-action="close"></div><div class="dialog' + (d.type === 'chat' && DATA.features.ai ? ' chat' : '') + '" role="dialog" aria-modal="true" aria-labelledby="dlg-title"><div class="grip" aria-hidden="true"></div>' + h + '</div>';
+    return '<div class="scrim" data-action="close"></div><div class="dialog' + (d.type === 'chat' && DATA.features.ai ? ' chat' : '') + '" role="dialog" aria-modal="true" aria-labelledby="dlg-title"><div class="grip' + (d.locked ? ' fixed' : '') + '" aria-hidden="true"></div>' + h + '</div>';
   }
   function musicDialog() {
     var L = t(), base = EVENTS.filter(function (e) { return e.city === state.city; }), onClubs = state.view.type === 'clubs';
@@ -941,27 +1581,11 @@
     });
     return h + '</div><button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.close) + '</button>';
   }
-  function gateHtml() {
-    var L = t(), h = '<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" style="--g:var(--g-rave)">' +
-      '<div class="gateart" aria-hidden="true">' + window.NS_POSTER.art('party', 'nightstamp-tuer-3') + '<div class="stampmark"><span>' + esc(L.gateStamp) + '</span></div></div><div class="gatein">';
-    if (state.gate === 'denied') {
-      h += '<h2 id="gate-title">' + esc(L.gateDenied) + '</h2><p>' + esc(L.gateDeniedText) + '</p>' +
-        '<div class="acts"><button type="button" class="ghost" id="gate-retry" data-action="gate-retry">' + esc(L.gateRetry) + '</button></div>';
-    } else {
-      h += '<h2 id="gate-title">' + esc(L.gateTitle) + '</h2><p>' + esc(L.gateText) + ' ' + esc(L.gateFine) + '</p>' +
-        '<div class="acts"><button type="button" class="primary hot" id="gate-yes" data-action="gate-yes">' + esc(L.gateYes) + '</button>' +
-        '<button type="button" class="ghost" id="gate-no" data-action="gate-no">' + esc(L.gateNo) + '</button></div>';
-    }
-    h += '<ul class="footlinks">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + '</ul>';
-    return h + '</div></div>';
-  }
-
   var layer = document.getElementById('layer');
   var page = document.getElementById('page');
   var fab = document.getElementById('aibtn');
   var app = document.getElementById('app');
 
-  function gateShown() { return state.gate !== 'ok' && state.view.type !== 'legal'; }
   function setInert(on) {
     [page].forEach(function (el) {
       if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
@@ -970,11 +1594,10 @@
     document.body.style.overflow = on ? 'hidden' : '';
   }
   function renderLayer() {
-    if (gateShown()) { layer.innerHTML = gateHtml(); setInert(true); return; }
     if (!state.dialog) { layer.innerHTML = ''; setInert(false); return; }
     layer.innerHTML = dialogHtml(state.dialog);
     setInert(true);
-    window.NS_SWIPE.sheet(layer.querySelector('.dialog'), function () { closeDialog(); });
+    if (!state.dialog.locked) window.NS_SWIPE.sheet(layer.querySelector('.dialog'), function () { closeDialog(); });
     var box = document.getElementById('msgs');
     if (box) box.scrollTop = box.scrollHeight;
   }
@@ -989,39 +1612,59 @@
     if (!state.dialog) state.returnFocus = a && a.id ? a.id : null;
     state.dialog = d;
     renderLayer();
-    focusId(d.type === 'auth' ? 'auth-email' : (d.type === 'chat' && state.ai.consent ? 'chat-input' : 'dlg-go')) || focusId('dlg-close');
+    // Am Handy nicht sofort ins Feld springen: Sonst klappt die Tastatur auf, bevor man das Formular gesehen hat
+    var first = d.type === 'auth' ? (d.mode === 'login' ? 'auth-email' : 'auth-name') : (d.type === 'profile' ? 'prof-name' : null);
+    if (first) focusId(fine.matches ? first : 'dlg-title');
+    else focusId(d.type === 'chat' && state.ai.consent ? 'chat-input' : 'dlg-go') || focusId('dlg-close');
   }
-  function closeDialog(keepFocus) {
+  function closeDialog(keepFocus, force) {
+    if (state.dialog && state.dialog.locked && !force) return;
     state.dialog = null;
     renderLayer();
     if (!keepFocus) focusId(state.returnFocus);
   }
 
   /* ---------- Zeichnen ---------- */
+  function current(id, on) {
+    var el = document.getElementById(id);
+    if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  }
   function renderChrome() {
     var L = t(), vt = state.view.type;
     document.documentElement.lang = state.lang;
     document.getElementById('foot').innerHTML = DATA
-      ? '<ul class="footlinks">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + '</ul><p>' + esc(L.footNote(fmtStand())) + '</p>'
+      ? '<ul class="footlinks">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + (me() ? '<li><button type="button" class="linkbtn" id="foot-lang" data-action="lang" lang="' + (state.lang === 'de' ? 'en' : 'de') + '" aria-label="' + esc(L.langSwitch) + '">' + esc(L.langName) + '</button></li>' : '') + '</ul><p>' + esc(L.footNote(fmtStand())) + '</p>'
       : '';
-    var lb = document.getElementById('langbtn');
+    var lb = document.getElementById('langbtn'), m = me(), prem = document.getElementById('nav-premium'), acc = document.getElementById('nav-account'), login = document.getElementById('nav-login');
+    document.body.classList.toggle('out', !m);
     lb.textContent = state.lang === 'de' ? 'EN' : 'DE';
     lb.setAttribute('aria-label', L.langSwitch);
-    document.getElementById('bar').setAttribute('aria-label', L.nav);
+    lb.hidden = !!m;
+    login.hidden = !DATA || !!m;
+    login.textContent = L.signin;
+    prem.hidden = !m || isPremium();
+    prem.innerHTML = ICON.star + '<span>' + esc(L.premium) + '</span>';
+    acc.hidden = !m;
+    acc.innerHTML = m ? avatar(meAsPerson()) + '<span class="sr">' + esc(L.account) + '</span>' : '';
+    var nav = document.getElementById('bar');
+    nav.setAttribute('aria-label', L.nav);
+    nav.hidden = !m;
+    document.getElementById('nav-games').hidden = !m || !m.adult;
     [
-      ['nav-discover', ICON.stack, L.discover, vt === 'list'],
+      ['nav-discover', ICON.stack, L.discover, vt === 'list' || vt === 'event'],
       ['nav-clubs', ICON.door, L.clubs, vt === 'clubs' || vt === 'club'],
       ['nav-nights', ICON.stamp, L.nights, vt === 'nights'],
-      ['nav-premium', ICON.star, L.premium, vt === 'premium'],
-      ['nav-account', ICON.person, me() ? L.account : L.signin, vt === 'account']
-    ].forEach(function (x) {
-      var el = document.getElementById(x[0]);
-      el.innerHTML = x[1] + '<span>' + esc(x[2]) + '</span>';
-      if (x[3]) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
-    });
+      ['nav-friends', ICON.users, L.friends, vt === 'friends'],
+      ['nav-games', ICON.cards, L.games, vt === 'games' || vt === 'game']
+    ].forEach(function (x) { document.getElementById(x[0]).innerHTML = x[1] + '<span>' + esc(x[2]) + '</span>'; current(x[0], x[3]); });
+    current('nav-premium', vt === 'premium');
+    current('nav-account', vt === 'account');
+    var asks = social().incoming.length;
+    if (asks) document.getElementById('nav-friends').insertAdjacentHTML('beforeend', '<b class="badge">' + asks + '<span class="sr"> ' + esc(L.frRequests) + '</span></b>');
     renderBadge(false);
-    fab.innerHTML = ICON.spark + '<span>' + esc(L.aiBtn) + '</span>';
-    fab.hidden = !DATA;
+    fab.innerHTML = ICON.spark + '<span class="long">' + esc(L.aiBtn) + '</span><span class="short">' + esc(L.aiShort) + '</span>';
+    fab.setAttribute('aria-label', L.aiBtn);
+    fab.hidden = !m;
   }
   function renderBadge(hop) {
     var el = document.getElementById('nav-nights'), k = DATA ? nightEvents().length : 0, b = el.querySelector('.badge');
@@ -1031,7 +1674,10 @@
   }
   function render() {
     var v = state.view, keep = document.activeElement && document.activeElement.id;
-    DECK = STRIP = null;
+    DECK = STRIP = GAME = null;
+    // Ohne Konto gibt es nur die Startseite und die Rechtstexte
+    if (DATA && !me() && v.type !== 'legal') { state.view = v = { type: 'welcome' }; }
+    else if (me() && v.type === 'welcome') { state.view = v = { type: 'list' }; }
     renderChrome();
     if (!DATA) {
       app.innerHTML = state.loadError
@@ -1040,21 +1686,28 @@
       renderLayer();
       return;
     }
-    if (v.type === 'account' && !me()) { state.view = v = { type: 'list' }; }
     var ev = v.type === 'event' ? eventById(v.id) : null;
     var cl = v.type === 'club' ? venue(v.id) : null;
-    if (ev) app.innerHTML = viewEvent(ev);
+    if (v.type === 'welcome') app.innerHTML = viewWelcome();
+    else if (ev) app.innerHTML = viewEvent(ev);
     else if (cl) app.innerHTML = viewClub(cl);
     else if (v.type === 'clubs') { app.innerHTML = viewClubs(); mountStrip(); }
     else if (v.type === 'nights') app.innerHTML = viewNights();
     else if (v.type === 'premium') app.innerHTML = viewPremium();
     else if (v.type === 'account') app.innerHTML = viewAccount();
+    else if (v.type === 'friends') app.innerHTML = viewFriends();
+    else if (v.type === 'games') app.innerHTML = viewGames();
+    else if (v.type === 'game' && Object.prototype.hasOwnProperty.call(GAME_PREMIUM, v.id)) app.innerHTML = viewGame(v.id);
     else if (v.type === 'legal') app.innerHTML = viewLegal(v.page);
-    else { state.view = { type: 'list' }; app.innerHTML = viewList(); mountStrip(); mountDeck(); }
-    page.setAttribute('data-view', state.view.type);
+    else { state.view = { type: 'list' }; app.innerHTML = viewList(); }
+    var play = state.view.type === 'game' && !!document.getElementById('gbar');
+    page.setAttribute('data-view', play ? 'play' : state.view.type);
+    // Erst jetzt stimmt die Höhe des Stapels, und danach richtet sich der Satz der Plakate
+    if (play) mountGame();
+    else if (document.getElementById('deck')) { if (state.view.type === 'list') mountStrip(); mountDeck(); }
     state.just = null;
     renderLayer();
-    if (keep && !state.dialog && !gateShown()) focusId(keep);
+    if (keep && !state.dialog) focusId(keep);
   }
 
   /* ---------- Entdecken: Stapel, Datumsband, Städte ---------- */
@@ -1084,7 +1737,6 @@
     if (!me()) {
       state.picks.push(id);
       savePicks();
-      if (!state.toldSaved) { state.toldSaved = true; toast(t().saved, { label: t().signin, action: 'confirm-picks' }); }
       return;
     }
     state.sending[id] = 1;
@@ -1096,18 +1748,22 @@
     });
   }
   function afterSwipe(moved) {
-    var rib = document.getElementById('ribbon'), top = deckEvents()[0], L = t();
+    var rib = document.getElementById('ribbon'), end = document.getElementById('deckend'), cta = document.getElementById('cta-signup'), top = deckEvents()[0], L = t();
     renderBadge(moved);
-    if (!rib) return;
+    if (!end) return;
+    end.innerHTML = deckEndHtml();
+    end.toggleAttribute('inert', !!top);
+    document.getElementById('d-undo').disabled = !state.trail.length;
+    document.getElementById('d-skip').disabled = document.getElementById('d-yes').disabled = !top;
+    if (moved) document.getElementById('decknow').textContent = top ? L.now(top.title + ', ' + whenText(top) + ', ' + top.venue.name) : end.querySelector('.endt').textContent;
+    if (cta) {
+      if (cta.textContent !== L.heroCta(state.picks.length)) { cta.textContent = L.heroCta(state.picks.length); cta.classList.remove('hop'); void cta.offsetWidth; if (moved) cta.classList.add('hop'); }
+      return;
+    }
     rib.innerHTML = ribbonHtml();
     var cur = rib.querySelector('[aria-current]');
     if (cur) rib.scrollTo({ left: cur.offsetLeft - rib.offsetLeft - 8, behavior: moved && !calm.matches ? 'smooth' : 'auto' });
     document.getElementById('listcol').innerHTML = listHtml();
-    document.getElementById('deckend').innerHTML = deckEndHtml();
-    document.getElementById('deckend').toggleAttribute('inert', !!top);
-    document.getElementById('d-undo').disabled = !state.trail.length;
-    document.getElementById('d-skip').disabled = document.getElementById('d-yes').disabled = !top;
-    if (moved) document.getElementById('decknow').textContent = top ? L.now(top.title + ', ' + whenText(top) + ', ' + top.venue.name) : L.endTitle(city(state.city)[state.lang]);
   }
   function undoSwipe() {
     var last = state.trail.pop();
@@ -1153,9 +1809,9 @@
     refresh(dir);
   }
   function maybeNudge() {
-    if (state.nudged || gateShown() || state.view.type !== 'list') return;
+    if (state.nudged || state.view.type !== 'welcome') return;
     state.nudged = true;
-    if (state.picks.length || me()) return;
+    if (state.picks.length) return;
     setTimeout(function () { if (DECK && !state.dialog && !state.trail.length) DECK.nudge(); }, 900);
   }
 
@@ -1188,15 +1844,16 @@
     state.buyErr = false;
     render();
     window.scrollTo(0, scroll || 0);
+    if (me() && me().needsProfile && view.type !== 'legal' && !state.dialog) openProfile(true);
   }
   function open(view, from) {
-    if (state.view.type === 'list') state.scrollY = window.scrollY || 0;
+    if (state.view.type === 'list' || state.view.type === 'welcome') state.scrollY = window.scrollY || 0;
     hush();
     remember(view);
     morph(from, function () { show(view); focusId('view-title'); }, view.type === 'event' ? function () { return app.querySelector('#evposter'); } : null);
   }
   function goList() {
-    if (state.view.type === 'list') { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); return; }
+    if (state.view.type === 'list' || state.view.type === 'welcome') { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); return; }
     open({ type: 'list' });
   }
   function goBack() {
@@ -1207,36 +1864,28 @@
     if (!DATA) return;
     var was = state.view, view = (evt.state && evt.state.v) || { type: 'list' };
     state.depth = Math.max(0, state.depth - 1);
-    state.dialog = null;
+    if (state.dialog && !state.dialog.locked) state.dialog = null;
     hush();
-    morph(was.type === 'event' ? app.querySelector('#evposter') : null, function () { show(view, view.type === 'list' ? state.scrollY : 0); }, function () {
+    morph(was.type === 'event' ? app.querySelector('#evposter') : null, function () { show(view, view.type === 'list' || view.type === 'welcome' ? state.scrollY : 0); }, function () {
       return was.type === 'event' ? app.querySelector('.card[data-pos="0"][data-id="' + was.id + '"]') : null;
     });
   });
 
   /* ---------- Aktionen mit Server ---------- */
-  function needLogin(reason) {
+  function needLogin(why) {
     if (me()) return false;
-    openDialog({ type: 'auth', reason: reason });
+    openDialog({ type: 'auth', mode: 'register', why: why });
     return true;
   }
   function sendGoing(id, on) {
     var e = eventById(id);
     return api('/api/going', { eventId: id, on: on }).then(function (r) { e.going = r.going; setMe(r.me); });
   }
-  /* „Ich gehe hin“ außerhalb des Stapels. Ohne Konto wird gemerkt, mit Konto zählt es sofort. */
+  /* „Ich gehe hin“ außerhalb des Stapels */
   function toggleIn(id) {
     var e = eventById(id);
-    if (!e) return;
+    if (!e || needLogin()) return;
     if (isPicked(e)) { unpick(id); render(); return; }
-    if (!me()) {
-      state.picks.push(id);
-      savePicks();
-      state.just = id;
-      render();
-      if (state.view.type !== 'event') toast(t().saved, { label: t().signin, action: 'confirm-picks' });
-      return;
-    }
     var on = !isGoing(e);
     sendGoing(id, on).then(function () { if (on) state.just = id; render(); }, fail);
   }
@@ -1254,7 +1903,7 @@
     return r.why && r.why.code === 'adults_only' ? t().pickLeft(r.left) : errText(r.why);
   }
   function confirmPicks() {
-    if (needLogin('vote')) return;
+    if (needLogin()) return;
     submitPicks().then(function (r) { render(); toast(picksText(r)); });
   }
   function sendReport(id, level) {
@@ -1276,7 +1925,7 @@
   }
   function buy() {
     var L = t();
-    if (needLogin('buy')) return;
+    if (needLogin()) return;
     if (!me().adult) { toast(L.err.adults_only); return; }
     var a = document.getElementById('buy-terms'), b = document.getElementById('buy-withdraw');
     if (!a || !b || !a.checked || !b.checked) {
@@ -1300,6 +1949,74 @@
       else if (tries > 0) setTimeout(function () { waitForPremium(tries - 1); }, 2000);
       else { render(); toast(t().paidSlow); }
     }, function () { toast(t().paidSlow); });
+  }
+
+  /* ---------- Freunde: Aktionen ---------- */
+  function friendCall(path, body, msg) {
+    return api(path, body).then(function (r) {
+      setSocial(r);
+      render();
+      if (msg) toast(typeof msg === 'function' ? msg(r) : msg);
+      return r;
+    }, function (err) { fail(err); throw err; });
+  }
+  function nameOf(id) { var p = personById(id); return p ? p.name : ''; }
+  function friendAction(a, id) {
+    var L = t();
+    if (a === 'fr-add') return friendCall('/api/friends/request', { id: id }, function () { return relOf(id) === 'friend' ? L.frNowFriends(nameOf(id)) : L.frReqSent; });
+    if (a === 'fr-accept') return friendCall('/api/friends/respond', { id: id, accept: true }, L.frNowFriends(nameOf(id)));
+    if (a === 'fr-decline') return friendCall('/api/friends/respond', { id: id, accept: false }, L.frDeclined);
+    if (a === 'fr-withdraw') return friendCall('/api/friends/remove', { id: id }, L.frWithdrawn);
+    if (a === 'fr-remove') return friendCall('/api/friends/remove', { id: id }, L.frRemoved);
+    if (a === 'fr-unblock') return friendCall('/api/friends/block', { id: id, on: false }, L.frUnblocked);
+    if (a === 'fr-block-yes') return friendCall('/api/friends/block', { id: id, on: true }, L.frBlockedDone);
+  }
+  function runFriend(a, id) {
+    var pr = friendAction(a, id);
+    if (pr) pr.catch(function () { render(); });
+  }
+  function searchFriends(q) {
+    var f = state.fr;
+    f.q = q;
+    f.short = q.trim().length < 2;
+    if (f.short) { f.results = null; render(); focusId('fr-q'); return; }
+    f.busy = true;
+    render();
+    api('/api/friends/search', { q: q }).then(function (r) {
+      f.busy = false; f.results = r.results; render(); focusId('fr-q');
+    }, function (err) { f.busy = false; render(); fail(err); });
+  }
+  function copyText(text, msg) {
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { toast(t().copyFail); });
+    } catch (err) { toast(t().copyFail); }
+  }
+  function shareInvite() {
+    var L = t(), text = L.frInviteText(me().name), url = inviteUrl();
+    if (navigator.share) {
+      navigator.share({ title: 'Nightstamp', text: text, url: url }).catch(function (err) {
+        // Abbrechen ist kein Fehler; wenn Teilen gesperrt ist, kopieren wir den Text stattdessen.
+        if (!err || err.name !== 'AbortError') copyText(text + ' ' + url, L.frInviteCopied);
+      });
+      return;
+    }
+    copyText(text + ' ' + url, L.frInviteCopied);
+  }
+  function openProfile(locked) {
+    var m = me();
+    openDialog({ type: 'profile', locked: !!locked, name: m.name || '', gender: m.gender || '', findable: m.findable });
+  }
+  /** Offene Einladung (Link mit ?add=CODE) nach der Anmeldung anbieten. */
+  function checkInvite() {
+    var code = pendingInvite();
+    if (!code || !me() || me().needsProfile) return false;
+    lsSet('ns_invite', null);
+    if (code === me().code) { toast(t().inviteSelf); return true; }
+    api('/api/friends/code', { code: code }).then(function (r) {
+      if (r.person.rel === 'friend') { toast(t().frNowFriends(r.person.name)); return; }
+      openDialog({ type: 'invite', person: r.person, code: code });
+    }, function (err) { toast(err.code === 'own_code' ? t().inviteSelf : t().inviteBad); });
+    return true;
   }
 
   /* ---------- KI-Chat ---------- */
@@ -1377,15 +2094,22 @@
     var a = el.getAttribute('data-action'), id = el.getAttribute('data-id'), L = t();
     if (a === 'lang') { state.lang = state.lang === 'de' ? 'en' : 'de'; lsSet('ns_lang', state.lang); hush(); render(); }
     else if (a === 'retry') { boot(); }
-    else if (a === 'gate-yes') {
-      lsSet('ns_age16', '1');
-      document.getElementById('gate').classList.add('ok');
-      setTimeout(function () { state.gate = 'ok'; render(); if (DECK) DECK.deal(1); maybeNudge(); focusId('view-title'); }, calm.matches ? 0 : 620);
-    }
-    else if (a === 'gate-no') { state.gate = 'denied'; renderLayer(); focusId('gate-retry'); }
-    else if (a === 'gate-retry') { state.gate = 'ask'; renderLayer(); focusId('gate-yes'); }
-    else if (a === 'legal') { state.dialog = null; open({ type: 'legal', page: el.getAttribute('data-page') }); }
+    else if (a === 'legal') { closeDialog(true, true); open({ type: 'legal', page: el.getAttribute('data-page') }); }
     else if (!DATA) { return; }
+    else if (a === 'signup' || a === 'login') { openDialog({ type: 'auth', mode: a === 'login' ? 'login' : 'register' }); }
+    else if (a === 'auth-mode') {
+      var d0 = state.dialog;
+      if (!d0 || d0.type !== 'auth' || d0.busy) return;
+      keepAuthInput(d0);
+      d0.mode = el.getAttribute('data-mode'); d0.error = '';
+      renderLayer(); focusId(el.id);
+    }
+    else if (a === 'devconfirm') {
+      var token = null;
+      try { token = new URL(el.getAttribute('data-link'), window.location.href).searchParams.get('confirm'); } catch (err) { token = null; }
+      closeDialog(true);
+      if (token) confirmLogin(token).then(function (c) { return reload().then(function () { render(); afterConfirm(c); }); }).catch(fail);
+    }
     else if (a === 'city') { if (STRIP) STRIP.to(el.getAttribute('data-city'), true); setCity(el.getAttribute('data-city')); }
     else if (a === 'day') { setDay(Number(el.getAttribute('data-off'))); }
     else if (a === 'music') { openDialog({ type: 'music' }); }
@@ -1404,17 +2128,27 @@
     else if (a === 'clubs') { open({ type: 'clubs' }); }
     else if (a === 'report') { sendReport(id, el.getAttribute('data-level')); }
     else if (a === 'reminder') {
-      if (needLogin('reminder')) return;
+      if (needLogin()) return;
       if (!isPremium()) { openDialog({ type: 'upsell', feature: 'reminder' }); return; }
       toggleReminder(id);
     }
     else if (a === 'upsell') { openDialog({ type: 'upsell', feature: el.getAttribute('data-feature') }); }
     else if (a === 'to-premium') { closeDialog(true); open({ type: 'premium' }); }
-    else if (a === 'event') { var card = el.closest('.card, .mini'); open({ type: 'event', id: id }, card); }
+    else if (a === 'event') { if (needLogin('event')) return; var card = el.closest('.card, .mini'); open({ type: 'event', id: id }, card); }
     else if (a === 'club') { open({ type: 'club', id: id }); }
     else if (a === 'premium') { open({ type: 'premium' }); }
     else if (a === 'discover') { goList(); }
-    else if (a === 'account') { if (!needLogin('account')) open({ type: 'account' }); }
+    else if (a === 'account') { if (!needLogin()) open({ type: 'account' }); }
+    else if (a === 'friends') { if (!needLogin()) open({ type: 'friends' }); }
+    else if (a === 'games') { if (!needLogin()) { state.game = null; open({ type: 'games' }); } }
+    else if (a === 'game-open') { state.game = null; open({ type: 'game', id: id }); }
+    else if (a === 'game-next') { stepGame(1); }
+    else if (a === 'game-back') { stepGame(-1); }
+    else if (a === 'game-quit') { state.game = null; if (state.depth > 0) goBack(); else open({ type: 'games' }); }
+    else if (a === 'game-again') { if (state.game) { dealGame(state.game); render(); window.scrollTo(0, 0); focusId('tap-0'); } }
+    else if (a === 'game-addp') { if (state.gamePlayers.length < GAME_MAX_PLAYERS) { state.gamePlayers.push(''); render(); focusId('game-p-' + (state.gamePlayers.length - 1)); } }
+    else if (a === 'game-delp') { state.gamePlayers.splice(+el.getAttribute('data-i'), 1); render(); focusId('game-addp') || focusId('game-p-0'); }
+    else if (a === 'profile') { openProfile(false); }
     else if (a === 'back') { goBack(); }
     else if (a === 'close') { closeDialog(); }
     else if (a === 'pricing') { state.student = el.getAttribute('data-student') === '1'; render(); }
@@ -1430,24 +2164,58 @@
       state.ai.consent = false; state.ai.msgs = []; state.ai.draft = ''; lsSet('ns_ai_consent', null);
       closeDialog(); toast(L.aiRevoked);
     }
+    else if (a === 'fr-invite') { closeDialog(true); shareInvite(); }
+    else if (a === 'fr-copycode') { copyText(me().code, L.frCodeCopied); }
+    else if (a === 'fr-newcode') { friendCall('/api/profile', { newCode: true }, L.frNewCodeDone).catch(function () { /* Meldung kam schon */ }); }
+    else if (a === 'fr-block') { var bp = personById(id); if (bp) openDialog({ type: 'block', person: bp }); }
+    else if (a === 'fr-block-yes') { closeDialog(true); runFriend(a, id); }
+    else if (a === 'invite-yes') {
+      var code = state.dialog && state.dialog.code;
+      closeDialog(true);
+      friendCall('/api/friends/request', { id: id, code: code }, function () { return relOf(id) === 'friend' ? L.frNowFriends(nameOf(id)) : L.frReqSent; }).catch(function () { /* Meldung kam schon */ });
+    }
+    else if (a.indexOf('fr-') === 0) { el.disabled = true; runFriend(a, id); }
     else if (a === 'logout') {
-      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; show({ type: 'list' }); toast(L.loggedOut); }, fail);
+      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { leave(); toast(L.loggedOut); }, fail);
     }
     else if (a === 'delete') { state.confirmDelete = true; render(); focusId('del-yes'); }
     else if (a === 'delete-no') { state.confirmDelete = false; render(); focusId('del'); }
     else if (a === 'delete-yes') {
-      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; show({ type: 'list' }); toast(L.deleted); }, fail);
+      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { leave(); toast(L.deleted); }, fail);
     }
     else if (a === 'copy') {
       var e = eventById(id);
       if (!e) return;
       var price = e.price === 0 ? L.free : (e.price ? L.from(fmtPrice(e.price)) : '');
       var text = 'Nightstamp: ' + e.title + ', ' + whenText(e) + ', ' + e.venue.name + ', ' + addr(e.venue) + (price ? ', ' + price : '') + ', ' + e.url;
-      try {
-        navigator.clipboard.writeText(text).then(function () { toast(L.copied); }, function () { toast(L.copyFail); });
-      } catch (err) { toast(L.copyFail); }
+      copyText(text, L.copied);
     }
   });
+
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+  function checked(id) { var el = document.getElementById(id); return !!(el && el.checked); }
+  function radio(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  /** Eingaben merken, bevor der Dialog neu gezeichnet wird. */
+  function keepAuthInput(d) {
+    if (document.getElementById('auth-name')) { d.name = val('auth-name'); d.gender = radio('auth-gender'); d.birth = val('auth-birth'); d.findable = checked('auth-find'); d.privacy = checked('auth-privacy'); }
+    d.email = val('auth-email').trim();
+  }
+  function checkProfile(d) {
+    d.name = String(d.name || '').replace(/\s+/g, ' ').trim();
+    d.errName = d.name.length < 2 || d.name.length > 24 || !/^[^\s\d.'’-]/.test(d.name);
+    d.errGender = ['m', 'w', 'd'].indexOf(d.gender) === -1;
+    return !d.errName && !d.errGender;
+  }
+
+  /* Nach Abmelden oder Löschen bleibt nichts Persönliches stehen */
+  function leave() {
+    state.confirmDelete = false;
+    state.dialog = null;
+    state.fr = { q: '', results: null, busy: false, short: false };
+    state.game = null; state.gamePlayers = ['', '']; state.trail = []; state.skips = [];
+    remember({ type: 'welcome' }, true);
+    show({ type: 'welcome' });
+  }
 
   document.addEventListener('submit', function (evt) {
     var f = evt.target;
@@ -1457,40 +2225,79 @@
       askAi(document.getElementById('chat-input').value);
       return;
     }
+    if (f.id === 'gameForm') { evt.preventDefault(); startGame(); return; }
+    if (f.id === 'friendForm') {
+      evt.preventDefault();
+      searchFriends(val('fr-q'));
+      return;
+    }
+    if (f.id === 'profileForm') {
+      evt.preventDefault();
+      var p = state.dialog;
+      p.name = val('prof-name'); p.gender = radio('prof-gender'); p.findable = checked('prof-find'); p.error = '';
+      if (!checkProfile(p)) { renderLayer(); focusId(p.errName ? 'prof-name' : 'prof-g-m'); return; }
+      p.busy = true;
+      renderLayer();
+      api('/api/profile', { name: p.name, gender: p.gender, findable: p.findable }).then(function (r) {
+        setSocial(r);
+        var wasLocked = p.locked;
+        closeDialog(true, true);
+        render();
+        if (wasLocked) enter(true);
+        else toast(t().profSaved);
+      }, function (err) {
+        p.busy = false;
+        if (err.code === 'bad_name') p.errName = true; else if (err.code === 'bad_gender') p.errGender = true; else p.error = errText(err);
+        renderLayer();
+      });
+      return;
+    }
     if (f.id !== 'authForm') return;
     evt.preventDefault();
-    var d = state.dialog, L = t();
-    var email = document.getElementById('auth-email').value.trim();
-    var birth = document.getElementById('auth-birth').value;
-    var privacy = document.getElementById('auth-privacy').checked;
-    d.email = email; d.birth = birth; d.privacy = privacy; d.error = '';
-    d.errEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    d.errBirth = !/^\d{4}-\d{2}-\d{2}$/.test(birth);
-    d.errPrivacy = !privacy;
-    if (d.errEmail || d.errBirth || d.errPrivacy) {
+    var d = state.dialog, L = t(), reg = d.mode !== 'login';
+    keepAuthInput(d);
+    d.error = '';
+    d.errEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email);
+    var ok = !d.errEmail;
+    if (reg) {
+      ok = checkProfile(d) && ok;
+      d.errBirth = !/^\d{4}-\d{2}-\d{2}$/.test(d.birth);
+      d.errPrivacy = !d.privacy;
+      ok = ok && !d.errBirth && !d.errPrivacy;
+    }
+    if (!ok) {
       renderLayer();
-      focusId(d.errEmail ? 'auth-email' : (d.errBirth ? 'auth-birth' : 'auth-privacy'));
+      focusId(d.errName ? 'auth-name' : (d.errGender ? 'auth-g-m' : (d.errEmail ? 'auth-email' : (d.errBirth ? 'auth-birth' : 'auth-privacy'))));
       return;
     }
     d.busy = true;
     renderLayer();
-    api('/api/auth/start', { email: email, birthdate: birth, privacy: true, lang: state.lang }).then(function (r) {
-      state.dialog = { type: 'sent', email: email, devLink: r.devLink || '' };
+    var body = reg
+      ? { mode: 'register', name: d.name, gender: d.gender, email: d.email, birthdate: d.birth, findable: d.findable, privacy: true, lang: state.lang }
+      : { mode: 'login', email: d.email, lang: state.lang };
+    api('/api/auth/start', body).then(function (r) {
+      state.dialog = { type: 'sent', email: d.email, devLink: r.devLink || '', devNoAccount: !!r.devNoAccount };
       renderLayer();
       focusId('dlg-go') || focusId('dlg-close');
     }, function (err) {
       d.busy = false;
       if (err.code === 'too_young' || err.code === 'bad_birthdate') d.errBirth = L.err[err.code];
       else if (err.code === 'bad_email') d.errEmail = true;
+      else if (err.code === 'bad_name') d.errName = true;
+      else if (err.code === 'bad_gender') d.errGender = true;
       else d.error = errText(err);
       renderLayer();
-      focusId(d.errBirth ? 'auth-birth' : (d.errEmail ? 'auth-email' : 'auth-submit'));
+      focusId(d.errName ? 'auth-name' : (d.errBirth ? 'auth-birth' : (d.errEmail ? 'auth-email' : 'auth-submit')));
     });
   });
 
   document.addEventListener('change', function (evt) {
     var el = evt.target;
-    if (el.name === 'pass') {
+    if (el.id === 'set-findable' || el.id === 'set-share') {
+      var body = el.id === 'set-findable' ? { findable: el.checked } : { shareGoing: el.checked };
+      friendCall('/api/profile', body, t().profSaved).then(function () { focusId(el.id); }, function () { render(); });
+    }
+    else if (el.name === 'pass') {
       state.pass = el.value;
       var p = passById(state.pass), b = document.getElementById('buy');
       if (b) b.textContent = t().buyPass(p.n, passPrice(p));
@@ -1498,10 +2305,17 @@
   });
   document.addEventListener('input', function (evt) {
     if (evt.target.id === 'chat-input') state.ai.draft = evt.target.value;
+    else if (evt.target.id === 'fr-q') state.fr.q = evt.target.value;
+    else if (evt.target.id.indexOf('game-p-') === 0) {
+      state.gamePlayers[+evt.target.getAttribute('data-i')] = evt.target.value;
+      document.getElementById('game-err').textContent = state.game.err = '';
+    }
   });
   document.addEventListener('keydown', function (evt) {
-    if (evt.key === 'Escape' && state.dialog && !gateShown()) { evt.preventDefault(); closeDialog(); return; }
-    if ((evt.key === 'ArrowRight' || evt.key === 'ArrowLeft') && DECK && !state.dialog && !gateShown() && !evt.altKey && !evt.metaKey && !evt.ctrlKey) {
+    if (evt.key === 'Escape' && state.dialog) { evt.preventDefault(); closeDialog(); return; }
+    // Im Spiel blättern die Pfeiltasten: rechts die nächste Karte, links zurück
+    if ((evt.key === 'ArrowRight' || evt.key === 'ArrowLeft') && GAME && !state.dialog && !evt.altKey && !evt.metaKey && !evt.ctrlKey) { evt.preventDefault(); stepGame(evt.key === 'ArrowRight' ? 1 : -1); return; }
+    if ((evt.key === 'ArrowRight' || evt.key === 'ArrowLeft') && DECK && !state.dialog && !evt.altKey && !evt.metaKey && !evt.ctrlKey) {
       var at = document.activeElement, col = document.getElementById('deckcol'), inCol = col && col.contains(at);
       if (at && at !== document.body && !inCol && at.id !== 'view-title') return;
       evt.preventDefault();
@@ -1516,34 +2330,52 @@
     if (window.innerWidth === sized) return;
     sized = window.innerWidth;
     if (DECK) DECK.reset();
+    if (GAME) GAME.reset();
     if (STRIP) STRIP.to(state.city, false);
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (STRIP) STRIP.to(state.city, false); });
 
+  // iOS Safari zeigt :active erst, wenn die Seite auf touchstart hört
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  // Ein offenes Menü schließt, sobald man woanders hintippt
+  document.addEventListener('pointerdown', function (evt) {
+    app.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(evt.target)) d.open = false; });
+  });
+
   /* ---------- Start ---------- */
+  function confirmLogin(token) {
+    return api('/api/auth/confirm', { token: token }).then(function (r) { return r.created ? 'new' : 'ok'; }, function (err) { return err; });
+  }
+  /* Angemeldet: Gemerktes zusagen, dann die Einladung oder der Willkommensgruß */
+  function enter(isNew) {
+    var had = state.picks.length;
+    return (had ? submitPicks() : Promise.resolve(null)).then(function (r) {
+      if (had) render();
+      if (!checkInvite() && isNew) openDialog({ type: 'welcome' });
+      if (r) toast(picksText(r));
+      else if (!isNew) toast(t().signedIn);
+    });
+  }
+  function afterConfirm(confirmed) {
+    if ((confirmed === 'ok' || confirmed === 'new') && me()) {
+      if (me().needsProfile) { openProfile(true); return; }
+      enter(confirmed === 'new');
+    } else if (confirmed) fail(confirmed);
+  }
   function boot() {
     var q = new URLSearchParams(window.location.search);
-    var token = q.get('confirm'), paid = q.get('paid');
-    if (token || paid) window.history.replaceState(null, '', window.location.pathname);
+    var token = q.get('confirm'), paid = q.get('paid'), add = q.get('add');
+    if (add) lsSet('ns_invite', JSON.stringify({ code: add.slice(0, 12), at: Date.now() }));
+    if (token || paid || add) window.history.replaceState(null, '', window.location.pathname);
     state.loadError = false;
 
-    var first = token
-      ? api('/api/auth/confirm', { token: token }).then(function () { return 'ok'; }, function (err) { return err; })
-      : Promise.resolve(null);
-
-    first.then(function (confirmed) {
+    (token ? confirmLogin(token) : Promise.resolve(null)).then(function (confirmed) {
       return reload().then(function () {
-        // Wer einen gültigen Anmeldelink öffnet, hat sein Alter bereits mit dem Geburtsdatum belegt
-        if (confirmed === 'ok' && me()) { state.gate = 'ok'; lsSet('ns_age16', '1'); }
         render();
-        if (confirmed === 'ok') {
-          if (state.picks.length) {
-            submitPicks().then(function (r) { render(); toast(picksText(r)); });
-          } else toast(t().signedIn);
-        } else if (confirmed) {
-          fail(confirmed);
-        }
         remember(state.view, true);
+        if (confirmed) afterConfirm(confirmed);
+        else if (me() && me().needsProfile) openProfile(true);
+        else checkInvite();
         maybeNudge();
         if (paid === '1') { open({ type: 'premium' }); toast(t().paidWait); waitForPremium(8); }
         else if (paid === '0') { open({ type: 'premium' }); toast(t().paidCancel); }
