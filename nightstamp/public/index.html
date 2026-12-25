@@ -2,36 +2,35 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nightstamp – Clubs und Events in Graz, Wien, Linz, Salzburg und Innsbruck</title>
-<meta name="description" content="Was geht heute Abend? Nightstamp zeigt Clubs und Events in Graz, Wien, Linz, Salzburg und Innsbruck. Mit KI-Assistent. Ab 16 Jahren.">
+<meta name="description" content="Was geht heute Abend? Wische dich durch echte Clubs und Events in Graz, Wien, Linz, Salzburg und Innsbruck. Mit KI-Assistent. Ab 16 Jahren.">
 <meta name="theme-color" content="#0E1030">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script src="/legal.js" defer></script>
+<script src="/poster.js" defer></script>
+<script src="/swipe.js" defer></script>
 <script src="/app.js" defer></script>
 </head>
 <body>
 <div class="wrap" id="page">
   <header class="top">
-    <button type="button" class="brand" id="brand" data-action="discover">Nightstamp</button>
-    <div class="seg" role="group" id="langGroup" aria-label="Sprache">
-      <button type="button" id="langDe" data-action="lang" data-lang="de" aria-pressed="true">DE</button>
-      <button type="button" id="langEn" data-action="lang" data-lang="en" aria-pressed="false">EN</button>
-    </div>
+    <button type="button" class="brand" id="brand" data-action="discover"><svg viewBox="8 14 48 36" width="34" height="26" aria-hidden="true"><g transform="rotate(-8 32 32)"><rect x="10" y="18" width="44" height="28" rx="5" fill="none" stroke="#FF6BA6" stroke-width="4"/><path d="M22 39V25l12 14V25" fill="none" stroke="#FF6BA6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="32" r="3.5" fill="#FF6BA6"/></g></svg>Nightstamp</button>
+    <nav class="bar" id="bar" aria-label="Hauptmenü">
+      <button type="button" class="navbtn" id="nav-discover" data-action="discover"></button>
+      <button type="button" class="navbtn" id="nav-clubs" data-action="clubs"></button>
+      <button type="button" class="navbtn" id="nav-nights" data-action="nights"></button>
+      <button type="button" class="navbtn prem" id="nav-premium" data-action="premium"></button>
+      <button type="button" class="navbtn" id="nav-account" data-action="account"></button>
+    </nav>
+    <button type="button" class="aibtn" id="aibtn" data-action="ai" hidden></button>
+    <button type="button" class="langbtn" id="langbtn" data-action="lang">EN</button>
   </header>
-  <p class="demo" id="demoNote"></p>
   <main id="app"></main>
   <footer class="foot" id="foot"></footer>
 </div>
-<button type="button" class="aifab" id="aifab" data-action="ai" hidden></button>
-<nav class="bar" id="bar" aria-label="Hauptmenü">
-  <div class="barin">
-    <button type="button" class="navbtn" id="nav-discover" data-action="discover"></button>
-    <button type="button" class="navprem" id="nav-premium" data-action="premium"></button>
-    <button type="button" class="navbtn" id="nav-account" data-action="account"></button>
-  </div>
-</nav>
 <div id="layer"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p>Nightstamp braucht JavaScript. Impressum und Datenschutzerklärung findest du nach dem Einschalten von JavaScript unten auf der Seite.</p></noscript>

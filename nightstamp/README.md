@@ -1,8 +1,17 @@
 # Nightstamp
 
-Clubs und Events in Graz, Wien, Linz, Salzburg und Innsbruck. Aufbau und Aussehen folgen der Vorschau
-(`Nightstamp_Vorschau.html`), aber mit echten Clubs und Terminen, KI-Assistent, Altersprüfung,
-Datenschutz/Impressum/AGB und Zahlung über Stripe.
+Clubs und Events in Graz, Wien, Linz, Salzburg und Innsbruck als Plakatstapel zum Wischen. Mit echten Clubs
+und Terminen, KI-Assistent, Altersprüfung, Datenschutz/Impressum/AGB und Zahlung über Stripe.
+
+## So funktioniert das Wischen
+
+- Plakat nach rechts: „Ich gehe hin“, der Stempel landet auf dem Plakat. Nach links: weiter. Antippen: Details.
+- Es geht auch mit den Knöpfen, mit der Maus und mit den Pfeiltasten. „Zurückholen“ macht den letzten Wisch rückgängig.
+- Ohne Anmeldung wird das Event nur im Browser gemerkt und zählt nicht. Nach der Anmeldung werden die gemerkten
+  Events als Zusagen eingetragen. Weggewischte Plakate sind nach dem Neuladen wieder da.
+- Städte und Tage lassen sich ebenfalls wischen, die Blätter von unten zieht man am Griff nach unten weg.
+- Die Plakate zeichnet `public/poster.js` aus den Eventdaten: Farbe und Motiv kommen aus der Musikrichtung, die
+  Einzelheiten aus der Event-ID. So braucht kein neues Event ein Bild.
 
 ## Starten
 
@@ -101,10 +110,13 @@ und den Server neu starten. Kostenlos sichtbar sind die ersten drei Clubs jeder 
 server.js          Server: Website, Konten, Zusagen, Live-Meldungen, Erinnerungen, KI, Stripe
 public/index.html  Seite
 public/app.js      Oberfläche (Deutsch/Englisch)
+public/swipe.js    Gesten: Stapel, Blätter von unten, Städteband
+public/poster.js   Plakate, gezeichnet aus den Eventdaten
 public/legal.js    Datenschutz, Impressum, AGB mit Rücktrittsrecht, Jugendschutz
-public/styles.css  Aussehen (aus der Vorschau, plus Ergänzungen)
+public/styles.css  Aussehen
 public/fonts/      Schriften, lokal ausgeliefert (kein Google-Abruf)
 data/              Clubs, Events und die Datenbank-Datei db.json (wird beim Betrieb angelegt)
+preview.html       Vorschau in einer Datei, ohne Server (npm run preview baut sie neu)
 ```
 
 ## Datenschutz und Alter in Kürze

@@ -91,7 +91,8 @@
       '<h2>8. Cookies und Speicher im Browser</h2>' +
       '<p>Wir verwenden nur, was technisch nötig ist. Deshalb gibt es keinen Cookie-Banner (§ 165 Abs. 3 TKG 2021).</p><ul>' +
       '<li><b>Cookie „ns_sid“</b>: hält dich angemeldet. Es wird erst gesetzt, wenn du dich anmeldest, gilt 30 Tage und wird beim Abmelden gelöscht.</li>' +
-      '<li><b>Lokaler Speicher</b>: gewählte Sprache, deine Altersbestätigung und deine Einwilligung für den KI-Assistenten. Diese Angaben bleiben in deinem Browser.</li></ul>' +
+      '<li><b>Lokaler Speicher</b>: gewählte Sprache und Stadt, deine Altersbestätigung, deine Einwilligung für den KI-Assistenten und Events, die du ohne Anmeldung merkst. ' +
+      'Diese Angaben bleiben in deinem Browser. Gemerkte Events werden erst dann als Zusage an unseren Server geschickt und hier gelöscht, wenn du angemeldet bist.</li></ul>' +
 
       '<h2>9. Wie lange speichern wir?</h2><ul>' +
       '<li>Kontodaten: bis du dein Konto löschst. Das geht jederzeit unter „Konto“ und wirkt sofort.</li>' +

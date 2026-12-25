@@ -1,10 +1,17 @@
-/* Nightstamp – Oberfläche. Aufbau und Aussehen folgen der Vorschau; die Daten kommen vom Server. */
+/* Nightstamp – Oberfläche. Die Daten kommen vom Server.
+   poster.js zeichnet die Plakate, swipe.js bewegt sie, diese Datei hält den Zustand und die Ansichten. */
 (function () {
   'use strict';
 
   /* ---------- Icons ---------- */
   var ICON = {
-    search: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    stack: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8.5 6.5l9.2-2 2.6 12-2.3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="4" y="7.5" width="11.5" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    door: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 21h18M6 21V4a1 1 0 0 1 1-1h7v18M14 5l4 1.6V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10.8" cy="12.5" r="1.3" fill="currentColor"/></svg>',
+    stamp: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 13.5c.6-2-1.4-3.6-1.4-6a4.4 4.4 0 0 1 8.8 0c0 2.4-2 4-1.4 6M5 17.5v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2zM5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    cross: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5L4 9l4 4M4.6 9H14a5.5 5.5 0 0 1 0 11H9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    note: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5.5l10-2V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.7" fill="currentColor"/><circle cx="16.5" cy="16" r="2.7" fill="currentColor"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     star: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L2.9 9.4l6.3-.9z" fill="currentColor"/></svg>',
     person: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     ext: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -20,14 +27,35 @@
   /* ---------- Texte ---------- */
   var T = {
     de: {
-      note: function (d) { return 'Eventdaten Stand ' + d + ' · ohne Gewähr · ab 16'; },
-      q1: 'Was geht', q2: 'in', q3: '?',
-      whenLabel: 'Zeitraum', cityLabel: 'Stadt', langLabel: 'Sprache', nav: 'Hauptmenü',
-      when: { today: 'heute', tomorrow: 'morgen', weekend: 'am Wochenende', all: 'demnächst' },
-      hint: 'Echte Clubs und Termine aus öffentlichen Veranstaltungskalendern. Die Quelle steht bei jedem Event. Prüfe Zeit und Tickets vor dem Losgehen beim Veranstalter.',
-      genreLabel: 'Musikrichtung', all: 'Alle',
+      question: function (c) { return 'Was geht in ' + c + '?'; },
+      cityLabel: 'Stadt wählen', langSwitch: 'EN, switch to English', nav: 'Hauptmenü',
+      hint: 'Echte Termine aus öffentlichen Kalendern, die Quelle steht bei jedem Event. Prüfe Zeit und Tickets vor dem Losgehen beim Veranstalter.',
+      deckLabel: 'Eventstapel', daysLabel: 'Tag wählen',
+      skip: 'Nicht meins', undo: 'Zurückholen', details: function (x) { return x + ': Details öffnen'; },
+      howto: 'Rechts wischen: hingehen. Links: weiter. Antippen: Details.',
+      howtoKeys: 'Ziehen, klicken oder die Pfeiltasten benutzen.',
+      stampSaved: 'Gemerkt', stampGoing: 'Bin dabei!',
+      now: function (x) { return 'Oben liegt jetzt: ' + x; },
+      nToday: function (n) { return n + (n === 1 ? ' Event' : ' Events'); },
+      endTitle: function (c) { return 'Mehr ist in ' + c + ' gerade nicht eingetragen.'; },
+      endPicked: function (n) { return n === 1 ? 'Einen Abend hast du dir ausgesucht.' : n + ' Abende hast du dir ausgesucht.'; },
+      endNone: 'Hol die weggewischten Plakate zurück oder schau in eine andere Stadt.',
+      again: function (n) { return n === 1 ? 'Das weggewischte Plakat zurückholen' : 'Alle ' + n + ' weggewischten zurückholen'; },
+      toNights: 'Meine Nächte ansehen', fromStart: 'Ab heute anzeigen',
+      listTitle: function (c) { return 'Alle Termine in ' + c; },
+      saved: 'Gemerkt. Zählt, sobald du angemeldet bist.',
+      nights: 'Meine Nächte',
+      nightsNone: 'Hier landet alles, wo du hingehst. Wische im Stapel nach rechts oder tippe auf „Ich gehe hin“.',
+      toDeck: 'Zum Stapel',
+      nightsWait: function (n) { return n === 1 ? 'Ein Event ist nur in diesem Browser gemerkt.' : n + ' Events sind nur in diesem Browser gemerkt.'; },
+      nightsWaitText: 'Melde dich an, damit deine Zusagen zählen und du sie auf jedem Gerät siehst.',
+      nightsCta: 'Anmelden und zusagen', nightsRetry: 'Jetzt zusagen',
+      remove: 'Entfernen', removeLabel: function (x) { return x + ' entfernen'; },
+      music: 'Musik', musicAll: 'Alle Musik', musicTitle: 'Welche Musik?', musicText: function (c) { return 'Der Stapel zeigt dann nur diese Richtung in ' + c + '.'; },
+      nextAt: 'Als Nächstes', gateStamp: 'Ab 16',
+      all: 'Alle',
       genres: { techno: 'Techno', rave: 'Rave', dnb: 'Drum & Bass', hiphop: 'HipHop', house: 'House', latin: 'Latin', rock: 'Rock', pop: 'Pop & Indie', party: 'Party', festival: 'Festival', student: 'Studentenparty' },
-      events: 'Events', clubs: 'Clubs', premium: 'Premium', discover: 'Entdecken', signin: 'Anmelden', account: 'Konto',
+      clubs: 'Clubs', premium: 'Premium', discover: 'Entdecken', signin: 'Anmelden', account: 'Konto',
       today: 'Heute', tomorrow: 'Morgen', noTime: 'offen',
       go: 'Ich gehe hin', gone: 'Bin dabei',
       going: function (n) { return n === 0 ? 'Noch keine Zusagen' : n === 1 ? '1 geht hin' : n + ' gehen hin'; },
@@ -36,14 +64,14 @@
       free: 'Eintritt frei', infoTickets: 'Infos & Tickets', priceUnknown: 'Preis beim Veranstalter',
       emptyEvents: function (c) { return 'Dazu ist in ' + c + ' gerade nichts eingetragen.'; },
       emptyClubs: function (c) { return 'Dazu ist in ' + c + ' kein Club eingetragen.'; },
-      showAllDates: 'Alle Termine zeigen', showAll: 'Alle Musikrichtungen zeigen',
-      back: 'Zurück zur Liste',
+      showAll: 'Alle Musikrichtungen zeigen',
+      back: 'Zurück',
       fWhen: 'Wann', fWhere: 'Wo', fMusic: 'Musik', fEntry: 'Einlass', fSource: 'Quelle',
-      fAddress: 'Adresse', fWeb: 'Website', fProgram: 'Programm',
+      fAddress: 'Adresse', fWeb: 'Website',
       fromTime: function (t) { return 'ab ' + t; }, timeOpen: 'Uhrzeit beim Veranstalter',
       age: function (a) { return a ? 'ab ' + a + ' Jahren' : 'Mindestalter beim Veranstalter erfragen. Ausweis mitnehmen.'; },
       buyNote: 'Du kaufst direkt beim Veranstalter. Nightstamp verkauft keine Tickets und verlangt keinen Aufschlag.',
-      sourceLine: function (s, d) { return 'Quelle: ' + s + ' · Stand ' + d; },
+      sourceLine: function (s, d) { return s + ', Stand ' + d; },
       remOff: 'Erinnerung am Eventtag', remOn: 'Erinnerung ist an',
       remSet: 'Erinnerung an. Du bekommst am Eventtag eine E-Mail.', remUnset: 'Erinnerung aus.',
       voteRule: 'Zählt nur mit bestätigtem Konto, eine Stimme pro Konto. Öffentlich ist nur die Zahl, nie dein Name.',
@@ -82,7 +110,7 @@
       },
       emailLabel: 'E-Mail-Adresse', birthLabel: 'Geburtsdatum',
       birthHelp: 'Wir prüfen damit nur dein Alter. Gespeichert wird lediglich, ob du volljährig bist.',
-      privacyLabel1: 'Ich habe die ', privacyLabel2: ' gelesen und bin einverstanden, dass mein Konto angelegt wird.',
+      privacyLabel1: 'Ich habe die ', privacyName: 'Datenschutzerklärung', privacyLabel2: ' gelesen und bin einverstanden, dass mein Konto angelegt wird.',
       authSubmit: 'Anmeldelink schicken',
       errEmail: 'Gib eine E-Mail-Adresse ein, zum Beispiel name@beispiel.at.',
       errBirth: 'Gib dein Geburtsdatum ein.',
@@ -92,13 +120,14 @@
       sentText: function (e) { return 'Wir haben einen Anmeldelink an ' + e + ' geschickt. Öffne ihn auf diesem Gerät. Er gilt 30 Minuten.'; },
       sentDev: 'Entwicklungsmodus: Es ist kein E-Mail-Versand eingerichtet. Der Link steht auch im Server-Log.',
       sentDevBtn: 'Anmeldelink jetzt öffnen',
-      signedIn: 'Angemeldet.', signedVote: 'Angemeldet. Deine Zusage zählt.',
+      signedIn: 'Angemeldet.', signedVote: function (n) { return n === 1 ? 'Angemeldet. Deine Zusage zählt.' : 'Angemeldet. Deine ' + n + ' Zusagen zählen.'; },
+      pickLeft: function (n) { return (n === 1 ? 'Eine Zusage' : n + ' Zusagen') + ' ging nicht: Dort ist der Einlass erst ab 18.'; },
       accTitle: 'Dein Konto', accConfirmed: function (e) { return e + ', bestätigt'; },
       plan: 'Dein Plan', planFree: 'Kostenlos',
       planNames: { week: 'Wochenpass', month: 'Monatsabo', year: 'Jahresabo' },
       planUntil: function (n, d, renews) { return 'Premium, ' + n + '. ' + (renews ? 'Verlängert sich am ' + d + '.' : 'Läuft bis ' + d + ' und endet dann von selbst.'); },
       manage: 'Abo und Rechnungen verwalten',
-      myGoing: 'Deine Zusagen', myNone: 'Noch keine Zusagen. Tippe bei einem Event auf „Ich gehe hin“.',
+      myGoing: 'Deine Zusagen', myNone: 'Noch keine Zusagen. Wische im Stapel nach rechts oder tippe auf „Ich gehe hin“.',
       myReminders: 'Deine Erinnerungen',
       myData: 'Deine Daten',
       myDataText: 'Öffentlich ist nur die Anzahl der Zusagen, nie dein Name. Du kannst alles, was wir zu deinem Konto speichern, als Datei herunterladen oder dein Konto samt Daten sofort löschen.',
@@ -150,7 +179,7 @@
       gateYes: 'Ja, ich bin 16 oder älter', gateNo: 'Nein',
       gateDenied: 'Dann musst du noch etwas warten.', gateDeniedText: 'Nightstamp ist erst ab 16. Schau wieder vorbei, wenn es so weit ist.',
       gateRetry: 'Ich habe mich vertippt',
-      aiBtn: 'KI fragen', aiTitle: 'Ausgeh-Assistent', aiTag: 'KI · kann sich irren',
+      aiBtn: 'KI fragen', aiTitle: 'Ausgeh-Assistent', aiTag: 'KI, kann sich irren',
       aiHello: 'Hi! Sag mir Stadt, Tag oder Musik und ich suche dir aus unseren Terminen etwas Passendes.',
       aiSugg: function (c) { return ['Was geht am Wochenende in ' + c + '?', 'Welche Clubs in ' + c + ' spielen Techno?', 'Ich mag Indie und Rock. Was passt in den nächsten Wochen?']; },
       aiPlaceholder: 'Deine Frage …', aiSend: 'Senden', aiClear: 'Verlauf löschen', aiRevoke: 'Einwilligung widerrufen',
@@ -183,14 +212,35 @@
       }
     },
     en: {
-      note: function (d) { return 'Event data as of ' + d + ' · no guarantee · 16+'; },
-      q1: 'What’s on', q2: 'in', q3: '?',
-      whenLabel: 'Time span', cityLabel: 'City', langLabel: 'Language', nav: 'Main menu',
-      when: { today: 'today', tomorrow: 'tomorrow', weekend: 'this weekend', all: 'soon' },
-      hint: 'Real clubs and dates from public event calendars. Every event names its source. Check time and tickets with the organiser before you head out.',
-      genreLabel: 'Music', all: 'All',
+      question: function (c) { return 'What’s on in ' + c + '?'; },
+      cityLabel: 'Choose a city', langSwitch: 'DE, auf Deutsch umschalten', nav: 'Main menu',
+      hint: 'Real dates from public calendars, with the source named on every event. Check time and tickets with the organiser before you head out.',
+      deckLabel: 'Event stack', daysLabel: 'Choose a day',
+      skip: 'Not for me', undo: 'Bring back', details: function (x) { return x + ': open details'; },
+      howto: 'Swipe right: going. Left: next. Tap: details.',
+      howtoKeys: 'Drag, click or use the arrow keys.',
+      stampSaved: 'Saved', stampGoing: 'I’m in!',
+      now: function (x) { return 'Now on top: ' + x; },
+      nToday: function (n) { return n + (n === 1 ? ' event' : ' events'); },
+      endTitle: function (c) { return 'That’s all we have listed in ' + c + '.'; },
+      endPicked: function (n) { return n === 1 ? 'You picked one night.' : 'You picked ' + n + ' nights.'; },
+      endNone: 'Bring back the posters you swiped away, or look at another city.',
+      again: function (n) { return n === 1 ? 'Bring back the one you skipped' : 'Bring back all ' + n + ' you skipped'; },
+      toNights: 'See my nights', fromStart: 'Show from today',
+      listTitle: function (c) { return 'All dates in ' + c; },
+      saved: 'Saved. Counts once you sign in.',
+      nights: 'My nights',
+      nightsNone: 'Everything you’re going to lands here. Swipe right in the stack or tap “I’m going”.',
+      toDeck: 'Go to the stack',
+      nightsWait: function (n) { return n === 1 ? 'One event is saved only in this browser.' : n + ' events are saved only in this browser.'; },
+      nightsWaitText: 'Sign in so your votes count and you see them on every device.',
+      nightsCta: 'Sign in and confirm', nightsRetry: 'Confirm now',
+      remove: 'Remove', removeLabel: function (x) { return 'Remove ' + x; },
+      music: 'Music', musicAll: 'All music', musicTitle: 'What kind of music?', musicText: function (c) { return 'The stack then shows only this style in ' + c + '.'; },
+      nextAt: 'Coming up', gateStamp: '16+',
+      all: 'All',
       genres: { techno: 'Techno', rave: 'Rave', dnb: 'Drum & bass', hiphop: 'Hip hop', house: 'House', latin: 'Latin', rock: 'Rock', pop: 'Pop & indie', party: 'Party', festival: 'Festival', student: 'Student party' },
-      events: 'Events', clubs: 'Clubs', premium: 'Premium', discover: 'Discover', signin: 'Sign in', account: 'Account',
+      clubs: 'Clubs', premium: 'Premium', discover: 'Discover', signin: 'Sign in', account: 'Account',
       today: 'Today', tomorrow: 'Tomorrow', noTime: 'tba',
       go: 'I’m going', gone: 'I’m in',
       going: function (n) { return n === 0 ? 'Nobody yet' : n + ' going'; },
@@ -199,14 +249,14 @@
       free: 'Free entry', infoTickets: 'Info & tickets', priceUnknown: 'Price from the organiser',
       emptyEvents: function (c) { return 'Nothing is listed for that in ' + c + ' right now.'; },
       emptyClubs: function (c) { return 'No club is listed for that in ' + c + '.'; },
-      showAllDates: 'Show all dates', showAll: 'Show all music',
-      back: 'Back to the list',
+      showAll: 'Show all music',
+      back: 'Back',
       fWhen: 'When', fWhere: 'Where', fMusic: 'Music', fEntry: 'Admission', fSource: 'Source',
-      fAddress: 'Address', fWeb: 'Website', fProgram: 'Programme',
+      fAddress: 'Address', fWeb: 'Website',
       fromTime: function (t) { return 'from ' + t; }, timeOpen: 'time from the organiser',
       age: function (a) { return a ? a + ' and over' : 'Ask the organiser about the minimum age. Bring ID.'; },
       buyNote: 'You buy straight from the organiser. Nightstamp sells no tickets and adds no fee.',
-      sourceLine: function (s, d) { return 'Source: ' + s + ' · as of ' + d; },
+      sourceLine: function (s, d) { return s + ', as of ' + d; },
       remOff: 'Reminder on the day', remOn: 'Reminder is on',
       remSet: 'Reminder on. We’ll email you on the day.', remUnset: 'Reminder off.',
       voteRule: 'Counts only with a confirmed account, one vote per account. Only the number is public, never your name.',
@@ -245,7 +295,7 @@
       },
       emailLabel: 'Email address', birthLabel: 'Date of birth',
       birthHelp: 'We only use it to check your age. We store nothing but whether you are 18 or over.',
-      privacyLabel1: 'I have read the ', privacyLabel2: ' and agree to my account being created.',
+      privacyLabel1: 'I have read the ', privacyName: 'privacy policy', privacyLabel2: ' and agree to my account being created.',
       authSubmit: 'Send sign-in link',
       errEmail: 'Enter an email address, for example name@example.com.',
       errBirth: 'Enter your date of birth.',
@@ -255,13 +305,14 @@
       sentText: function (e) { return 'We sent a sign-in link to ' + e + '. Open it on this device. It is valid for 30 minutes.'; },
       sentDev: 'Development mode: no email service is set up. The link is also in the server log.',
       sentDevBtn: 'Open sign-in link now',
-      signedIn: 'Signed in.', signedVote: 'Signed in. Your vote counts.',
+      signedIn: 'Signed in.', signedVote: function (n) { return n === 1 ? 'Signed in. Your vote counts.' : 'Signed in. Your ' + n + ' votes count.'; },
+      pickLeft: function (n) { return (n === 1 ? 'One vote' : n + ' votes') + ' didn’t go through: entry there is 18+.'; },
       accTitle: 'Your account', accConfirmed: function (e) { return e + ', confirmed'; },
       plan: 'Your plan', planFree: 'Free',
       planNames: { week: 'Week pass', month: 'Monthly', year: 'Yearly' },
       planUntil: function (n, d, renews) { return 'Premium, ' + n + '. ' + (renews ? 'Renews on ' + d + '.' : 'Runs until ' + d + ' and then ends by itself.'); },
       manage: 'Manage subscription and invoices',
-      myGoing: 'Events you’re going to', myNone: 'Nothing yet. Tap “I’m going” on an event.',
+      myGoing: 'Events you’re going to', myNone: 'Nothing yet. Swipe right in the stack or tap “I’m going”.',
       myReminders: 'Your reminders',
       myData: 'Your data',
       myDataText: 'Only the number of people going is public, never your name. You can download everything we store for your account, or delete your account and data right away.',
@@ -313,7 +364,7 @@
       gateYes: 'Yes, I’m 16 or older', gateNo: 'No',
       gateDenied: 'Then you’ll have to wait a little.', gateDeniedText: 'Nightstamp is for ages 16 and over. Come back when it’s time.',
       gateRetry: 'I tapped the wrong button',
-      aiBtn: 'Ask AI', aiTitle: 'Going-out assistant', aiTag: 'AI · can be wrong',
+      aiBtn: 'Ask AI', aiTitle: 'Going-out assistant', aiTag: 'AI, can be wrong',
       aiHello: 'Hi! Tell me a city, a day or the music you like and I’ll find something from our listings.',
       aiSugg: function (c) { return ['What’s on in ' + c + ' this weekend?', 'Which clubs in ' + c + ' play techno?', 'I like indie and rock. What fits in the next weeks?']; },
       aiPlaceholder: 'Your question …', aiSend: 'Send', aiClear: 'Clear chat', aiRevoke: 'Withdraw consent',
@@ -347,11 +398,10 @@
     }
   };
 
-  /* ---------- Speicher im Browser (nur Sprache, Altersbestätigung, KI-Einwilligung) ---------- */
+  /* ---------- Speicher im Browser (Sprache, Stadt, Altersbestätigung, KI-Einwilligung, gemerkte Events) ---------- */
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (err) { return null; } }
   function lsSet(k, v) { try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); } catch (err) { /* privater Modus */ } }
-  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (err) { return null; } }
-  function ssSet(k, v) { try { if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch (err) { /* privater Modus */ } }
+  function readPicks() { try { var p = JSON.parse(lsGet('ns_picks') || '[]'); return Array.isArray(p) ? p.filter(function (x) { return typeof x === 'string'; }) : []; } catch (err) { return []; } }
 
   /* ---------- Hilfen ---------- */
   function esc(s) {
@@ -366,21 +416,33 @@
   var DATA = null, VENUES = {}, EVENTS = [];
   var state = {
     lang: lsGet('ns_lang') || ((navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en'),
-    city: 'graz', when: 'today', genre: 'all', tab: 'events',
-    view: { type: 'list' }, just: null, scrollY: 0,
+    city: lsGet('ns_city') || 'graz', genre: 'all', from: 0,
+    view: { type: 'list' }, just: null, scrollY: 0, depth: 0,
+    picks: readPicks(),   // gemerkt ohne Konto, nur in diesem Browser
+    skips: [],            // weggewischt, nur bis zum Neuladen
+    sending: {},          // Zusage ist unterwegs zum Server
+    trail: [],            // für „Zurückholen“
+    toldSaved: false, nudged: false,
     gate: lsGet('ns_age16') === '1' ? 'ok' : 'ask',
     dialog: null, returnFocus: null,
     pass: 'week', student: false, confirmDelete: false, buyErr: false,
     ai: { consent: lsGet('ns_ai_consent') === '1', msgs: [], busy: false, left: null, draft: '' },
     loadError: false
   };
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = window.matchMedia('(min-width:60rem)');
+  var DECK = null, STRIP = null;
 
   function t() { return T[state.lang]; }
   function me() { return DATA && DATA.me; }
   function isPremium() { return !!(me() && me().premium); }
   function locale() { return state.lang === 'de' ? 'de-AT' : 'en-GB'; }
   function fmtDate(iso, opts) { return new Intl.DateTimeFormat(locale(), Object.assign({ timeZone: 'UTC' }, opts)).format(new Date(iso + 'T12:00:00Z')); }
-  function fmtDay(iso) { return fmtDate(iso, { weekday: 'short', day: 'numeric', month: 'short' }); }
+  function fmtDay(iso) {
+    var w = fmtDate(iso, { weekday: 'short' }).replace('.', ''), d = fmtDate(iso, { day: 'numeric' }).replace('.', ''), m = fmtDate(iso, { month: 'short' }).replace('.', '');
+    return state.lang === 'de' ? w + ' ' + d + '. ' + m : w + ' ' + d + ' ' + m;
+  }
+  function fmtPrice(p) { var x = p % 1 ? p.toFixed(2) : String(p); return state.lang === 'de' ? x.replace('.', ',') : x; }
   function fmtStand() { return DATA ? fmtDate(DATA.updated, { day: 'numeric', month: 'numeric', year: 'numeric' }) : ''; }
   function fmtTs(ms) { return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ms)); }
   function euro(cents) { var s = (cents / 100).toFixed(2); return state.lang === 'de' ? s.replace('.', ',') + ' €' : '€' + s; }
@@ -394,6 +456,11 @@
   }
   function whenText(e) { var d = dayLabel(e); return (d.rel ? d.rel + ', ' : '') + d.date + ', ' + (e.time ? t().fromTime(e.time) : t().timeOpen); }
   function isGoing(e) { return !!(me() && me().going.indexOf(e.id) !== -1); }
+  function isPicked(e) { return state.picks.indexOf(e.id) !== -1; }
+  function isIn(e) { return isGoing(e) || isPicked(e) || !!state.sending[e.id]; }
+  function isSkipped(e) { return state.skips.indexOf(e.id) !== -1; }
+  function savePicks() { lsSet('ns_picks', state.picks.length ? JSON.stringify(state.picks) : null); }
+  function unpick(id) { state.picks = state.picks.filter(function (x) { return x !== id; }); savePicks(); }
   function hasReminder(e) { return !!(me() && me().reminders.indexOf(e.id) !== -1); }
   function passById(id) { var P = t().passes; for (var i = 0; i < P.length; i++) { if (P[i].id === id) return P[i]; } return P[0]; }
   function passPrice(p) { var x = DATA.prices[p.id]; return euro(state.student ? x.student : x.cents); }
@@ -407,26 +474,21 @@
       var v = VENUES[e.venue];
       return Object.assign({}, e, { venue: v, city: v.city, off: Math.max(0, dayDiff(e.date, d.today)) });
     }).sort(function (a, b) { return a.off - b.off || ((a.time || '99') < (b.time || '99') ? -1 : 1); });
+    if (!d.cities.some(function (c) { return c.id === state.city; })) state.city = d.cities[0].id;
+    // Vorbei ist vorbei: Gemerktes, das es nicht mehr gibt, fällt weg
+    var alive = state.picks.filter(eventById);
+    if (alive.length !== state.picks.length) { state.picks = alive; savePicks(); }
   }
   function setMe(m) { if (DATA) DATA.me = m; }
 
-  function inWhen(off, when) {
-    if (when === 'today') return off === 0;
-    if (when === 'tomorrow') return off === 1;
-    if (when === 'weekend') {
-      var dow = new Date(DATA.today + 'T12:00:00Z').getUTCDay();
-      if (dow === 0) return off === 0;
-      return off >= Math.max(0, 5 - dow) && off <= 7 - dow;
-    }
-    return true;
-  }
   function cityClubs(cityId) { return DATA.venues.filter(function (v) { return v.city === cityId; }); }
   function clubLocked(v) { return !isPremium() && cityClubs(v.city).slice(0, FREE_CLUBS).indexOf(v) === -1; }
   function filteredEvents() {
-    return EVENTS.filter(function (e) {
-      return e.city === state.city && inWhen(e.off, state.when) && (state.genre === 'all' || e.genre === state.genre);
-    });
+    return EVENTS.filter(function (e) { return e.city === state.city && (state.genre === 'all' || e.genre === state.genre); });
   }
+  function fromEvents() { return filteredEvents().filter(function (e) { return e.off >= state.from; }); }
+  function deckEvents() { return fromEvents().filter(function (e) { return !isSkipped(e) && !isIn(e); }); }
+  function nightEvents() { return EVENTS.filter(isIn); }
   function filteredClubs() {
     return cityClubs(state.city).filter(function (v) { return state.genre === 'all' || v.genres.indexOf(state.genre) !== -1; });
   }
@@ -436,11 +498,6 @@
     EVENTS.forEach(function (e) { if (e.city === state.city) have[e.genre] = 1; });
     return GENRE_ORDER.filter(function (g) { return have[g]; });
   }
-  function pickDefaultWhen() {
-    var has = function (w) { return EVENTS.some(function (e) { return e.city === state.city && inWhen(e.off, w); }); };
-    state.when = has('today') ? 'today' : (has('weekend') ? 'weekend' : 'all');
-  }
-
   /* ---------- Server ---------- */
   function api(path, body) {
     var opts = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
@@ -460,14 +517,27 @@
   function link(page, text) { return '<button type="button" class="linkbtn" data-action="legal" data-page="' + page + '">' + esc(text) + '</button>'; }
   function legalName(page) { return window.NS_LEGAL.title(page, state.lang); }
   function stampBtn(e) {
-    var on = isGoing(e);
+    var on = isIn(e), saved = on && !isGoing(e) && !state.sending[e.id];
     return '<button type="button" class="stampbtn' + (state.just === e.id && on ? ' just' : '') + '" id="go-' + esc(e.id) + '" data-action="go" data-id="' + esc(e.id) + '" aria-pressed="' + on + '">' +
-      esc(on ? t().gone : t().go) + '</button>';
+      esc(on ? (saved ? t().stampSaved : t().gone) : t().go) + '</button>';
+  }
+  function stampMark(e, on) {
+    return '<div class="stampmark' + (on ? ' on' : '') + '" aria-hidden="true"><span>' + esc(me() ? t().stampGoing : t().stampSaved) + '</span></div>';
+  }
+  function posterHtml(e, ratio) {
+    var L = t(), d = dayLabel(e), foot = [L.genres[e.genre] || e.genre];
+    if (e.price === 0) foot.push(L.free); else if (e.price) foot.push(L.from(fmtPrice(e.price)));
+    if (e.age) foot.push(e.age + '+');
+    if (e.going) foot.push(L.going(e.going));
+    return window.NS_POSTER.poster({
+      id: e.id, genre: e.genre, title: e.title, venue: esc(e.venue.name),
+      date: esc(d.rel && e.off < 2 ? d.rel : d.date), time: esc(e.time || ''), foot: foot.map(esc)
+    }, ratio);
   }
   function genreChip(g) { return '<span class="chip" style="--g:var(--g-' + g + ')"><i></i>' + esc(t().genres[g] || g) + '</span>'; }
   function priceLabel(e) {
     var L = t();
-    return e.price === 0 ? L.free : (e.price ? L.ticketsFrom(e.price) : L.infoTickets);
+    return e.price === 0 ? L.free : (e.price ? L.ticketsFrom(fmtPrice(e.price)) : L.infoTickets);
   }
   function ticketBit(e) {
     return '<a class="ticketbtn" href="' + esc(safeUrl(e.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(priceLabel(e)) + ICON.ext + '</a>';
@@ -482,92 +552,138 @@
     return '<button type="button" class="livelock" id="' + prefix + 'lv-' + esc(e.id) + '" data-action="upsell" data-feature="live">' + ICON.lock + esc(L.liveTeaser) + '</button>';
   }
   function eventRow(e, withDate, prefix) {
-    var d = dayLabel(e);
-    return '<article class="row" style="--g:var(--g-' + e.genre + ')">' +
-      '<div class="time">' + esc(e.time || t().noTime) + '</div>' +
+    var L = t(), d = dayLabel(e), when = e.time || L.noTime;
+    return '<article class="row' + (isSkipped(e) ? ' skipped' : '') + '" style="--g:var(--g-' + e.genre + ')">' +
+      '<div class="thumb" aria-hidden="true">' + window.NS_POSTER.art(e.genre, e.id) + '</div>' +
       '<div class="body">' +
         '<h3><button type="button" class="linkbtn" id="' + prefix + 'ev-' + esc(e.id) + '" data-action="event" data-id="' + esc(e.id) + '">' + esc(e.title) + '</button></h3>' +
-        '<p class="where">' + esc(withDate ? (d.rel ? d.rel + ', ' : '') + d.date + ', ' + e.venue.name : e.venue.name) + '</p>' +
-        '<p class="meta">' + genreChip(e.genre) + ticketBit(e) + liveBit(e, prefix) + '</p>' +
+        '<p class="where"><b>' + esc((withDate ? (d.rel || d.date) + ', ' : '') + when) + '</b> ' + esc(e.venue.name) + '</p>' +
+        '<p class="meta"><span>' + esc(L.genres[e.genre] || e.genre) + '</span>' + ticketBit(e) + liveBit(e, prefix) + '</p>' +
       '</div>' +
-      '<div class="go">' + stampBtn(e) + '<span class="count">' + esc(t().going(e.going)) + '</span></div>' +
+      '<div class="go">' + stampBtn(e) + (e.going ? '<span class="count">' + esc(L.going(e.going)) + '</span>' : '') + '</div>' +
     '</article>';
   }
   function emptyBlock(text) {
-    var L = t(), h = '<div class="empty"><p>' + esc(text) + '</p><div class="acts">';
-    if (state.tab === 'events' && state.when !== 'all') h += '<button type="button" class="primary" id="e-all-dates" data-action="alldates">' + esc(L.showAllDates) + '</button>';
-    if (state.genre !== 'all') h += '<button type="button" class="ghost" id="e-all" data-action="genre" data-genre="all">' + esc(L.showAll) + '</button>';
-    return h + '</div></div>';
+    return '<div class="empty"><p>' + esc(text) + '</p>' +
+      (state.genre !== 'all' ? '<div class="acts"><button type="button" class="ghost" id="e-all" data-action="genre" data-genre="all">' + esc(t().showAll) + '</button></div>' : '') + '</div>';
   }
 
   /* ---------- Ansichten ---------- */
+  function stripHtml() {
+    return '<div class="strip" id="strip" role="group" aria-label="' + esc(t().cityLabel) + '">' + DATA.cities.map(function (c) {
+      return '<button type="button" class="cityw" id="city-' + c.id + '" data-action="city" data-city="' + c.id + '" aria-pressed="' + (c.id === state.city) + '">' + esc(c[state.lang]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function musicBtn() {
+    var L = t();
+    return '<button type="button" class="musicbtn" id="music" data-action="music" aria-haspopup="dialog" aria-pressed="' + (state.genre !== 'all') + '"' + (state.genre !== 'all' ? ' style="--g:var(--g-' + state.genre + ')"' : '') + '>' + ICON.note + '<span>' + esc(state.genre === 'all' ? L.musicAll : L.genres[state.genre]) + '</span></button>';
+  }
+  /* Datumsband: ein Punkt je Event, in der Farbe der Musik */
+  function ribbonHtml() {
+    var L = t(), days = [], h = '', top = deckEvents()[0], month = '';
+    filteredEvents().forEach(function (e) {
+      if (!days.length || days[days.length - 1].off !== e.off) days.push({ off: e.off, date: e.date, list: [] });
+      days[days.length - 1].list.push(e);
+    });
+    days.forEach(function (d) {
+      var m = fmtDate(d.date, { month: 'long' }), wd = d.off === 0 ? L.today : fmtDate(d.date, { weekday: 'short' }).replace('.', '');
+      if (month && m !== month) h += '<span class="month">' + esc(m) + '</span>';
+      month = m;
+      h += '<button type="button" class="dayb" id="day-' + d.off + '" data-action="day" data-off="' + d.off + '"' + (top && top.off === d.off ? ' aria-current="date"' : '') + '>' +
+        '<span class="sr">' + esc((d.off === 0 ? L.today + ', ' : '') + fmtDate(d.date, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + L.nToday(d.list.length)) + '</span>' +
+        '<span class="wd" aria-hidden="true">' + esc(wd) + '</span><span class="dn" aria-hidden="true">' + Number(d.date.slice(8)) + '</span><span class="dots" aria-hidden="true">' +
+        d.list.slice(0, 5).map(function (e) { return '<i class="' + (isIn(e) ? 'in' : (isSkipped(e) ? 'off' : '')) + '" style="--g:var(--g-' + e.genre + ')"></i>'; }).join('') + '</span></button>';
+    });
+    return h;
+  }
+  function listHtml() {
+    var L = t(), evs = fromEvents(), last = -1;
+    var h = '<h2 class="sub first">' + esc(L.listTitle(city(state.city)[state.lang])) + '</h2>';
+    if (state.from > 0) h += '<button type="button" class="linkbtn quiet" id="l-start" data-action="day" data-off="0">' + esc(L.fromStart) + '</button>';
+    if (!evs.length) return h + emptyBlock(L.emptyEvents(city(state.city)[state.lang]));
+    evs.forEach(function (e) {
+      if (e.off !== last) {
+        var d = dayLabel(e);
+        h += '<h3 class="day">' + (d.rel ? '<b>' + esc(d.rel) + '</b> ' : '') + esc(d.date) + '</h3>';
+        last = e.off;
+      }
+      h += eventRow(e, false, 'l');
+    });
+    return h + '<p class="hint">' + esc(L.hint) + '</p>';
+  }
+  function deckEndHtml() {
+    var L = t(), c = city(state.city)[state.lang], all = fromEvents();
+    var gone = all.filter(isSkipped).length, picked = nightEvents().length;
+    if (!all.length) return '<p class="endt">' + esc(L.emptyEvents(c)) + '</p>' + (state.genre !== 'all' ? '<button type="button" class="primary" data-action="genre" data-genre="all">' + esc(L.showAll) + '</button>' : '');
+    return '<p class="endt">' + esc(L.endTitle(c)) + '</p><p>' + esc(picked ? L.endPicked(picked) : L.endNone) + '</p>' +
+      (picked ? '<button type="button" class="primary" id="end-nights" data-action="nights">' + esc(L.toNights) + '</button>' : '') +
+      (gone ? '<button type="button" class="ghost" id="end-again" data-action="again">' + ICON.undo + esc(L.again(gone)) + '</button>' : '');
+  }
   function viewList() {
-    var L = t(), c = city(state.city), cityName = c[state.lang];
-    var evs = filteredEvents(), clubs = filteredClubs();
-    var h = '';
+    var L = t();
+    return '<h1 class="sr" id="view-title" tabindex="-1">' + esc(L.question(city(state.city)[state.lang])) + '</h1>' + stripHtml() +
+      '<div class="ribbonrow">' + musicBtn() + '<div class="ribbon" id="ribbon" role="group" aria-label="' + esc(L.daysLabel) + '">' + ribbonHtml() + '</div></div>' +
+      '<div class="discover">' +
+        '<section class="deckcol" id="deckcol" aria-label="' + esc(L.deckLabel) + '">' +
+          '<div class="deck" id="deck"><div class="deckend" id="deckend"></div></div>' +
+          '<div class="deckctl">' +
+            '<button type="button" class="ctl undo" id="d-undo" data-action="undo" aria-label="' + esc(L.undo) + '">' + ICON.undo + '</button>' +
+            '<button type="button" class="ctl skip" id="d-skip" data-action="skip">' + ICON.cross + '<span>' + esc(L.skip) + '</span></button>' +
+            '<button type="button" class="ctl yes" id="d-yes" data-action="yes">' + ICON.stamp + '<span>' + esc(L.go) + '</span></button>' +
+          '</div>' +
+          '<p class="howto">' + esc(L.howto) + '<span class="keys"> ' + esc(L.howtoKeys) + '</span></p>' +
+          '<p class="sr" id="decknow" aria-live="polite"></p>' +
+        '</section>' +
+        '<section class="listcol" id="listcol">' + listHtml() + '</section>' +
+      '</div>';
+  }
 
-    h += '<h1 class="question"><span>' + esc(L.q1) + '</span> ' +
-      '<span class="pickwrap"><select class="pick" id="when" aria-label="' + esc(L.whenLabel) + '">';
-    ['today', 'tomorrow', 'weekend', 'all'].forEach(function (w) {
-      h += '<option value="' + w + '"' + (state.when === w ? ' selected' : '') + '>' + esc(L.when[w]) + '</option>';
-    });
-    h += '</select></span> <span>' + esc(L.q2) + '</span> ' +
-      '<span class="pickwrap"><select class="pick" id="city" aria-label="' + esc(L.cityLabel) + '">';
-    DATA.cities.forEach(function (x) {
-      h += '<option value="' + x.id + '"' + (state.city === x.id ? ' selected' : '') + '>' + esc(x[state.lang]) + '</option>';
-    });
-    h += '</select></span><span>' + esc(L.q3) + '</span><span class="measure" aria-hidden="true"></span></h1>';
-    h += '<p class="hint">' + esc(L.hint) + '</p>';
-
-    h += '<div class="genres" role="group" aria-label="' + esc(L.genreLabel) + '">';
-    h += '<button type="button" class="gchip" id="g-all" data-action="genre" data-genre="all" aria-pressed="' + (state.genre === 'all') + '">' + esc(L.all) + '</button>';
-    cityGenres().forEach(function (g) {
-      h += '<button type="button" class="gchip" id="g-' + g + '" style="--g:var(--g-' + g + ')" data-action="genre" data-genre="' + g + '" aria-pressed="' + (state.genre === g) + '"><i></i>' + esc(L.genres[g]) + '</button>';
+  function clubsHtml() {
+    var L = t(), cityName = city(state.city)[state.lang], clubs = filteredClubs(), h = '';
+    if (!clubs.length) return emptyBlock(L.emptyClubs(cityName));
+    var open = clubs.filter(function (v) { return !clubLocked(v); }), shut = clubs.filter(clubLocked);
+    h += '<div class="clubs">';
+    var seen = [];
+    open.forEach(function (v) {
+      var g = v.genres.filter(function (x) { return seen.indexOf(x) === -1; })[0] || v.genres[0];
+      seen.push(g);
+      var next = EVENTS.filter(function (e) { return e.venue.id === v.id; })[0], d = next && dayLabel(next);
+      h += '<article class="club" style="--g:var(--g-' + g + ')"><div class="clubart" aria-hidden="true">' + window.NS_POSTER.art(g, v.id) + '</div><div class="clubin">' +
+        '<h2><button type="button" class="linkbtn" id="cl-' + v.id + '" data-action="club" data-id="' + v.id + '">' + esc(v.name) + '</button></h2>' +
+        '<p class="where">' + esc(addr(v)) + '</p><p class="meta">' + v.genres.map(genreChip).join('') + '</p>' +
+        (next ? '<p class="nextev">' + esc(L.nextAt) + ' <button type="button" class="linkbtn" id="cn-' + v.id + '" data-action="event" data-id="' + esc(next.id) + '">' + esc((d.rel || d.date) + ', ' + next.title) + '</button></p>' : '') +
+      '</div></article>';
     });
     h += '</div>';
-
-    h += '<div class="tabs">' +
-      '<button type="button" class="tab" id="tab-events" data-action="tab" data-tab="events" aria-pressed="' + (state.tab === 'events') + '">' + esc(L.events) + '<span class="n">' + evs.length + '</span></button>' +
-      '<button type="button" class="tab" id="tab-clubs" data-action="tab" data-tab="clubs" aria-pressed="' + (state.tab === 'clubs') + '">' + esc(L.clubs) + '<span class="n">' + clubs.length + '</span></button>' +
-    '</div>';
-
-    if (state.tab === 'events') {
-      if (!evs.length) {
-        h += emptyBlock(L.emptyEvents(cityName));
-      } else {
-        var last = -1;
-        evs.forEach(function (e) {
-          if (e.off !== last) {
-            var d = dayLabel(e);
-            h += '<h2 class="day">' + (d.rel ? '<b>' + esc(d.rel) + '</b>' : '') + esc(d.date) + '</h2>';
-            last = e.off;
-          }
-          h += eventRow(e, false, 'l');
-        });
-      }
-    } else if (!clubs.length) {
-      h += emptyBlock(L.emptyClubs(cityName));
-    } else {
-      var open = clubs.filter(function (v) { return !clubLocked(v); });
-      var shut = clubs.filter(clubLocked);
-      open.forEach(function (v) {
-        var n = EVENTS.filter(function (e) { return e.venue.id === v.id; }).length;
-        h += '<article class="club">' +
-          '<h3><button type="button" class="linkbtn" id="cl-' + v.id + '" data-action="club" data-id="' + v.id + '">' + esc(v.name) + '</button></h3>' +
-          '<p class="where">' + esc(addr(v)) + '</p>' +
-          '<p class="meta">' + v.genres.map(genreChip).join('') + (n ? '<span class="count">' + n + ' ' + esc(L.events) + '</span>' : '') + '</p>' +
-        '</article>';
-      });
-      if (shut.length) {
-        var gs = [];
-        shut.forEach(function (v) { v.genres.forEach(function (g) { if (gs.indexOf(g) === -1) gs.push(g); }); });
-        h += '<div class="locked">' + ICON.lock + '<div><p><b>' + esc(L.moreClubs(shut.length, cityName)) + '</b></p>' +
-          '<p class="meta">' + gs.map(genreChip).join('') + '</p>' +
-          '<p class="fine">' + esc(L.moreClubsText) + '</p>' +
-          '<button type="button" class="primary hot" id="clubs-premium" data-action="premium">' + ICON.star + esc(L.allClubsBtn) + '</button></div></div>';
-      }
+    if (shut.length) {
+      var gs = [];
+      shut.forEach(function (v) { v.genres.forEach(function (g) { if (gs.indexOf(g) === -1) gs.push(g); }); });
+      h += '<div class="locked">' + ICON.lock + '<div><p><b>' + esc(L.moreClubs(shut.length, cityName)) + '</b></p>' +
+        '<p class="meta">' + gs.map(genreChip).join('') + '</p>' +
+        '<p class="fine">' + esc(L.moreClubsText) + '</p>' +
+        '<button type="button" class="primary" id="clubs-premium" data-action="premium">' + ICON.star + esc(L.allClubsBtn) + '</button></div></div>';
     }
     return h;
+  }
+  function viewClubs() {
+    var L = t();
+    return '<h1 class="sr" id="view-title" tabindex="-1">' + esc(L.clubs + ', ' + city(state.city)[state.lang]) + '</h1>' + stripHtml() +
+      '<div class="ribbonrow lone">' + musicBtn() + '</div><div id="clublist">' + clubsHtml() + '</div>';
+  }
+
+  function viewNights() {
+    var L = t(), evs = nightEvents(), wait = EVENTS.filter(function (e) { return isPicked(e) && !isGoing(e); }).length;
+    var h = '<h1 class="title" id="view-title" tabindex="-1">' + esc(L.nights) + '</h1>';
+    if (!evs.length) return h + '<p class="lede">' + esc(L.nightsNone) + '</p><div class="acts"><button type="button" class="primary" id="n-deck" data-action="discover">' + esc(L.toDeck) + '</button></div>';
+    if (wait) {
+      h += '<div class="panel"><h2>' + esc(L.nightsWait(wait)) + '</h2><p>' + esc(L.nightsWaitText) + '</p>' +
+        '<button type="button" class="primary hot" id="n-confirm" data-action="confirm-picks">' + esc(me() ? L.nightsRetry : L.nightsCta) + '</button></div>';
+    }
+    return h + '<ul class="wall">' + evs.map(function (e) {
+      return '<li><div class="mini">' + posterHtml(e, 1.3) + stampMark(e, true) +
+        '<button type="button" class="tap" id="nv-' + esc(e.id) + '" data-action="event" data-id="' + esc(e.id) + '" aria-label="' + esc(L.details(e.title + ', ' + whenText(e) + ', ' + e.venue.name)) + '"></button></div>' +
+        '<button type="button" class="linkbtn quiet" id="nr-' + esc(e.id) + '" data-action="go" data-id="' + esc(e.id) + '" aria-label="' + esc(L.removeLabel(e.title)) + '">' + esc(L.remove) + '</button></li>';
+    }).join('') + '</ul>';
   }
 
   function liveBox(e) {
@@ -583,7 +699,7 @@
       }
     } else {
       h += '<p style="margin:.4rem 0 .7rem">' + esc(L.liveLocked) + '</p>';
-      h += '<button type="button" class="primary hot" id="live-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button>';
+      h += '<button type="button" class="primary" id="live-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button>';
     }
     if (isGoing(e)) {
       h += '<p class="lvask">' + esc(L.liveAsk) + '</p><div class="lvrow" role="group" aria-label="' + esc(L.liveTitle) + '">';
@@ -598,21 +714,19 @@
   }
 
   function viewEvent(e) {
-    var L = t(), on = isPremium() && hasReminder(e);
-    var h = '<button type="button" class="back" id="back" data-action="back">' + esc(L.back) + '</button>';
-    h += '<article style="--g:var(--g-' + e.genre + ')">';
-    h += '<h1 class="title" id="view-title" tabindex="-1">' + esc(e.title) + '</h1>';
-    h += '<p class="lede">' + esc(whenText(e) + ', ' + e.venue.name) + '</p>';
+    var L = t(), on = isPremium() && hasReminder(e), saved = isPicked(e) && !isGoing(e);
+    var h = '<button type="button" class="back" id="back" data-action="back">' + ICON.back + esc(L.back) + '</button>';
+    h += '<h1 class="sr" id="view-title" tabindex="-1">' + esc(e.title) + '</h1>';
+    h += '<article class="evgrid"><div class="evposter' + (state.just === e.id ? ' just' : '') + '" id="evposter" aria-hidden="true">' + posterHtml(e, wide.matches ? 1.3 : 1) + (isIn(e) ? stampMark(e, true) : '') + '</div><div class="evinfo">';
 
     h += '<div class="buy"><div class="buytop"><div>' +
-      '<span class="bigprice">' + esc(e.price === 0 ? L.free : (e.price ? L.from(e.price) : L.priceUnknown)) + '</span>' +
-      '<span class="fine">' + esc(L.buyNote) + '</span></div>' +
-      '<a class="primary hot" id="tk-main" href="' + esc(safeUrl(e.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(L.infoTickets) + ICON.ext + '</a></div>' +
-      '<div class="acts"><button type="button" class="ghost" id="reminder" data-action="reminder" data-id="' + esc(e.id) + '" aria-pressed="' + on + '">' + ICON.bell + esc(on ? L.remOn : L.remOff) + (isPremium() ? '' : ICON.lock) + '</button></div>' +
-      '</div>';
+      '<span class="bigprice">' + esc(e.price === 0 ? L.free : (e.price ? L.from(fmtPrice(e.price)) : L.priceUnknown)) + '</span></div>' +
+      '<a class="primary" id="tk-main" href="' + esc(safeUrl(e.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(L.infoTickets) + ICON.ext + '</a></div>' +
+      '<p class="fine">' + esc(L.buyNote) + '</p></div>';
 
-    h += '<div class="gobox">' + stampBtn(e) + '<span class="count">' + esc(L.going(e.going)) + '</span><p class="fine">' + esc(L.voteRule) + '</p></div>';
-    h += liveBox(e);
+    h += '<div class="gobox">' + stampBtn(e) + '<span class="count">' + esc(L.going(e.going)) + '</span>' +
+      (saved ? '<p class="savednote">' + esc(L.saved) + ' <button type="button" class="linkbtn" id="ev-signin" data-action="confirm-picks">' + esc(me() ? L.nightsRetry : L.signin) + '</button></p>' : '') +
+      '<p class="fine">' + esc(L.voteRule) + '</p></div>';
     h += '<dl class="facts top-rule">' +
       '<div><dt>' + esc(L.fWhen) + '</dt><dd>' + esc(whenText(e)) + '</dd></div>' +
       '<div><dt>' + esc(L.fWhere) + '</dt><dd>' +
@@ -620,18 +734,19 @@
         '<span class="fine">' + esc(addr(e.venue)) + '</span></dd></div>' +
       '<div><dt>' + esc(L.fMusic) + '</dt><dd>' + genreChip(e.genre) + '</dd></div>' +
       '<div><dt>' + esc(L.fEntry) + '</dt><dd>' + esc(L.age(e.age)) + '</dd></div>' +
-      '<div><dt>' + esc(L.fSource) + '</dt><dd>' + esc(e.source) + '<span class="fine">' + esc(L.sourceLine(e.source, fmtStand()).split(' · ')[1]) + '</span></dd></div>' +
+      '<div><dt>' + esc(L.fSource) + '</dt><dd>' + esc(L.sourceLine(e.source, fmtStand())) + '</dd></div>' +
     '</dl>';
-    h += '<div class="acts"><button type="button" class="ghost" id="copy" data-action="copy" data-id="' + esc(e.id) + '">' + esc(L.copy) + '</button>' +
+    h += liveBox(e);
+    h += '<div class="acts"><button type="button" class="ghost" id="reminder" data-action="reminder" data-id="' + esc(e.id) + '" aria-pressed="' + on + '">' + ICON.bell + esc(on ? L.remOn : L.remOff) + (isPremium() ? '' : ICON.lock) + '</button>' +
+      '<button type="button" class="ghost" id="copy" data-action="copy" data-id="' + esc(e.id) + '">' + esc(L.copy) + '</button>' +
       (DATA.features.ai ? '<button type="button" class="ghost" id="ask-ai" data-action="ask-ai" data-id="' + esc(e.id) + '">' + ICON.spark + esc(L.askAi) + '</button>' : '') + '</div>';
-    h += '</article>';
-    return h;
+    return h + '</div></article>';
   }
 
   function viewClub(v) {
     var L = t(), locked = clubLocked(v);
     var next = EVENTS.filter(function (e) { return e.venue.id === v.id; }).slice(0, 8);
-    var h = '<button type="button" class="back" id="back" data-action="back">' + esc(L.back) + '</button>';
+    var h = '<button type="button" class="back" id="back" data-action="back">' + ICON.back + esc(L.back) + '</button>';
     h += '<h1 class="title" id="view-title" tabindex="-1">' + esc(v.name) + '</h1>';
     h += '<dl class="facts top-rule">' +
       '<div><dt>' + esc(L.fAddress) + '</dt><dd>' + esc(addr(v)) + '</dd></div>' +
@@ -642,7 +757,7 @@
     h += '</dl>';
     if (locked) {
       h += '<div class="locked">' + ICON.lock + '<div><p>' + esc(L.clubLocked) + '</p>' +
-        '<button type="button" class="primary hot" id="club-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button></div></div>';
+        '<button type="button" class="primary" id="club-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button></div></div>';
       return h;
     }
     h += '<h2 class="sub">' + esc(L.next) + '</h2>';
@@ -712,7 +827,7 @@
     if (isPremium()) h += '<p>' + esc(L.planUntil(L.planNames[m.premium.plan] || m.premium.plan, fmtTs(m.premium.until), m.premium.renews)) + '</p>';
     else h += '<p>' + esc(L.planFree) + '</p>';
     h += '<div class="acts">';
-    if (!isPremium()) h += '<button type="button" class="primary hot" id="acc-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button>';
+    if (!isPremium()) h += '<button type="button" class="primary" id="acc-premium" data-action="premium">' + ICON.star + esc(L.seePremium) + '</button>';
     if (m.billing) h += '<button type="button" class="ghost" id="manage" data-action="billing">' + esc(L.manage) + ICON.ext + '</button>';
     h += '</div>';
     h += '<h2 class="sub">' + esc(L.myGoing) + '</h2>';
@@ -736,7 +851,7 @@
 
   function viewLegal(page) {
     var L = t();
-    var h = '<button type="button" class="back" id="back" data-action="back">' + esc(L.back) + '</button>';
+    var h = '<button type="button" class="back" id="back" data-action="back">' + ICON.back + esc(L.back) + '</button>';
     h += '<article class="legal"><h1 class="title" id="view-title" tabindex="-1">' + esc(legalName(page)) + '</h1>';
     if (L.legalLang) h += '<p class="fine">' + esc(L.legalLang) + '</p>';
     h += window.NS_LEGAL.html(page, { operator: DATA.operator, prices: DATA.prices, updated: fmtStand() });
@@ -756,7 +871,7 @@
       '<p class="fine" id="auth-birth-help" style="margin:0">' + esc(L.birthHelp) + '</p>' +
       '<p class="err" id="auth-birth-err">' + (d.errBirth ? esc(d.errBirth === true ? L.errBirth : d.errBirth) : '') + '</p></div>' +
       '<div class="check"><input id="auth-privacy" name="privacy" type="checkbox"' + (d.privacy ? ' checked' : '') + ' aria-describedby="auth-privacy-err"' + (d.errPrivacy ? ' aria-invalid="true"' : '') + '>' +
-      '<label for="auth-privacy">' + esc(L.privacyLabel1) + link('privacy', legalName('privacy')) + esc(L.privacyLabel2) + '</label></div>' +
+      '<label for="auth-privacy">' + esc(L.privacyLabel1) + link('privacy', L.privacyName) + esc(L.privacyLabel2) + '</label></div>' +
       '<p class="err" id="auth-privacy-err">' + (d.errPrivacy ? esc(L.errPrivacy) : '') + '</p>' +
       '<p class="err" id="auth-err" role="alert">' + (d.error ? esc(d.error) : '') + '</p>' +
       '<button type="submit" class="primary hot wide" id="auth-submit"' + (d.busy ? ' disabled' : '') + '>' + esc(L.authSubmit) + '</button>' +
@@ -801,6 +916,7 @@
   function dialogHtml(d) {
     var L = t(), h = '';
     if (d.type === 'auth') h = authDialog(d);
+    else if (d.type === 'music') h = musicDialog();
     else if (d.type === 'chat') h = chatDialog();
     else if (d.type === 'sent') {
       h += '<h2 id="dlg-title">' + esc(L.sentTitle) + '</h2><p>' + esc(L.sentText(d.email)) + '</p>';
@@ -812,32 +928,42 @@
       h += '<div class="acts"><button type="button" class="primary hot" id="dlg-go" data-action="to-premium">' + ICON.star + esc(L.seePremium) + '</button>' +
         '<button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.close) + '</button></div>';
     }
-    return '<div class="scrim" data-action="close"></div><div class="dialog' + (d.type === 'chat' ? ' chat' : '') + '" role="dialog" aria-modal="true" aria-labelledby="dlg-title">' + h + '</div>';
+    return '<div class="scrim" data-action="close"></div><div class="dialog' + (d.type === 'chat' && DATA.features.ai ? ' chat' : '') + '" role="dialog" aria-modal="true" aria-labelledby="dlg-title"><div class="grip" aria-hidden="true"></div>' + h + '</div>';
+  }
+  function musicDialog() {
+    var L = t(), base = EVENTS.filter(function (e) { return e.city === state.city; }), onClubs = state.view.type === 'clubs';
+    var h = '<h2 id="dlg-title">' + esc(L.musicTitle) + '</h2>' + (onClubs ? '' : '<p>' + esc(L.musicText(city(state.city)[state.lang])) + '</p>') + '<div class="mtiles">';
+    h += '<button type="button" class="mtile all" id="g-all" data-action="genre" data-genre="all" aria-pressed="' + (state.genre === 'all') + '"><span>' + esc(L.musicAll) + '</span>' + (onClubs ? '' : '<b>' + base.length + '</b>') + '</button>';
+    cityGenres().forEach(function (g) {
+      var c = base.filter(function (e) { return e.genre === g; }).length;
+      if (!onClubs && !c) return;
+      h += '<button type="button" class="mtile" id="g-' + g + '" style="--g:var(--g-' + g + ')" data-action="genre" data-genre="' + g + '" aria-pressed="' + (state.genre === g) + '">' + window.NS_POSTER.art(g, 'tile-' + g) + '<span>' + esc(L.genres[g]) + '</span>' + (onClubs ? '' : '<b>' + c + '</b>') + '</button>';
+    });
+    return h + '</div><button type="button" class="ghost" id="dlg-close" data-action="close">' + esc(L.close) + '</button>';
   }
   function gateHtml() {
-    var L = t(), h = '<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title"><div class="gatein">' +
-      '<div class="brand" style="font-size:1.45rem">Nightstamp</div>';
+    var L = t(), h = '<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" style="--g:var(--g-rave)">' +
+      '<div class="gateart" aria-hidden="true">' + window.NS_POSTER.art('party', 'nightstamp-tuer-3') + '<div class="stampmark"><span>' + esc(L.gateStamp) + '</span></div></div><div class="gatein">';
     if (state.gate === 'denied') {
       h += '<h2 id="gate-title">' + esc(L.gateDenied) + '</h2><p>' + esc(L.gateDeniedText) + '</p>' +
         '<div class="acts"><button type="button" class="ghost" id="gate-retry" data-action="gate-retry">' + esc(L.gateRetry) + '</button></div>';
     } else {
-      h += '<h2 id="gate-title">' + esc(L.gateTitle) + '</h2><p>' + esc(L.gateText) + '</p><p class="fine">' + esc(L.gateFine) + '</p>' +
+      h += '<h2 id="gate-title">' + esc(L.gateTitle) + '</h2><p>' + esc(L.gateText) + ' ' + esc(L.gateFine) + '</p>' +
         '<div class="acts"><button type="button" class="primary hot" id="gate-yes" data-action="gate-yes">' + esc(L.gateYes) + '</button>' +
         '<button type="button" class="ghost" id="gate-no" data-action="gate-no">' + esc(L.gateNo) + '</button></div>';
     }
-    h += '<ul class="footlinks" style="margin-top:2rem">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + '</ul>';
+    h += '<ul class="footlinks">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + '</ul>';
     return h + '</div></div>';
   }
 
   var layer = document.getElementById('layer');
   var page = document.getElementById('page');
-  var bar = document.getElementById('bar');
-  var fab = document.getElementById('aifab');
+  var fab = document.getElementById('aibtn');
   var app = document.getElementById('app');
 
   function gateShown() { return state.gate !== 'ok' && state.view.type !== 'legal'; }
   function setInert(on) {
-    [page, bar, fab].forEach(function (el) {
+    [page].forEach(function (el) {
       if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
       else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
     });
@@ -848,6 +974,7 @@
     if (!state.dialog) { layer.innerHTML = ''; setInert(false); return; }
     layer.innerHTML = dialogHtml(state.dialog);
     setInert(true);
+    window.NS_SWIPE.sheet(layer.querySelector('.dialog'), function () { closeDialog(); });
     var box = document.getElementById('msgs');
     if (box) box.scrollTop = box.scrollHeight;
   }
@@ -857,6 +984,7 @@
     return false;
   }
   function openDialog(d) {
+    hush();
     var a = document.activeElement;
     if (!state.dialog) state.returnFocus = a && a.id ? a.id : null;
     state.dialog = d;
@@ -870,46 +998,46 @@
   }
 
   /* ---------- Zeichnen ---------- */
-  function fitPicks() {
-    var m = app.querySelector('.measure');
-    if (!m) return;
-    var picks = app.querySelectorAll('select.pick');
-    for (var i = 0; i < picks.length; i++) {
-      var s = picks[i];
-      m.textContent = s.options[s.selectedIndex].text;
-      var em = parseFloat(window.getComputedStyle(s).fontSize) || 32;
-      s.style.width = Math.ceil(m.getBoundingClientRect().width + em * 0.75) + 'px';
-    }
-    m.textContent = '';
-  }
   function renderChrome() {
     var L = t(), vt = state.view.type;
     document.documentElement.lang = state.lang;
-    document.getElementById('demoNote').textContent = DATA ? L.note(fmtStand()) : '';
     document.getElementById('foot').innerHTML = DATA
-      ? '<ul class="footlinks">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + '</ul><p style="margin:0">' + esc(L.footNote(fmtStand())) + '</p>'
+      ? '<ul class="footlinks">' + window.NS_LEGAL.pages.map(function (p) { return '<li>' + link(p, legalName(p)) + '</li>'; }).join('') + '</ul><p>' + esc(L.footNote(fmtStand())) + '</p>'
       : '';
-    document.getElementById('langGroup').setAttribute('aria-label', L.langLabel);
-    document.getElementById('langDe').setAttribute('aria-pressed', String(state.lang === 'de'));
-    document.getElementById('langEn').setAttribute('aria-pressed', String(state.lang === 'en'));
-    bar.setAttribute('aria-label', L.nav);
-    var nd = document.getElementById('nav-discover'), np = document.getElementById('nav-premium'), na = document.getElementById('nav-account');
-    nd.innerHTML = ICON.search + '<span>' + esc(L.discover) + '</span>';
-    np.innerHTML = ICON.star + '<span>' + esc(L.premium) + '</span>';
-    na.innerHTML = ICON.person + '<span>' + esc(me() ? L.account : L.signin) + '</span>';
-    [[nd, vt === 'list' || vt === 'event' || vt === 'club'], [np, vt === 'premium'], [na, vt === 'account']].forEach(function (p) {
-      if (p[1]) p[0].setAttribute('aria-current', 'page'); else p[0].removeAttribute('aria-current');
+    var lb = document.getElementById('langbtn');
+    lb.textContent = state.lang === 'de' ? 'EN' : 'DE';
+    lb.setAttribute('aria-label', L.langSwitch);
+    document.getElementById('bar').setAttribute('aria-label', L.nav);
+    [
+      ['nav-discover', ICON.stack, L.discover, vt === 'list'],
+      ['nav-clubs', ICON.door, L.clubs, vt === 'clubs' || vt === 'club'],
+      ['nav-nights', ICON.stamp, L.nights, vt === 'nights'],
+      ['nav-premium', ICON.star, L.premium, vt === 'premium'],
+      ['nav-account', ICON.person, me() ? L.account : L.signin, vt === 'account']
+    ].forEach(function (x) {
+      var el = document.getElementById(x[0]);
+      el.innerHTML = x[1] + '<span>' + esc(x[2]) + '</span>';
+      if (x[3]) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
     });
+    renderBadge(false);
     fab.innerHTML = ICON.spark + '<span>' + esc(L.aiBtn) + '</span>';
     fab.hidden = !DATA;
   }
+  function renderBadge(hop) {
+    var el = document.getElementById('nav-nights'), k = DATA ? nightEvents().length : 0, b = el.querySelector('.badge');
+    if (b) b.remove();
+    if (!k) return;
+    el.insertAdjacentHTML('beforeend', '<b class="badge' + (hop ? ' hop' : '') + '">' + k + '</b>');
+  }
   function render() {
     var v = state.view, keep = document.activeElement && document.activeElement.id;
+    DECK = STRIP = null;
     renderChrome();
     if (!DATA) {
       app.innerHTML = state.loadError
-        ? '<div class="empty" style="margin-top:2rem"><p>' + esc(t().loadFail) + '</p><button type="button" class="primary" data-action="retry">' + esc(t().retry) + '</button></div>'
+        ? '<div class="empty"><p>' + esc(t().loadFail) + '</p><button type="button" class="primary" data-action="retry">' + esc(t().retry) + '</button></div>'
         : '';
+      renderLayer();
       return;
     }
     if (v.type === 'account' && !me()) { state.view = v = { type: 'list' }; }
@@ -917,56 +1045,217 @@
     var cl = v.type === 'club' ? venue(v.id) : null;
     if (ev) app.innerHTML = viewEvent(ev);
     else if (cl) app.innerHTML = viewClub(cl);
+    else if (v.type === 'clubs') { app.innerHTML = viewClubs(); mountStrip(); }
+    else if (v.type === 'nights') app.innerHTML = viewNights();
     else if (v.type === 'premium') app.innerHTML = viewPremium();
     else if (v.type === 'account') app.innerHTML = viewAccount();
     else if (v.type === 'legal') app.innerHTML = viewLegal(v.page);
-    else { state.view = { type: 'list' }; app.innerHTML = viewList(); fitPicks(); }
+    else { state.view = { type: 'list' }; app.innerHTML = viewList(); mountStrip(); mountDeck(); }
+    page.setAttribute('data-view', state.view.type);
     state.just = null;
     renderLayer();
     if (keep && !state.dialog && !gateShown()) focusId(keep);
   }
 
-  var toastTimer = null;
-  function toast(msg) {
-    var el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3600);
+  /* ---------- Entdecken: Stapel, Datumsband, Städte ---------- */
+  function mountStrip() {
+    var el = document.getElementById('strip');
+    STRIP = window.NS_SWIPE.strip(el, function (id) { setCity(id); });
+    STRIP.to(state.city, false);
+  }
+  function mountDeck() {
+    var el = document.getElementById('deck');
+    DECK = window.NS_SWIPE.deck(el, {
+      list: function () {
+        var ratio = el.clientHeight / Math.max(1, el.clientWidth);
+        return deckEvents().slice(0, 4).map(function (e) {
+          return { id: e.id, tilt: (window.NS_POSTER.hash(e.id + 'x') % 7 - 3) * 0.7, html: posterHtml(e, ratio) + stampMark(e) + '<div class="nope" aria-hidden="true"><span>' + esc(t().skip) + '</span></div>' +
+            '<button type="button" class="tap" id="tap-' + esc(e.id) + '" data-action="event" data-id="' + esc(e.id) + '" aria-label="' + esc(t().details(e.title + ', ' + whenText(e) + ', ' + e.venue.name)) + '"></button>' };
+        });
+      },
+      commit: onSwipe,
+      changed: function () { afterSwipe(true); }
+    });
+    afterSwipe(false);
+  }
+  function onSwipe(id, dir) {
+    state.trail.push({ id: id, dir: dir });
+    if (dir < 0) { state.skips.push(id); return; }
+    if (!me()) {
+      state.picks.push(id);
+      savePicks();
+      if (!state.toldSaved) { state.toldSaved = true; toast(t().saved, { label: t().signin, action: 'confirm-picks' }); }
+      return;
+    }
+    state.sending[id] = 1;
+    sendGoing(id, true).then(function () { delete state.sending[id]; afterSwipe(false); }, function (err) {
+      delete state.sending[id];
+      state.trail = state.trail.filter(function (x) { return x.id !== id; });
+      if (DECK) DECK.bring(1);
+      fail(err);
+    });
+  }
+  function afterSwipe(moved) {
+    var rib = document.getElementById('ribbon'), top = deckEvents()[0], L = t();
+    renderBadge(moved);
+    if (!rib) return;
+    rib.innerHTML = ribbonHtml();
+    var cur = rib.querySelector('[aria-current]');
+    if (cur) rib.scrollTo({ left: cur.offsetLeft - rib.offsetLeft - 8, behavior: moved && !calm.matches ? 'smooth' : 'auto' });
+    document.getElementById('listcol').innerHTML = listHtml();
+    document.getElementById('deckend').innerHTML = deckEndHtml();
+    document.getElementById('deckend').toggleAttribute('inert', !!top);
+    document.getElementById('d-undo').disabled = !state.trail.length;
+    document.getElementById('d-skip').disabled = document.getElementById('d-yes').disabled = !top;
+    if (moved) document.getElementById('decknow').textContent = top ? L.now(top.title + ', ' + whenText(top) + ', ' + top.venue.name) : L.endTitle(city(state.city)[state.lang]);
+  }
+  function undoSwipe() {
+    var last = state.trail.pop();
+    if (!last || !DECK) return;
+    if (last.dir < 0) state.skips = state.skips.filter(function (x) { return x !== last.id; });
+    else if (state.picks.indexOf(last.id) !== -1) unpick(last.id);
+    else {
+      me().going = me().going.filter(function (x) { return x !== last.id; });
+      sendGoing(last.id, false).then(function () { afterSwipe(false); }, fail);
+    }
+    DECK.bring(last.dir);
+  }
+  /* Nach einem Wechsel von Stadt, Tag oder Musik: nur neu zeichnen, was sich ändert */
+  function refresh(dir) {
+    var L = t(), name = city(state.city)[state.lang];
+    state.trail = [];
+    app.querySelectorAll('.cityw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-city') === state.city)); });
+    var mb = document.getElementById('music');
+    if (mb) mb.outerHTML = musicBtn();
+    if (state.view.type === 'clubs') {
+      document.getElementById('view-title').textContent = L.clubs + ', ' + name;
+      document.getElementById('clublist').innerHTML = clubsHtml();
+    } else if (DECK) {
+      document.getElementById('view-title').textContent = L.question(name);
+      DECK.deal(dir);
+      afterSwipe(false);
+    }
+  }
+  function setCity(id) {
+    if (id === state.city) return;
+    var ids = DATA.cities.map(function (c) { return c.id; }), dir = ids.indexOf(id) > ids.indexOf(state.city) ? 1 : -1;
+    state.city = id;
+    state.from = 0;
+    lsSet('ns_city', id);
+    if (state.genre !== 'all' && cityGenres().indexOf(state.genre) === -1) state.genre = 'all';
+    refresh(dir);
+  }
+  function setDay(off) {
+    var dir = off < state.from ? -1 : 1, first = filteredEvents()[0];
+    state.from = first && off <= first.off ? 0 : off;
+    // Wer einen Tag antippt, will ihn sehen, auch wenn dort schon etwas weggewischt ist
+    state.skips = state.skips.filter(function (id) { var e = eventById(id); return !e || e.off !== off || e.city !== state.city; });
+    refresh(dir);
+  }
+  function maybeNudge() {
+    if (state.nudged || gateShown() || state.view.type !== 'list') return;
+    state.nudged = true;
+    if (state.picks.length || me()) return;
+    setTimeout(function () { if (DECK && !state.dialog && !state.trail.length) DECK.nudge(); }, 900);
   }
 
-  function open(view) {
-    if (state.view.type === 'list') state.scrollY = window.scrollY || 0;
+  var toastTimer = null;
+  function toast(msg, act) {
+    var el = document.getElementById('toast');
+    el.innerHTML = '<span>' + esc(msg) + '</span>' + (act ? '<button type="button" data-action="' + act.action + '">' + esc(act.label) + '</button>' : '');
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, act ? 6500 : 3600);
+  }
+
+  function hush() { clearTimeout(toastTimer); document.getElementById('toast').classList.remove('show'); }
+
+  /* ---------- Wege durch die Seite ---------- */
+  /* Das Plakat wächst vom Stapel in die Detailansicht und zurück, wo der Browser das kann */
+  function morph(from, change, to) {
+    if (!document.startViewTransition || calm.matches) { change(); return; }
+    if (from) from.style.viewTransitionName = 'poster';
+    var land = null;
+    var vt = document.startViewTransition(function () { change(); land = to ? to() : null; if (land) land.style.viewTransitionName = 'poster'; });
+    vt.finished.then(function () { if (land) land.style.viewTransitionName = ''; }, function () { /* abgebrochen */ });
+  }
+  function remember(view, replace) {
+    try { window.history[replace ? 'replaceState' : 'pushState']({ v: view }, '', window.location.pathname); if (!replace) state.depth++; } catch (err) { /* eingebettete Vorschau */ }
+  }
+  function show(view, scroll) {
     state.view = view;
     state.confirmDelete = false;
     state.buyErr = false;
     render();
-    window.scrollTo(0, 0);
-    focusId('view-title');
+    window.scrollTo(0, scroll || 0);
   }
-  function goList(restore) {
-    state.view = { type: 'list' };
-    render();
-    window.scrollTo(0, restore ? state.scrollY : 0);
+  function open(view, from) {
+    if (state.view.type === 'list') state.scrollY = window.scrollY || 0;
+    hush();
+    remember(view);
+    morph(from, function () { show(view); focusId('view-title'); }, view.type === 'event' ? function () { return app.querySelector('#evposter'); } : null);
   }
+  function goList() {
+    if (state.view.type === 'list') { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); return; }
+    open({ type: 'list' });
+  }
+  function goBack() {
+    if (state.depth > 0) window.history.back();
+    else goList();
+  }
+  window.addEventListener('popstate', function (evt) {
+    if (!DATA) return;
+    var was = state.view, view = (evt.state && evt.state.v) || { type: 'list' };
+    state.depth = Math.max(0, state.depth - 1);
+    state.dialog = null;
+    hush();
+    morph(was.type === 'event' ? app.querySelector('#evposter') : null, function () { show(view, view.type === 'list' ? state.scrollY : 0); }, function () {
+      return was.type === 'event' ? app.querySelector('.card[data-pos="0"][data-id="' + was.id + '"]') : null;
+    });
+  });
 
   /* ---------- Aktionen mit Server ---------- */
-  function needLogin(reason, pending) {
+  function needLogin(reason) {
     if (me()) return false;
-    ssSet('ns_pending', pending ? JSON.stringify(pending) : null);
     openDialog({ type: 'auth', reason: reason });
     return true;
   }
-  function toggleGoing(id, forceOn) {
+  function sendGoing(id, on) {
     var e = eventById(id);
-    if (!e) return Promise.resolve();
-    var on = forceOn || !isGoing(e);
-    return api('/api/going', { eventId: id, on: on }).then(function (r) {
-      e.going = r.going;
-      setMe(r.me);
-      if (on) state.just = id;
+    return api('/api/going', { eventId: id, on: on }).then(function (r) { e.going = r.going; setMe(r.me); });
+  }
+  /* „Ich gehe hin“ außerhalb des Stapels. Ohne Konto wird gemerkt, mit Konto zählt es sofort. */
+  function toggleIn(id) {
+    var e = eventById(id);
+    if (!e) return;
+    if (isPicked(e)) { unpick(id); render(); return; }
+    if (!me()) {
+      state.picks.push(id);
+      savePicks();
+      state.just = id;
       render();
-    }, fail);
+      if (state.view.type !== 'event') toast(t().saved, { label: t().signin, action: 'confirm-picks' });
+      return;
+    }
+    var on = !isGoing(e);
+    sendGoing(id, on).then(function () { if (on) state.just = id; render(); }, fail);
+  }
+  /* Gemerktes nach dem Anmelden als Zusage an den Server schicken */
+  function submitPicks() {
+    var todo = state.picks.slice(), done = 0, left = 0, why = null;
+    return todo.reduce(function (p, id) {
+      return p.then(function () {
+        return sendGoing(id, true).then(function () { done++; unpick(id); }, function (err) { left++; why = err; });
+      });
+    }, Promise.resolve()).then(function () { return { done: done, left: left, why: why }; });
+  }
+  function picksText(r) {
+    if (!r.left) return t().signedVote(r.done);
+    return r.why && r.why.code === 'adults_only' ? t().pickLeft(r.left) : errText(r.why);
+  }
+  function confirmPicks() {
+    if (needLogin('vote')) return;
+    submitPicks().then(function (r) { render(); toast(picksText(r)); });
   }
   function sendReport(id, level) {
     api('/api/report', { eventId: id, level: level }).then(function (r) {
@@ -1086,17 +1375,33 @@
     var el = evt.target.closest ? evt.target.closest('[data-action]') : null;
     if (!el) return;
     var a = el.getAttribute('data-action'), id = el.getAttribute('data-id'), L = t();
-    if (a === 'lang') { state.lang = el.getAttribute('data-lang'); lsSet('ns_lang', state.lang); render(); }
+    if (a === 'lang') { state.lang = state.lang === 'de' ? 'en' : 'de'; lsSet('ns_lang', state.lang); hush(); render(); }
     else if (a === 'retry') { boot(); }
-    else if (a === 'gate-yes') { state.gate = 'ok'; lsSet('ns_age16', '1'); render(); }
+    else if (a === 'gate-yes') {
+      lsSet('ns_age16', '1');
+      document.getElementById('gate').classList.add('ok');
+      setTimeout(function () { state.gate = 'ok'; render(); if (DECK) DECK.deal(1); maybeNudge(); focusId('view-title'); }, calm.matches ? 0 : 620);
+    }
     else if (a === 'gate-no') { state.gate = 'denied'; renderLayer(); focusId('gate-retry'); }
     else if (a === 'gate-retry') { state.gate = 'ask'; renderLayer(); focusId('gate-yes'); }
     else if (a === 'legal') { state.dialog = null; open({ type: 'legal', page: el.getAttribute('data-page') }); }
     else if (!DATA) { return; }
-    else if (a === 'genre') { state.genre = el.getAttribute('data-genre'); render(); }
-    else if (a === 'tab') { state.tab = el.getAttribute('data-tab'); render(); }
-    else if (a === 'alldates') { state.when = 'all'; render(); }
-    else if (a === 'go') { if (!needLogin('vote', { type: 'go', id: id })) toggleGoing(id); }
+    else if (a === 'city') { if (STRIP) STRIP.to(el.getAttribute('data-city'), true); setCity(el.getAttribute('data-city')); }
+    else if (a === 'day') { setDay(Number(el.getAttribute('data-off'))); }
+    else if (a === 'music') { openDialog({ type: 'music' }); }
+    else if (a === 'genre') { state.genre = el.getAttribute('data-genre'); state.from = 0; if (state.dialog) closeDialog(); refresh(1); focusId('music'); }
+    else if (a === 'skip') { if (DECK) DECK.commit(-1); }
+    else if (a === 'yes') { if (DECK) DECK.commit(1); }
+    else if (a === 'undo') { undoSwipe(); }
+    else if (a === 'again') {
+      var here = fromEvents().map(function (x) { return x.id; });
+      state.skips = state.skips.filter(function (x) { return here.indexOf(x) === -1; });
+      refresh(-1);
+    }
+    else if (a === 'go') { toggleIn(id); }
+    else if (a === 'confirm-picks') { confirmPicks(); }
+    else if (a === 'nights') { open({ type: 'nights' }); }
+    else if (a === 'clubs') { open({ type: 'clubs' }); }
     else if (a === 'report') { sendReport(id, el.getAttribute('data-level')); }
     else if (a === 'reminder') {
       if (needLogin('reminder')) return;
@@ -1105,12 +1410,12 @@
     }
     else if (a === 'upsell') { openDialog({ type: 'upsell', feature: el.getAttribute('data-feature') }); }
     else if (a === 'to-premium') { closeDialog(true); open({ type: 'premium' }); }
-    else if (a === 'event') { open({ type: 'event', id: id }); }
+    else if (a === 'event') { var card = el.closest('.card, .mini'); open({ type: 'event', id: id }, card); }
     else if (a === 'club') { open({ type: 'club', id: id }); }
     else if (a === 'premium') { open({ type: 'premium' }); }
-    else if (a === 'discover') { goList(false); }
+    else if (a === 'discover') { goList(); }
     else if (a === 'account') { if (!needLogin('account')) open({ type: 'account' }); }
-    else if (a === 'back') { goList(true); }
+    else if (a === 'back') { goBack(); }
     else if (a === 'close') { closeDialog(); }
     else if (a === 'pricing') { state.student = el.getAttribute('data-student') === '1'; render(); }
     else if (a === 'buy') { buy(); }
@@ -1126,18 +1431,18 @@
       closeDialog(); toast(L.aiRevoked);
     }
     else if (a === 'logout') {
-      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; goList(false); toast(L.loggedOut); }, fail);
+      api('/api/auth/logout', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; show({ type: 'list' }); toast(L.loggedOut); }, fail);
     }
     else if (a === 'delete') { state.confirmDelete = true; render(); focusId('del-yes'); }
     else if (a === 'delete-no') { state.confirmDelete = false; render(); focusId('del'); }
     else if (a === 'delete-yes') {
-      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; goList(false); toast(L.deleted); }, fail);
+      api('/api/me/delete', {}).then(function () { return reload(); }).then(function () { state.confirmDelete = false; show({ type: 'list' }); toast(L.deleted); }, fail);
     }
     else if (a === 'copy') {
       var e = eventById(id);
       if (!e) return;
-      var price = e.price === 0 ? L.free : (e.price ? L.from(e.price) : '');
-      var text = 'Nightstamp: ' + e.title + ', ' + whenText(e) + ', ' + e.venue.name + ', ' + addr(e.venue) + (price ? ', ' + price : '') + ' – ' + e.url;
+      var price = e.price === 0 ? L.free : (e.price ? L.from(fmtPrice(e.price)) : '');
+      var text = 'Nightstamp: ' + e.title + ', ' + whenText(e) + ', ' + e.venue.name + ', ' + addr(e.venue) + (price ? ', ' + price : '') + ', ' + e.url;
       try {
         navigator.clipboard.writeText(text).then(function () { toast(L.copied); }, function () { toast(L.copyFail); });
       } catch (err) { toast(L.copyFail); }
@@ -1185,9 +1490,7 @@
 
   document.addEventListener('change', function (evt) {
     var el = evt.target;
-    if (el.id === 'when') { state.when = el.value; render(); }
-    else if (el.id === 'city') { state.city = el.value; state.genre = 'all'; pickDefaultWhen(); render(); }
-    else if (el.name === 'pass') {
+    if (el.name === 'pass') {
       state.pass = el.value;
       var p = passById(state.pass), b = document.getElementById('buy');
       if (b) b.textContent = t().buyPass(p.n, passPrice(p));
@@ -1197,11 +1500,25 @@
     if (evt.target.id === 'chat-input') state.ai.draft = evt.target.value;
   });
   document.addEventListener('keydown', function (evt) {
-    if (evt.key === 'Escape' && state.dialog && !gateShown()) { evt.preventDefault(); closeDialog(); }
+    if (evt.key === 'Escape' && state.dialog && !gateShown()) { evt.preventDefault(); closeDialog(); return; }
+    if ((evt.key === 'ArrowRight' || evt.key === 'ArrowLeft') && DECK && !state.dialog && !gateShown() && !evt.altKey && !evt.metaKey && !evt.ctrlKey) {
+      var at = document.activeElement, col = document.getElementById('deckcol'), inCol = col && col.contains(at);
+      if (at && at !== document.body && !inCol && at.id !== 'view-title') return;
+      evt.preventDefault();
+      var onCard = at && at.classList.contains('tap');
+      if (DECK.commit(evt.key === 'ArrowRight' ? 1 : -1) && onCard) focusId('tap-' + DECK.top());
+    }
   });
 
-  window.addEventListener('resize', fitPicks);
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitPicks); }
+  var sized = window.innerWidth;
+  window.addEventListener('resize', function () {
+    // Nur die Breite zählt: auf dem Handy ändert sich die Höhe schon beim Scrollen
+    if (window.innerWidth === sized) return;
+    sized = window.innerWidth;
+    if (DECK) DECK.reset();
+    if (STRIP) STRIP.to(state.city, false);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (STRIP) STRIP.to(state.city, false); });
 
   /* ---------- Start ---------- */
   function boot() {
@@ -1216,20 +1533,18 @@
 
     first.then(function (confirmed) {
       return reload().then(function () {
-        pickDefaultWhen();
         // Wer einen gültigen Anmeldelink öffnet, hat sein Alter bereits mit dem Geburtsdatum belegt
         if (confirmed === 'ok' && me()) { state.gate = 'ok'; lsSet('ns_age16', '1'); }
         render();
         if (confirmed === 'ok') {
-          var pending = null;
-          try { pending = JSON.parse(ssGet('ns_pending') || 'null'); } catch (err) { pending = null; }
-          ssSet('ns_pending', null);
-          if (pending && pending.type === 'go' && eventById(pending.id)) {
-            toggleGoing(pending.id, true).then(function () { toast(t().signedVote); });
+          if (state.picks.length) {
+            submitPicks().then(function (r) { render(); toast(picksText(r)); });
           } else toast(t().signedIn);
         } else if (confirmed) {
           fail(confirmed);
         }
+        remember(state.view, true);
+        maybeNudge();
         if (paid === '1') { open({ type: 'premium' }); toast(t().paidWait); waitForPremium(8); }
         else if (paid === '0') { open({ type: 'premium' }); toast(t().paidCancel); }
       });
