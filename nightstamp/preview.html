@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Nightstamp</title>
+<title>Nightstamp zum Wischen</title>
 <meta name="claude:search" content="Nightstamp ist eine Ausgeh-Seite für Graz, Wien, Linz, Salzburg und Innsbruck: echte Clubnächte und Konzerte als Stapel gezeichneter Plakate zum Wischen, Zusagen per Stempel, „Freunde finden“, bei dem andere nur Name und Geschlecht sehen, und drei Trinkspiele ab 18. Nachtblau, kräftige Druckfarben je Musikrichtung, pinker Stempel. Diese Vorschau läuft ohne Server mit Beispielprofilen.">
 <meta name="theme-color" content="#0E1030">
 <meta name="color-scheme" content="dark">
@@ -620,8 +620,9 @@ noscript p{max-width:44rem;margin:2rem auto;padding:0 1.25rem}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
-:root{--pv:2.9rem}
-.pvbanner{display:flex;align-items:center;justify-content:center;gap:.8rem;height:var(--pv);margin:0;background:var(--surface);padding:0 1rem;font-size:.82rem;line-height:1.25}
+:root{--pv:calc(2.9rem + env(safe-area-inset-top))}
+@media (max-width:59.99rem){.top{padding-top:.4rem}}
+.pvbanner{display:flex;align-items:center;justify-content:center;gap:.8rem;height:var(--pv);margin:0;background:var(--surface);padding:env(safe-area-inset-top) 1rem 0;font-size:.82rem;line-height:1.25}
 .pvbanner button{flex:none;min-height:2.1rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);padding:.2rem .8rem;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
 </style>
 </head>

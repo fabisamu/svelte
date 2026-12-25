@@ -18,8 +18,9 @@ let css = read(pub('styles.css')).replace(/url\(\/fonts\/([^)]+\.woff2)\)/g, (_,
 );
 css = css.replace(/100(svh|vh)/g, (_, unit) => `100${unit} - var(--pv)`); // der Hinweis oben nimmt dem Stapel Platz weg
 css += `
-:root{--pv:2.9rem}
-.pvbanner{display:flex;align-items:center;justify-content:center;gap:.8rem;height:var(--pv);margin:0;background:var(--surface);padding:0 1rem;font-size:.82rem;line-height:1.25}
+:root{--pv:calc(2.9rem + env(safe-area-inset-top))}
+@media (max-width:59.99rem){.top{padding-top:.4rem}}
+.pvbanner{display:flex;align-items:center;justify-content:center;gap:.8rem;height:var(--pv);margin:0;background:var(--surface);padding:env(safe-area-inset-top) 1rem 0;font-size:.82rem;line-height:1.25}
 .pvbanner button{flex:none;min-height:2.1rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);padding:.2rem .8rem;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}`;
 
 /* ---------- Seite aus index.html ---------- */
@@ -314,7 +315,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Nightstamp</title>
+<title>Nightstamp zum Wischen</title>
 <meta name="claude:search" content="${search.replace(/"/g, '&quot;')}">
 <meta name="theme-color" content="#0E1030">
 <meta name="color-scheme" content="dark">
