@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kebaphaus Gratwein – Kebap, Dürüm, Burger &amp; Salate</title>
+<meta name="description" content="Kebaphaus Gratwein: Kebap frisch vom Spieß, Dürüm, Burger und Salate. Jeden Tag von 10 bis 22 Uhr.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0706">
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Kebaphaus Gratwein – nach oben">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M7.5 5.5h9"/><path d="M8.6 5.5h6.8l-1.3 12.5h-4.2z" fill="#fff" fill-opacity=".18"/><path d="M9.6 18h4.8"/><path d="M9 9h6M9.4 12.5h5.2"/></svg>
+    </span>
+    <span class="logo-text">KEBAPHAUS<small>GRATWEIN</small></span>
+    <span class="draft">Entwurf</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#karte">Speisekarte</a>
+    <a href="#besuch">Anfahrt</a>
+    <a href="#kontakt">Öffnungszeiten</a>
+    <a class="btn btn-red" href="tel:+43000000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg>Anrufen</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO: Drehspieß -> Schneiden -> Salate -> Sauce -> Dein Kebap -->
+  <section class="pin" id="hero">
+    <div class="sticky">
+      <div class="hero-copy">
+        <div class="step" data-in="-1" data-out="0.165">
+          <p class="eyebrow">Kebap · Dürüm · Burger · Salate</p>
+          <h1 class="mega">Frisch<br>vom Spieß.</h1>
+          <p class="lead">Kebaphaus Gratwein. Jeden Tag von 10 bis 22 Uhr.</p>
+          <span class="tagline"><i class="dot js-dot"></i><span class="js-status">Öffnungszeiten werden geladen …</span></span>
+        </div>
+        <div class="step" data-in="0.205" data-out="0.415">
+          <p class="eyebrow">Direkt vom Drehspieß</p>
+          <h2 class="mega">Scheibe<br>für <span class="accent">Scheibe.</span></h2>
+        </div>
+        <div class="step" data-in="0.47" data-out="0.615">
+          <p class="eyebrow">Du entscheidest</p>
+          <h2 class="mega"><span class="accent">5 Salate</span><br>nach Wahl.</h2>
+        </div>
+        <div class="step" data-in="0.635" data-out="0.755">
+          <p class="eyebrow">Zum Schluss</p>
+          <h2 class="mega">Dann die<br><span class="accent">Sauce.</span></h2>
+        </div>
+      </div>
+      <div class="final" data-in="0.82" data-out="9">
+        <h2 class="mega">Jetzt gehört<br>er <span class="accent">dir.</span></h2>
+        <div class="order-card" id="order">
+          <div class="oc-head"><b>Dein Kebap</b><span>mit Sauce &amp; 5 Salaten nach Wahl</span></div>
+          <div class="oc-opts" role="radiogroup" aria-label="Kebap wählen">
+            <button class="oc-opt on" data-v="k1" data-price="4,70" role="radio" aria-checked="true"><b>Kebap</b><span>4,70 €</span></button>
+            <button class="oc-opt" data-v="k2" data-price="5,50" role="radio" aria-checked="false"><b>Mit Käse</b><span>5,50 €</span></button>
+            <button class="oc-opt" data-v="k3" data-price="5,50" role="radio" aria-checked="false"><b>De Luxe</b><span>5,50 € · mehr Fleisch</span></button>
+            <button class="oc-opt" data-v="k4" data-price="5,50" role="radio" aria-checked="false"><b>Dürüm</b><span>5,50 € · im Wrap</span></button>
+          </div>
+          <div class="oc-foot">
+            <div class="oc-price"><small>Preis</small><strong id="oc-price">4,70 €</strong></div>
+            <a class="btn btn-red" href="tel:+43000000000">Anrufen &amp; abholen</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint"><span>SCROLLEN</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- Öffnungszeiten -->
+  <section class="pin" id="hours">
+    <div class="sticky">
+      <div class="shade"></div>
+      <div class="hours-inner">
+        <p class="eyebrow">Öffnungszeiten</p>
+        <div class="clock" id="clock" aria-label="10 bis 22 Uhr"></div>
+        <div class="days" id="days"><span>MO</span><span>DI</span><span>MI</span><span>DO</span><span>FR</span><span>SA</span><span>SO</span></div>
+        <p class="lead">Jeden Tag von 10 bis 22 Uhr. Auch am Sonntag.</p>
+        <span class="tagline"><i class="dot js-dot"></i><span class="js-status"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ruf an. Hol ab. -->
+  <section class="pin" id="call">
+    <div class="sticky">
+      <div class="call-w w1">Ruf an.</div>
+      <div class="call-w w2">Hol ab.</div>
+      <div class="call-sub">
+        <p>Kurz anrufen, bestellen und frisch abholen.</p>
+        <a class="btn btn-red btn-xl" href="tel:+43000000000">[Telefonnummer]</a>
+      </div>
+      <div class="wipe" id="wipe"></div>
+    </div>
+  </section>
+
+  <!-- Speisekarte -->
+  <section class="menu-sec" id="karte">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <p class="eyebrow">Speisekarte</p>
+          <h2 class="mega">Die Karte.</h2>
+        </div>
+        <p>Kebap, Dürüm, Burger und Salate. Alle Preise in Euro. Die Buchstaben hinter dem Namen sind die Allergene.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <p class="board-note" id="board-note"></p>
+          <div class="items" id="items"></div>
+        </div>
+      </div>
+      <p class="allergens"><b>Allergene:</b> A Glutenhaltiges Getreide · B Krebstiere · C Ei · D Fisch · E Erdnuss · F Soja · G Milch oder Laktose · H Schalenfrüchte · L Sellerie · M Senf · N Sesam · O Sulfite · P Lupinen · R Weichtiere</p>
+    </div>
+  </section>
+
+  <!-- Favoriten -->
+  <section class="pin" id="favs">
+    <div class="sticky">
+      <div class="wheel" id="wheel"></div>
+      <div class="wheel-center">
+        <span class="ab">SCHON</span>
+        <span class="big">ab 4,70 €</span>
+        <p>Kebap, Veggie Sandwich und Falafel – immer mit Sauce und 5 Salaten nach Wahl.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Besuch -->
+  <section class="visit" id="besuch">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Vor Ort</p>
+        <h2 class="mega">Oder gleich<br><span class="accent">hier.</span></h2>
+        <p class="lead">Mit Gastgarten in Gratwein. Komm vorbei, jeden Tag von 10 bis 22 Uhr.</p>
+        <p class="addr">Kebaphaus Gratwein<br><span>[Straße Hausnummer]<br>[PLZ] Gratwein-Straßengel</span></p>
+        <div class="btns">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kebap+Haus+Gratwein" target="_blank" rel="noopener">Route planen</a>
+          <a class="btn btn-ghost" href="tel:+43000000000">Anrufen</a>
+        </div>
+      </div>
+      <figure class="photo3d" id="photo">
+        <div class="frame">
+          <img src="%%PHOTO%%" alt="Kebaphaus Gratwein von außen, mit Gastgarten und rotem Sonnenschirm" width="1000" height="836" loading="lazy">
+          <figcaption>Platzhalterfoto</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Abschluss -->
+  <section class="cta" id="kontakt">
+    <div class="wrap">
+      <p class="eyebrow">Hunger?</p>
+      <h2 class="mega">Schon wieder<br><span class="accent">Hunger?</span></h2>
+      <div class="btns">
+        <a class="btn btn-red btn-xl" href="tel:+43000000000">Jetzt anrufen</a>
+        <a class="btn btn-ghost btn-xl" href="#karte">Zur Speisekarte</a>
+      </div>
+      <a class="phone" href="tel:+43000000000">[Telefonnummer]</a>
+      <div class="info-grid">
+        <div class="info">
+          <h3>Öffnungszeiten</h3>
+          <ul id="hours-list"></ul>
+        </div>
+        <div class="info">
+          <h3>Adresse</h3>
+          <p>Kebaphaus Gratwein<br>[Straße Hausnummer]<br>[PLZ] Gratwein-Straßengel</p>
+          <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kebap+Haus+Gratwein" target="_blank" rel="noopener">In Google Maps öffnen</a></p>
+        </div>
+        <div class="info">
+          <h3>Jetzt gerade</h3>
+          <p><span class="tagline" style="margin-top:0"><i class="dot js-dot"></i><span class="js-status"></span></span></p>
+          <p style="margin-top:12px">Sitzplätze drinnen und im Gastgarten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Kebaphaus Gratwein</span>
+    <span><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#karte">Allergene</a></span>
+    <p class="note">Entwurf. Speisekarte laut Facebook-Beitrag vom 03.07.2022, Preise bitte prüfen. Adresse, Telefonnummer und Foto sind Platzhalter. Website-Entwurf: [Euer Name]</p>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar">
+  <a class="btn btn-red" href="tel:+43000000000">Anrufen</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kebap+Haus+Gratwein" target="_blank" rel="noopener">Route</a>
+</div>
+
+<script>/*JS*/</script>
+</body>
+</html>
